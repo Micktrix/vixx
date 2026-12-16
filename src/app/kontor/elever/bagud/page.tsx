@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { loadBehind } from "../behind-data";
 import { BehindList, MineToggle } from "../behind-list";
 
-// Computeren: "Elever der skal køres" på tværs af alle hold (trin E15). "Planlæg" åbner holdtavlen.
+// Computeren: "Elever der skal køres" på tværs af alle hold (trin E15). "Planlæg" åbner elevens manglende lektioner.
 export default async function BehindPage({ searchParams }: PageProps<"/kontor/elever/bagud">) {
   const { user, membership } = await requireRole(["admin", "office"]);
   const sp = await searchParams;
@@ -28,7 +28,7 @@ export default async function BehindPage({ searchParams }: PageProps<"/kontor/el
       {me && <MineToggle base="/kontor/elever/bagud" mine={mine} />}
       <BehindList
         rows={shown}
-        planHref={(r) => `/kontor/elever/hold/${r.teamId}`}
+        planHref={(r) => `/kontor/elever/${r.studentId}/planlaeg`}
         empty={mine ? "Ingen af dine faste elever er bagud i forhold til holdet." : "Ingen elever er bagud i forhold til holdet."}
       />
     </>

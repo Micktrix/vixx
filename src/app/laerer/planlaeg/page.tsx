@@ -1,9 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { inputClass } from "@/components/styles";
-import { lessonLabel, lengthText } from "@/lib/lesson-plan";
-import { PlanCell, PlannerProvider } from "../../kontor/elever/board-planner";
-import { loadBoardPlans, loadEuHours, loadStudents } from "../../kontor/elever/data";
+import { StudentMissing } from "../../kontor/elever/student-missing";
 import { busyByResource, loadBookings, loadResources } from "@/lib/booking-data";
 import { addDays, formatLongDate, parseDateInput, todayDk } from "@/lib/dates";
 import { loadStudentOptions } from "@/lib/student-options";
@@ -104,24 +102,9 @@ export default async function PlanOwnLessonPage({ searchParams }: PageProps<"/la
 // Vælg eleven og planlæg det, eleven mangler: lektion 1–9 og KTA i lektionsplanen og EU-køretimerne.
 async function PlanForStudent({ teacher, date, studentId }: { teacher: Awaited<ReturnType<typeof getTeacher>>; date: string; studentId: string }) {
   const schoolId = teacher.membership.schoolId;
-  const [options, { students, courses }, euHours, planned] = await Promise.all([
-    loadStudentOptions(schoolId, teacher.instructorId),
-    loadStudents(schoolId),
-    loadEuHours(schoolId),
-    loadBoardPlans(schoolId, todayDk()),
-  ]);
+  const options = await loadStudentOptions(schoolId, teacher.instructorId);
   const mine = options.filter((o) => o.mine);
   const others = options.filter((o) => !o.mine);
-  const student = students.find((s) => s.id === studentId && s.active);
-  const course = student ? courses.find((c) => c.id === student.courseId) : undefined;
-  const eu = student?.euCourseId ? euHours.get(student.euCourseId) : undefined;
-  const missing = (course?.lessons ?? []).filter((l) => !student!.lessonSignoffs.some((x) => x.school_lesson_id === l.id));
-  const drives = (eu?.driveList ?? []).filter((d) => !student!.euSignoffs.some((x) => x.kind === "drive" && x.eu_topic_id === d.id));
-  const row = "flex w-full items-center justify-between gap-3 rounded-xl border border-line px-3.5 py-2.5 text-left text-[15px] hover:border-accent";
-  const status = (ref: string) => {
-    const on = planned.get(`${studentId}:${ref}`);
-    return on ? <span className="shrink-0 rounded-full bg-warn-bg px-2 py-0.5 text-[12px] font-semibold text-warn">Planlagt {Number(on.date.slice(8, 10))}/{Number(on.date.slice(5, 7))} kl. {on.start}</span> : <span className="shrink-0 text-sm font-semibold text-accent-ink">Planlæg ›</span>;
-  };
 
   return (
     <Screen title="Planlæg undervisning" sub={formatLongDate(date)} back={{ href: "/laerer/bagud", label: "Planlæg" }}>
@@ -144,38 +127,16 @@ async function PlanForStudent({ teacher, date, studentId }: { teacher: Awaited<R
         <button type="submit" className="h-11 rounded-xl border border-line2 bg-surface text-[15px] font-semibold">Vis hvad eleven mangler</button>
       </form>
 
-      {student && (
-        <PlannerProvider teachers={[{ id: teacher.instructorId, name: teacher.user.fullName }]} plan={teacher.plan} today={todayDk()} instructorId={teacher.instructorId} date={date}>
-          <section className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-[18px]" data-testid="plan-missing">
-            <h2 className="text-lg font-bold">{student.name} mangler</h2>
-            {course && !course.lessons.length && (
-              <p className="text-sm text-muted">{course.name} har ingen lektionsplan. Brug &quot;Anden lektion&quot; nedenfor.</p>
-            )}
-            {course && course.lessons.length > 0 && !missing.length && <p className="text-sm text-muted">Alle lektioner i lektionsplanen er kørt.</p>}
-            {missing.map((l) => (
-              <PlanCell key={l.id} studentId={student.id} studentName={student.name} className={row}
-                target={{ type: "lesson", schoolLessonId: l.id, count: l.units.length || 1, label: l.kind === "kta" ? "KTA" : lessonLabel(l), anyTime: l.kind === "dark" }} planned={planned.get(`${student.id}:${l.id}`)}>
-                <span className="flex flex-col">
-                  <b>{l.kind === "kta" ? "KTA (køreteknisk anlæg)" : lessonLabel(l)}</b>
-                  <span className="text-[13px] text-muted">{lengthText(l)}</span>
-                </span>
-                {status(l.id)}
-              </PlanCell>
-            ))}
-            {drives.length > 0 && <h3 className="mt-2 text-[15px] font-bold">{eu!.name}</h3>}
-            {drives.map((d) => (
-              <PlanCell key={d.id} studentId={student.id} studentName={student.name} className={row}
-                target={{ type: "eu", euTopicId: d.id, count: d.lessons, label: d.title }} planned={planned.get(`${student.id}:${d.id}`)}>
-                <span className="flex flex-col">
-                  <b>{d.title}</b>
-                  <span className="text-[13px] text-muted">{d.lessons} {d.lessons === 1 ? "lektion" : "lektioner"}</span>
-                </span>
-                {status(d.id)}
-              </PlanCell>
-            ))}
-            <p className="text-[13px] text-muted">Lektionen kommer i din og elevens kalender. Den tæller ikke i lønnen; tryk &quot;Til løn&quot;, når den er kørt.</p>
-          </section>
-        </PlannerProvider>
+      {studentId && (
+        <StudentMissing
+          schoolId={schoolId}
+          studentId={studentId}
+          teachers={[{ id: teacher.instructorId, name: teacher.user.fullName }]}
+          plan={teacher.plan}
+          instructorId={teacher.instructorId}
+          date={date}
+          note={'Lektionen kommer i din og elevens kalender. Den tæller ikke i lønnen; tryk "Til løn", når den er kørt.'}
+        />
       )}
 
       {date > todayDk() && (

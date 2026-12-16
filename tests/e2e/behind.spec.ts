@@ -34,8 +34,20 @@ test("en elev bagud i forhold til holdet står på listen på computeren og i l�
     const row = office.getByTestId("behind-row").filter({ hasText: behind });
     await expect(row).toContainText("lektioner efter holdet");
     await expect(office.getByTestId("behind-row").filter({ hasText: "Emil Elev" })).toHaveCount(0); // foran holdet
+    // "Planlæg" åbner elevens manglende lektioner; der planlægges direkte med en underviser.
     await row.getByRole("link", { name: "Planlæg" }).click();
-    await expect(office).toHaveURL(new RegExp(`/kontor/elever/hold/${emil!.team_id}`), { timeout: 20000 });
+    await expect(office).toHaveURL(new RegExp(`/kontor/elever/${mates![0].id}/planlaeg`), { timeout: 20000 });
+    const missing = office.getByTestId("plan-missing");
+    await expect(missing).toContainText(`${behind} mangler`);
+    await missing.locator('[data-plan="Lektion 1"]').click();
+    const dialog = office.getByTestId("plan-dialog");
+    await dialog.locator('select[name="instructorId"]').selectOption({ label: "Lars Jensen" });
+    await dialog.getByLabel("Dato").fill(new Date(Date.now() + 15 * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Copenhagen" }));
+    const start = dialog.locator('select[name="start"]');
+    await expect(start).toBeEnabled();
+    await start.selectOption((await start.locator("option:not([disabled])").nth(1).getAttribute("value"))!);
+    await dialog.getByRole("button", { name: "Planlæg" }).click();
+    await expect(dialog.getByRole("status")).toContainText("Lektionen er planlagt");
     await office.close();
 
     const teacher = await browser.newPage();
@@ -48,5 +60,6 @@ test("en elev bagud i forhold til holdet står på listen på computeren og i l�
     await teacher.close();
   } finally {
     await admin.from("lesson_signoffs").delete().in("id", (rows ?? []).map((r) => r.id));
+    if (mates?.length) await admin.from("scheduled_lessons").delete().contains("student_ids", [mates[0].id]).not("school_lesson_id", "is", null);
   }
 });
