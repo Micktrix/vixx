@@ -6,10 +6,10 @@ import { icons } from "@/components/icons";
 
 const tabs = [
   { href: "/laerer", label: "Kalender", icon: icons.calendar },
-  { href: "/laerer/bagud", label: "Skal køres", icon: icons.list },
+  { href: "/laerer/bagud", label: "Skal køres", icon: icons.clock },
   { href: "/laerer/scan", label: "Scan elev", icon: icons.scan },
   { href: "/laerer/overblik", label: "Overblik", icon: icons.chart },
-  { href: "/laerer/beskeder", label: "Beskeder", icon: icons.message },
+  { href: "/laerer/beskeder", label: "Mere", icon: icons.list },
 ];
 
 export function BottomNav({ unread }: { unread: number }) {

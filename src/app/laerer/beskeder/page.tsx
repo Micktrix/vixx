@@ -12,6 +12,8 @@ import { Screen } from "../screen";
 const linkButton =
   "flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-line2 bg-surface text-[15px] font-semibold";
 
+const tile = "flex min-h-[52px] items-center rounded-[16px] border border-line bg-surface px-4 py-3 text-[15px] font-bold hover:border-accent";
+
 export default async function InstructorMessagesPage() {
   const { user, membership } = await requireRole(["instructor"]);
   const supabase = await createClient();
@@ -51,7 +53,29 @@ export default async function InstructorMessagesPage() {
   );
 
   return (
-    <Screen title="Beskeder" sub={membership.schoolName} action={logout}>
+    <Screen title="Mere" sub={membership.schoolName} action={logout}>
+      {/* Genvejene, der før lå under kalenderen (Michael 16. dec. 2026). Materialer og quiz bruges ved computeren. */}
+      <nav aria-label="Mere" className="grid grid-cols-2 gap-2" data-testid="more-menu">
+        <Link href="/laerer/aabne-tider" className={tile}>
+          Åbne tider til elever
+        </Link>
+        <Link href="/laerer/book" className={tile}>
+          Book bil/lokale
+        </Link>
+        <Link href="/laerer/ferie" className={tile}>
+          Ferie
+        </Link>
+        <Link href="/laerer/underskrift" className={tile}>
+          Min underskrift
+        </Link>
+        <Link href="/laerer/materialer" className={`${tile} hidden min-[860px]:flex`}>
+          Materialer
+        </Link>
+        <Link href="/laerer/quiz" className={`${tile} hidden min-[860px]:flex`}>
+          Quiz
+        </Link>
+      </nav>
+      <h2 className="mt-1 text-lg font-bold">Beskeder</h2>
       <section className="flex flex-col gap-2">
         {(messages ?? []).map((m) => (
           <article
@@ -86,9 +110,6 @@ export default async function InstructorMessagesPage() {
         <Row label="Pårørende" value={kin || "–"} />
         <Link href="/laerer/oplysninger" className={linkButton}>
           Ret mine oplysninger
-        </Link>
-        <Link href="/laerer/underskrift" className={linkButton}>
-          Min underskrift
         </Link>
         {user.memberships.length > 1 && (
           <Link href="/vaelg-skole" className="font-semibold text-accent-ink underline underline-offset-[3px]">

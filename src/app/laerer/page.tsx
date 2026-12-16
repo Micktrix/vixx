@@ -52,6 +52,7 @@ export default async function InstructorCalendarPage({ searchParams }: PageProps
   const toPay = period.lessons.filter(
     (l) =>
       (l.date < today || (l.date === today && l.to <= now)) &&
+      l.date !== selected && // den valgte dag står i dagspanelet lige under kalenderen (ingen dobbelt "Til løn")
       !period.registrations.some((r) => r.scheduledLessonId === l.id) &&
       !isLocked(period, l.date) &&
       !period.holidays.some((h) => h.status === "approved" && h.from <= l.date && l.date <= h.to),
@@ -217,21 +218,6 @@ export default async function InstructorCalendarPage({ searchParams }: PageProps
         </p>
       </section>
 
-      {/* Materialer og quiz bruges ved computeren (storskærm, upload) og vises ikke på telefonen. */}
-      <div className="flex justify-center gap-5 text-sm font-semibold text-accent-ink">
-        <Link href="/laerer/aabne-tider" className="underline underline-offset-[3px]">
-          Åbne tider til elever
-        </Link>
-        <Link href="/laerer/book" className="underline underline-offset-[3px]">
-          Book bil/lokale
-        </Link>
-        <Link href="/laerer/materialer" className="hidden underline underline-offset-[3px] min-[860px]:inline">
-          Materialer
-        </Link>
-        <Link href="/laerer/quiz" className="hidden underline underline-offset-[3px] min-[860px]:inline">
-          Quiz
-        </Link>
-      </div>
 
       <DayPanel teacher={teacher} period={period} date={selected} today={today} lessonResources={lessonResources} />
     </Screen>

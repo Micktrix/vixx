@@ -18,7 +18,8 @@ test("læreren åbner en tid, eleven anmoder, læreren godkender, og eleven meld
   try {
     await loginOk(teacher, INSTRUCTOR, PASSWORD);
     await teacher.goto("/laerer");
-    await teacher.getByRole("link", { name: "Åbne tider til elever" }).click();
+    await teacher.getByRole("link", { name: "Mere" }).click(); // genvejene ligger under "Mere" i menuen
+    await teacher.getByTestId("more-menu").getByRole("link", { name: "Åbne tider til elever" }).click();
     await teacher.getByLabel("Dato").fill(date);
     await teacher.getByLabel("Start").selectOption("10:00");
     await teacher.getByLabel("Lektioner").selectOption("2");
