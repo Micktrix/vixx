@@ -456,6 +456,19 @@ fordeler på modulerne og sætter underskrifterne det rigtige sted.
   underskrift / Elev i køretimerne). Ikke på Færdselsstyrelsens modulplan (intet felt; Michael valgte kun lektionsplanen).
 - Senere/idé: vise elevens svar (bekræftet / passer ikke) på elevens side i kontoret.
 
+### Trin E15 – "Elever der skal køres": hvem er bagud (idé fra Michael 16. dec. 2026, IKKE bygget)
+En liste på tværs af ALLE hold, der foreslår, hvilke elever der trænger mest til kørsel, med en kort grund og en
+"Planlæg"-knap (samme boks som holdtavlen). Vises i lærerens app (telefon) og på computeren (kontor-/lærerdelen).
+- **Hovedsignal: bagud i forhold til holdet** – eleven har kørt færre lektioner end holdets andre elever på samme
+  forløb (fx "4 lektioner efter holdet"). Sammenlignes pr. forløb (C med C osv.); EU for sig.
+- **Ingen fast tidsplan** (Michael): kørekortdelen (fx ~2 uger) og EU (fx ~4 uger) flyder sammen – er der tid, køres
+  EU-lektionerne også – og eleverne går til teori-/køreprøve, når de er klar, ikke efter et fast antal dage. Derfor
+  ingen "bagud i forhold til tidsplan" og ingen krav om prøvedato.
+- Mulige ekstra signaler (afklares): ikke kørt i X dage, intet planlagt fremover, mørke/KTA mangler sidst i forløbet,
+  booket prøve snart med manglende lektioner.
+- Valget "Mine elever" (faste elever) / "Alle elever".
+- Handler om eleverne, IKKE om at måle lærerne (se [[lærerne frygter kontrol]]): ingen visning af, hvem der har kørt mindst.
+
 ### Trin E14 – Elevens e-mail, velkomst, tak og kursus-påmindelser (idé fra Michael 28. nov. 2026, IKKE bygget)
 Skal bygges samlet, fordi de deler e-mail og samtykke. Mails sendes via Resend (som backup-CSV'en).
 - **E-mail ved første login:** efter valg af egen kode: "Din e-mail – så sender skolen dig en guide". Bekræftelsesmail.
