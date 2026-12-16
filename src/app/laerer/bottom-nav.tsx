@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import type React from "react";
 import { usePathname } from "next/navigation";
 import { icons } from "@/components/icons";
 
-const tabs = [
+const tabs: { href: string; label: string; icon: React.ReactNode; also?: string }[] = [
   { href: "/laerer", label: "Kalender", icon: icons.calendar },
-  { href: "/laerer/bagud", label: "Skal køres", icon: icons.clock },
+  { href: "/laerer/bagud", label: "Planlæg", icon: icons.clock, also: "/laerer/planlaeg" },
   { href: "/laerer/scan", label: "Scan elev", icon: icons.scan },
   { href: "/laerer/overblik", label: "Overblik", icon: icons.chart },
   { href: "/laerer/beskeder", label: "Mere", icon: icons.list },
@@ -21,7 +22,8 @@ export function BottomNav({ unread }: { unread: number }) {
       className="flex h-[70px] shrink-0 items-center justify-around border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] box-content"
     >
       {tabs.map((t) => {
-        const current = t.href === "/laerer" ? pathname === t.href : pathname.startsWith(t.href);
+        const current =
+          t.href === "/laerer" ? pathname === t.href : pathname.startsWith(t.href) || (!!t.also && pathname.startsWith(t.also));
         return (
           <Link
             key={t.href}

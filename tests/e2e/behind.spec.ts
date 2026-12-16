@@ -41,7 +41,7 @@ test("en elev bagud i forhold til holdet står på listen på computeren og i l�
     const teacher = await browser.newPage();
     await loginOk(teacher, INSTRUCTOR, PASSWORD);
     await teacher.goto("/laerer");
-    await teacher.getByRole("link", { name: "Skal køres" }).click();
+    await teacher.getByRole("link", { name: "Planlæg", exact: true }).click();
     await expect(teacher.getByTestId("behind-row").filter({ hasText: behind })).toBeVisible();
     await teacher.getByTestId("behind-row").filter({ hasText: behind }).getByRole("link", { name: "Planlæg" }).click();
     await expect(teacher.getByTestId("plan-missing")).toContainText(behind);

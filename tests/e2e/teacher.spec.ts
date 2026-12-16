@@ -53,7 +53,7 @@ test("en lærer klarer dagen fra telefonen: udført, uplanlagt, egen planlægnin
 
   // Egen lektion i morgen.
   await page.goto(`/laerer?dag=${daysFromToday(1)}`);
-  await page.getByRole("link", { name: "+ Planlæg undervisning" }).click();
+  await page.getByRole("link", { name: "Planlæg", exact: true }).click(); // menuen
   await page.getByRole("link", { name: "Anden lektion (uden lektionsplan)" }).click();
   await page.getByLabel("Ydelse").selectOption({ label: "B privat" });
   await page.getByLabel("Starttidspunkt").selectOption("08:45");

@@ -271,8 +271,11 @@ test("en lærer planlægger sin egen køretime med bil, og bilen flytter med", a
   const date = freeDay();
 
   await teacher.goto(`/laerer?dag=${date}`);
-  await teacher.getByRole("link", { name: "+ Planlæg undervisning" }).click();
+  await teacher.getByRole("link", { name: "Planlæg", exact: true }).click(); // menuen
   await teacher.getByRole("link", { name: "Anden lektion (uden lektionsplan)" }).click();
+  await teacher.getByTestId("other-date").getByLabel("Dato").fill(date);
+  await teacher.getByTestId("other-date").getByRole("button", { name: "Vælg" }).click();
+  await teacher.waitForURL(new RegExp(`dato=${date}`));
   await teacher.getByLabel("Ydelse").selectOption({ label: "B privat" });
   await teacher.getByLabel("Starttidspunkt").selectOption("08:45");
   await teacher.getByLabel("Bil eller lokale (valgfri)").selectOption({ label: "Personbil 1" });

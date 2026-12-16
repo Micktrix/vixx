@@ -56,8 +56,21 @@ export default async function PlanOwnLessonPage({ searchParams }: PageProps<"/la
     <Screen
       title={lesson ? "Ret planlagt lektion" : "Anden lektion"}
       sub={formatLongDate(date)}
-      back={{ href: back, label: "Kalender" }}
+      back={lesson ? { href: back, label: "Kalender" } : { href: "/laerer/bagud", label: "Planlæg" }}
     >
+      {!lesson && (
+        // Datoen vælges her (før kom den fra kalenderen).
+        <form className="flex items-end gap-2" data-testid="other-date">
+          <input type="hidden" name="anden" value="1" />
+          <label className="flex flex-1 flex-col gap-1.5 text-sm font-bold">
+            Dato
+            <input type="date" name="dato" min={addDays(today, 1)} defaultValue={date} required className={inputClass} />
+          </label>
+          <button type="submit" className="h-11 rounded-xl border border-line2 bg-surface px-4 text-[15px] font-semibold">
+            Vælg
+          </button>
+        </form>
+      )}
       <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
         <p className="rounded-xl bg-soft px-3.5 py-2.5 text-sm">
           Lektionen lægges i kalenderen, så kontoret kan se, at du er optaget. Den tæller først med i lønnen, når du har
@@ -111,7 +124,7 @@ async function PlanForStudent({ teacher, date, studentId }: { teacher: Awaited<R
   };
 
   return (
-    <Screen title="Planlæg undervisning" sub={formatLongDate(date)} back={{ href: `/laerer?dag=${date}`, label: "Kalender" }}>
+    <Screen title="Planlæg undervisning" sub={formatLongDate(date)} back={{ href: "/laerer/bagud", label: "Planlæg" }}>
       <form className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-[18px]" data-testid="plan-student">
         <input type="hidden" name="dato" value={date} />
         <label className="flex flex-col gap-1.5 text-sm font-bold">

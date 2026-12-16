@@ -138,7 +138,7 @@ export default async function InstructorOverviewPage({ searchParams }: PageProps
       </section>
 
       <Link
-        href="/laerer/oplysninger"
+        href="/laerer/telefonkalender"
         className="flex items-center justify-between rounded-[20px] border border-line bg-surface p-[18px] font-bold"
       >
         Kalender i telefonen

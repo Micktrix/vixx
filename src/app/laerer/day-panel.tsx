@@ -189,11 +189,6 @@ export function DayPanel({
 
       {!locked && holiday?.status !== "approved" && (
         <>
-          {date >= today && (
-            <Link href={`/laerer/planlaeg?dato=${date}`} className={`${bigButton} border border-accent bg-accent text-ink`}>
-              + Planlæg undervisning
-            </Link>
-          )}
           {!future && (
             <Link href={`/laerer/registrer?dato=${date}`} className={`${bigButton} border border-line2 bg-surface`}>
               + Lektioner til løn
@@ -201,7 +196,7 @@ export function DayPanel({
           )}
           <p className="text-[13px] text-muted">
             {future
-              ? "Planlagte lektioner ligger i kalenderen og tæller ikke i lønnen. Tryk \"Til løn\", når de er kørt."
+              ? "Planlagte lektioner ligger i kalenderen og tæller ikke i lønnen. Nye lektioner planlægges under \"Planlæg\" i menuen."
               : "Kørt en planlagt lektion? Tryk \"Til løn\" på den. \"Lektioner til løn\" er til det, der ikke var planlagt."}
           </p>
         </>

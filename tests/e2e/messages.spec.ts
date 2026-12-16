@@ -27,6 +27,7 @@ test("kontoret sender en besked til én lærer, som læser den", async ({ browse
 
   await teacher.goto("/laerer/beskeder");
   await expect(teacher.getByTestId("message").filter({ hasText: text })).toContainText("Ny");
+  await teacher.getByTestId("messages").locator("summary").click(); // beskederne er foldet sammen
   await teacher.getByRole("button", { name: "Markér som læst" }).click();
   await expect(teacher.getByTestId("message").filter({ hasText: text })).not.toContainText("Ny");
 
