@@ -200,6 +200,9 @@ export default async function InstructorCalendarPage({ searchParams }: PageProps
         <Link href="/laerer/aabne-tider" className="underline underline-offset-[3px]">
           Åbne tider til elever
         </Link>
+        <Link href="/laerer/bagud" className="underline underline-offset-[3px]">
+          Skal køres
+        </Link>
         <Link href="/laerer/materialer" className="hidden underline underline-offset-[3px] min-[860px]:inline">
           Materialer
         </Link>

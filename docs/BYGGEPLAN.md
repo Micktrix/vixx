@@ -456,7 +456,8 @@ fordeler på modulerne og sætter underskrifterne det rigtige sted.
   underskrift / Elev i køretimerne). Ikke på Færdselsstyrelsens modulplan (intet felt; Michael valgte kun lektionsplanen).
 - Senere/idé: vise elevens svar (bekræftet / passer ikke) på elevens side i kontoret.
 
-### Trin E15 – "Elever der skal køres": hvem er bagud (idé fra Michael 16. dec. 2026, IKKE bygget)
+### Trin E15 – "Elever der skal køres": hvem er bagud (Michael 16. dec. 2026; enkel udgave bygget samme dag)
+- Bygget: Elever/hold → "Elever der skal køres" (`/kontor/elever/bagud`, Planlæg = holdtavlen) og lærerens app → "Skal køres" (`/laerer/bagud`, Planlæg = "Planlæg undervisning" med eleven). Bagud = mindst 1 lektion/køretime under holdets gennemsnit på samme forløb (hold med mindst 2 elever); viser næste planlagte eller "Intet planlagt". "Mine elever"/"Alle elever".
 En liste på tværs af ALLE hold, der foreslår, hvilke elever der trænger mest til kørsel, med en kort grund og en
 "Planlæg"-knap (samme boks som holdtavlen). Vises i lærerens app (telefon) og på computeren (kontor-/lærerdelen).
 - **Hovedsignal: bagud i forhold til holdet** – eleven har kørt færre lektioner end holdets andre elever på samme

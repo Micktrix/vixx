@@ -49,6 +49,9 @@ export default async function StudentsPage({ searchParams }: PageProps<"/kontor/
               Søg
             </button>
           </form>
+          <Link href="/kontor/elever/bagud" className="inline-flex h-11 items-center rounded-xl border border-line2 bg-surface px-4 text-[15px] font-bold">
+            Elever der skal køres
+          </Link>
           <Link href="/kontor/elever/ny" className={linkButton}>
             + Ny elev
           </Link>
