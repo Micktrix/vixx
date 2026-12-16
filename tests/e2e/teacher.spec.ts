@@ -67,6 +67,7 @@ test("en lærer klarer dagen fra telefonen: udført, uplanlagt, egen planlægnin
   await expect(page.getByTestId("lesson-total")).toHaveText("3");
 
   // Ferieanmodning og fortryd.
+  await page.goto("/laerer/beskeder"); // Mere
   await page.getByRole("link", { name: "Anmod om ferie" }).click();
   await page.getByLabel("Fra").fill(daysFromToday(40));
   await page.getByLabel("Til").fill(daysFromToday(44));
@@ -142,7 +143,7 @@ test("læreren føjer sine lektioner til telefonens kalender, uden elevnavne", a
     start_time: "10:00", lesson_count: 2, student_name: "Hemmelig Elevsen", origin: "office",
   });
 
-  await page.goto("/laerer/overblik");
+  await page.goto("/laerer/beskeder"); // Mere
   await page.getByRole("link", { name: "Kalender i telefonen" }).click();
   const box = page.getByTestId("calendar-box");
   const webcal = (await box.getByRole("link", { name: "Føj til min kalender (iPhone)" }).getAttribute("href"))!;

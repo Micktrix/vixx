@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Pill } from "@/components/pill";
 import { formatDate, parseDateInput, todayDk } from "@/lib/dates";
 import { formatKroner } from "@/lib/money";
 import { nextPeriod, periodFor, previousPeriod } from "@/lib/pay-period";
@@ -24,21 +23,12 @@ export default async function InstructorOverviewPage({ searchParams }: PageProps
   const range = periodFor(parseDateInput(typeof sp.dag === "string" ? sp.dag : "") ?? today, teacher.periodStartDay);
   const supabase = await createClient();
 
-  const [{ data }, { data: holidays }] = await Promise.all([
-    supabase
-      .from("registrations")
-      .select("lesson_count, status, unit_price_ore, services(name)")
-      .eq("instructor_id", teacher.instructorId)
-      .gte("lesson_date", range.start)
-      .lte("lesson_date", range.end),
-    supabase
-      .from("holidays")
-      .select("id, from_date, to_date, status")
-      .eq("instructor_id", teacher.instructorId)
-      .gte("to_date", today)
-      .neq("status", "rejected")
-      .order("from_date"),
-  ]);
+  const { data } = await supabase
+    .from("registrations")
+    .select("lesson_count, status, unit_price_ore, services(name)")
+    .eq("instructor_id", teacher.instructorId)
+    .gte("lesson_date", range.start)
+    .lte("lesson_date", range.end);
 
   const regs = ((data ?? []) as unknown as Row[]).filter((r) => r.status !== "rejected");
   const sum = (rows: Row[]) => rows.reduce((n, r) => n + r.lesson_count, 0);
@@ -118,32 +108,6 @@ export default async function InstructorOverviewPage({ searchParams }: PageProps
         {!byService.size && <p className="text-sm text-muted">Ingen lektioner i perioden endnu.</p>}
       </section>
 
-      <section className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-[18px]">
-        <h2 className="font-bold">Ferie</h2>
-        {(holidays ?? []).map((h) => (
-          <div key={h.id} className="flex items-center justify-between text-sm">
-            <span>
-              {formatDate(h.from_date)} – {formatDate(h.to_date)}
-            </span>
-            <Pill tone={h.status === "approved" ? "ok" : "neutral"}>{h.status === "approved" ? "Godkendt" : "Afventer"}</Pill>
-          </div>
-        ))}
-        {!holidays?.length && <p className="text-sm text-muted">Ingen kommende ferie.</p>}
-        <Link
-          href="/laerer/ferie"
-          className="flex h-11 w-full items-center justify-center rounded-xl border border-line2 bg-surface text-[15px] font-semibold"
-        >
-          Anmod om ferie
-        </Link>
-      </section>
-
-      <Link
-        href="/laerer/telefonkalender"
-        className="flex items-center justify-between rounded-[20px] border border-line bg-surface p-[18px] font-bold"
-      >
-        Kalender i telefonen
-        <span className="text-muted">›</span>
-      </Link>
     </Screen>
   );
 }
