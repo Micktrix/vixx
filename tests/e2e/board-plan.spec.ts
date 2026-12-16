@@ -163,6 +163,7 @@ test("læreren planlægger fra elevens manglende lektioner og sender en kørt le
 
     // Til løn: påmindelsen på forsiden, ydelsen vælges, noten er udfyldt, ingen elever på registreringen.
     await page.goto("/laerer");
+    await page.getByTestId("waiting").locator("summary").click(); // påmindelserne er foldet sammen
     const toPay = page.getByTestId("to-pay");
     await expect(toPay).toContainText("Lektion 3");
     await toPay.getByRole("link", { name: /Lektion 3/ }).click();

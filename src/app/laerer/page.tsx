@@ -57,6 +57,15 @@ export default async function InstructorCalendarPage({ searchParams }: PageProps
       !period.holidays.some((h) => h.status === "approved" && h.from <= l.date && l.date <= h.to),
   );
   const rejected = period.registrations.filter((r) => r.status === "rejected" && !isLocked(period, r.date));
+  const showMissing = missing.length > 0 && !toPay.length;
+  // Kort opsummering til linjen, der kan foldes ud.
+  const waiting = [
+    toPay.length ? `${toPay.length} til løn` : "",
+    rejected.length ? `${rejected.length} afvist` : "",
+    (requests ?? 0) > 0 ? `${requests} ${requests === 1 ? "anmodning" : "anmodninger"}` : "",
+    showMissing ? `${missing.length} ${missing.length === 1 ? "dag" : "dage"} mangler` : "",
+  ].filter(Boolean);
+  const waitingCount = toPay.length + rejected.length + (requests ?? 0) + (showMissing ? missing.length : 0);
 
   const pick = (p: { start: string; end: string }) => (p.start <= today && today <= p.end ? today : p.start);
   const nav = (
@@ -72,64 +81,77 @@ export default async function InstructorCalendarPage({ searchParams }: PageProps
 
   return (
     <Screen title="Kalender" sub={`Hej ${teacher.user.fullName.split(" ")[0]}`} action={nav}>
-      {(requests ?? 0) > 0 && (
-        <Link
-          href="/laerer/aabne-tider"
-          className="flex items-center justify-between rounded-[16px] border border-accent-line bg-accent-bg px-4 py-3"
-          data-testid="requests-note"
-        >
-          <b>{requests === 1 ? "1 elev" : `${requests} elever`} vil gerne have en kørelektion</b>
-          <span className="text-sm font-semibold text-accent-ink">Svar ›</span>
-        </Link>
-      )}
+      {waiting.length > 0 && (
+        <details className="group rounded-[16px] border border-accent-line bg-accent-bg" data-testid="waiting">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 [&::-webkit-details-marker]:hidden">
+            <span className="text-[15px]">
+              <b>{waitingCount === 1 ? "1 ting venter" : `${waitingCount} ting venter`}</b>
+              <span className="text-[13px] text-muted"> · {waiting.join(" · ")}</span>
+            </span>
+            <span className="text-muted transition-transform group-open:rotate-180">▾</span>
+          </summary>
+          <div className="flex flex-col gap-2 px-3 pb-3">
+        {(requests ?? 0) > 0 && (
+          <Link
+            href="/laerer/aabne-tider"
+            className="flex items-center justify-between rounded-[16px] border border-accent-line bg-accent-bg px-4 py-3"
+            data-testid="requests-note"
+          >
+            <b>{requests === 1 ? "1 elev" : `${requests} elever`} vil gerne have en kørelektion</b>
+            <span className="text-sm font-semibold text-accent-ink">Svar ›</span>
+          </Link>
+        )}
 
-      {toPay.length > 0 && (
-        <section className="flex flex-col gap-2 rounded-[16px] border border-accent-line bg-accent-bg px-4 py-3" data-testid="to-pay">
-          <b>
-            {toPay.length === 1 ? "1 kørt lektion mangler" : `${toPay.length} kørte lektioner mangler`} at komme på løn
-          </b>
-          {toPay.map((l) => (
-            <Link
-              key={l.id}
-              href={`/laerer/registrer?lektion=${l.id}`}
-              className="flex items-center justify-between gap-2 rounded-xl border border-accent-line bg-surface px-3 py-2 text-[14px]"
-            >
-              <span>
-                {formatDate(l.date)} · {formatSpan(l)} · {l.serviceName}
-                {l.studentName && <span className="block text-[12px] text-muted">{l.studentName}</span>}
-              </span>
-              <span className="shrink-0 font-bold text-accent-ink">Til løn ›</span>
-            </Link>
-          ))}
-        </section>
-      )}
-
-      {missing.length > 0 && !toPay.length && (
-        <section className="flex flex-col gap-2 rounded-[16px] border border-bad/30 bg-bad-bg px-4 py-3">
-          <b className="text-bad">Du mangler at registrere {missing.length === 1 ? "1 dag" : `${missing.length} dage`}</b>
-          <span className="flex flex-wrap gap-1.5">
-            {missing.map((d) => (
-              <Link key={d} href={`/laerer?dag=${d}`} className="rounded-full border border-bad/30 bg-surface px-2.5 py-1 text-[13px] font-semibold">
-                {formatDate(d)}
+        {toPay.length > 0 && (
+          <section className="flex flex-col gap-2 rounded-[16px] border border-accent-line bg-accent-bg px-4 py-3" data-testid="to-pay">
+            <b>
+              {toPay.length === 1 ? "1 kørt lektion mangler" : `${toPay.length} kørte lektioner mangler`} at komme på løn
+            </b>
+            {toPay.map((l) => (
+              <Link
+                key={l.id}
+                href={`/laerer/registrer?lektion=${l.id}`}
+                className="flex items-center justify-between gap-2 rounded-xl border border-accent-line bg-surface px-3 py-2 text-[14px]"
+              >
+                <span>
+                  {formatDate(l.date)} · {formatSpan(l)} · {l.serviceName}
+                  {l.studentName && <span className="block text-[12px] text-muted">{l.studentName}</span>}
+                </span>
+                <span className="shrink-0 font-bold text-accent-ink">Til løn ›</span>
               </Link>
             ))}
-          </span>
-        </section>
-      )}
+          </section>
+        )}
 
-      {rejected.length > 0 && (
-        <section className="flex flex-col gap-2 rounded-[16px] border border-bad/30 bg-bad-bg px-4 py-3" data-testid="rejected-note">
-          <b className="text-bad">
-            {rejected.length === 1 ? "1 afvist lektion venter" : `${rejected.length} afviste lektioner venter`} på at blive rettet
-          </b>
-          <span className="flex flex-wrap gap-1.5">
-            {[...new Set(rejected.map((r) => r.date))].map((d) => (
-              <Link key={d} href={`/laerer?dag=${d}`} className="rounded-full border border-bad/30 bg-surface px-2.5 py-1 text-[13px] font-semibold">
-                {formatDate(d)}
-              </Link>
-            ))}
-          </span>
-        </section>
+        {showMissing && (
+          <section className="flex flex-col gap-2 rounded-[16px] border border-bad/30 bg-bad-bg px-4 py-3">
+            <b className="text-bad">Du mangler at registrere {missing.length === 1 ? "1 dag" : `${missing.length} dage`}</b>
+            <span className="flex flex-wrap gap-1.5">
+              {missing.map((d) => (
+                <Link key={d} href={`/laerer?dag=${d}`} className="rounded-full border border-bad/30 bg-surface px-2.5 py-1 text-[13px] font-semibold">
+                  {formatDate(d)}
+                </Link>
+              ))}
+            </span>
+          </section>
+        )}
+
+        {rejected.length > 0 && (
+          <section className="flex flex-col gap-2 rounded-[16px] border border-bad/30 bg-bad-bg px-4 py-3" data-testid="rejected-note">
+            <b className="text-bad">
+              {rejected.length === 1 ? "1 afvist lektion venter" : `${rejected.length} afviste lektioner venter`} på at blive rettet
+            </b>
+            <span className="flex flex-wrap gap-1.5">
+              {[...new Set(rejected.map((r) => r.date))].map((d) => (
+                <Link key={d} href={`/laerer?dag=${d}`} className="rounded-full border border-bad/30 bg-surface px-2.5 py-1 text-[13px] font-semibold">
+                  {formatDate(d)}
+                </Link>
+              ))}
+            </span>
+          </section>
+        )}
+          </div>
+        </details>
       )}
 
       <section className="flex flex-col gap-2">
@@ -200,8 +222,8 @@ export default async function InstructorCalendarPage({ searchParams }: PageProps
         <Link href="/laerer/aabne-tider" className="underline underline-offset-[3px]">
           Åbne tider til elever
         </Link>
-        <Link href="/laerer/bagud" className="underline underline-offset-[3px]">
-          Skal køres
+        <Link href="/laerer/book" className="underline underline-offset-[3px]">
+          Book bil/lokale
         </Link>
         <Link href="/laerer/materialer" className="hidden underline underline-offset-[3px] min-[860px]:inline">
           Materialer

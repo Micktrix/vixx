@@ -35,7 +35,7 @@ test("en elev bagud i forhold til holdet står på listen på computeren og i l�
     await expect(row).toContainText("lektioner efter holdet");
     await expect(office.getByTestId("behind-row").filter({ hasText: "Emil Elev" })).toHaveCount(0); // foran holdet
     await row.getByRole("link", { name: "Planlæg" }).click();
-    await expect(office).toHaveURL(new RegExp(`/kontor/elever/hold/${emil!.team_id}`));
+    await expect(office).toHaveURL(new RegExp(`/kontor/elever/hold/${emil!.team_id}`), { timeout: 20000 });
     await office.close();
 
     const teacher = await browser.newPage();

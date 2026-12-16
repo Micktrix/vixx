@@ -37,6 +37,7 @@ test("læreren åbner en tid, eleven anmoder, læreren godkender, og eleven meld
     // Lars ser anmodningen og godkender med elevens ydelse.
     await teacher.goto("/laerer");
     await expect(teacher.getByTestId("requests-note")).toContainText("1 elev vil gerne have en kørelektion");
+    await teacher.getByTestId("waiting").locator("summary").click();
     await teacher.getByTestId("requests-note").click();
     const pending = teacher.getByTestId("pending-request");
     await expect(pending).toContainText("Emil Elev");
