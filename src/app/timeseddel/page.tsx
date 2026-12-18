@@ -6,7 +6,7 @@ import { formatSpan, storedSpan } from "@/lib/schedule";
 import { createClient } from "@/lib/supabase/server";
 import { PrintButton } from "./print-button";
 
-const navButton = "inline-flex h-10 items-center rounded-[10px] border border-line2 bg-surface px-3 text-sm font-semibold";
+const navButton = "inline-flex h-10 items-center rounded-full border border-line2 bg-surface px-3 text-sm font-semibold";
 const tab = (on: boolean) => `rounded-lg px-3 py-1.5 text-sm font-bold ${on ? "bg-accent text-on-accent" : "text-muted hover:text-ink"}`;
 
 type Row = {
@@ -126,7 +126,7 @@ export default async function TimesheetPage({ searchParams }: PageProps<"/timese
           <section
             key={p.id}
             data-testid="timesheet"
-            className="flex flex-col gap-4 rounded-[20px] border border-line bg-surface p-6 not-last:break-after-page print:rounded-none print:border-0 print:p-0"
+            className="flex flex-col gap-4 rounded-[20px] bg-surface shadow-card p-6 not-last:break-after-page print:rounded-none print:border-0 print:p-0"
           >
             <header className="flex flex-wrap items-end justify-between gap-2 border-b border-ink/20 pb-3">
               <div>

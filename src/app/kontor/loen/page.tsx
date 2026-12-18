@@ -11,7 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 import { lockPeriod, unlockPeriod } from "./actions";
 import { loadPayroll } from "./data";
 
-const navButton = "inline-flex h-10 items-center rounded-[10px] border border-line2 bg-surface px-3 text-sm font-semibold";
+const navButton = "inline-flex h-10 items-center rounded-full border border-line2 bg-surface px-3 text-sm font-semibold";
 
 export default async function PayrollPage({ searchParams }: PageProps<"/kontor/loen">) {
   const { membership } = await requireRole(["admin"]);
@@ -85,7 +85,7 @@ export default async function PayrollPage({ searchParams }: PageProps<"/kontor/l
           <a
             href={`/kontor/loen/eksport?periode=${period.start}`}
             download
-            className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
+            className="inline-flex h-11 items-center rounded-full border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
           >
             Eksport til Dataløn (CSV)
           </a>
@@ -134,7 +134,7 @@ export default async function PayrollPage({ searchParams }: PageProps<"/kontor/l
         <Kpi label="Gæster (faktura)" value={formatKroner(guestOre)} />
       </section>
 
-      <section className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+      <section className="overflow-x-auto rounded-[20px] bg-surface shadow-card">
         <table className="w-full min-w-[720px] text-left text-[14px]">
           <thead className="text-[12px] text-muted">
             <tr>
@@ -192,7 +192,7 @@ export default async function PayrollPage({ searchParams }: PageProps<"/kontor/l
         </table>
       </section>
 
-      <details className="rounded-[20px] border border-line bg-surface p-[18px]">
+      <details className="rounded-[20px] bg-surface shadow-card p-[18px]">
         <summary className="cursor-pointer font-bold">Vis eksportfilen ({lines.length} {lines.length === 1 ? "linje" : "linjer"})</summary>
         <p className="mt-2 text-[13px] text-muted">
           Eksempel på formatet. Kolonner og løndele tilpasses jeres importfil med fleksible løndele. Gæstelærere er ikke med, da de

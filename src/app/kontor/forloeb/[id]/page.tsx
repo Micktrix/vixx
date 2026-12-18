@@ -49,7 +49,7 @@ export default async function CoursePage({ params }: PageProps<"/kontor/forloeb/
       </header>
 
       {isAdmin && (
-        <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
+        <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]">
           <ActionForm action={updateCourse} submitLabel="Gem indstillinger" className="flex flex-col gap-2.5">
             <input type="hidden" name="id" value={course.id} />
             <label className="flex items-center gap-2.5 text-[15px]">

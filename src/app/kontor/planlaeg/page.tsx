@@ -71,7 +71,7 @@ export default async function PlanLessonPage({ searchParams }: PageProps<"/konto
         {lesson?.origin === "instructor" && <p className="text-muted">Lagt ind af underviseren selv.</p>}
       </header>
 
-      <section className="rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="rounded-[20px] bg-surface shadow-card p-[18px]">
         <LessonForm
           instructors={schedule.instructors}
           services={formServices}

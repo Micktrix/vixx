@@ -44,7 +44,7 @@ export default async function OfficeBookingPage({ searchParams }: PageProps<"/ko
           <Link href={back} className="text-sm font-semibold text-muted hover:text-ink">‹ Tilbage</Link>
           <h1 className="text-[30px] font-bold">Booking til en lektion</h1>
         </header>
-        <p className="rounded-[20px] border border-line bg-surface p-[18px]">
+        <p className="rounded-[20px] bg-surface shadow-card p-[18px]">
           Bookingen hører til en planlagt lektion og følger den, når den flyttes. Skift eller fjern lokale/køretøj på lektionen.{" "}
           <Link href={planHref({ lesson: booking.scheduled_lesson_id })} className="font-semibold text-accent-ink underline underline-offset-[3px]">
             Åbn lektionen
@@ -63,7 +63,7 @@ export default async function OfficeBookingPage({ searchParams }: PageProps<"/ko
         <h1 className="text-[30px] font-bold">{booking ? "Ret booking" : "Book lokale eller køretøj"}</h1>
       </header>
 
-      <section className="max-w-[640px] rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="max-w-[640px] rounded-[20px] bg-surface shadow-card p-[18px]">
         <ActionForm action={saveBooking} submitLabel={booking ? "Gem ændringer" : "Book"} className="flex flex-col gap-4">
           {booking && <input type="hidden" name="id" value={booking.id} />}
           <label className="flex flex-col gap-1.5 text-sm font-bold">

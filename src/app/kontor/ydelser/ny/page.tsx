@@ -12,7 +12,7 @@ export default async function NewServicePage() {
   return (
     <>
       <BackHeader title="Ny ydelse" />
-      <section className="rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="rounded-[20px] bg-surface shadow-card p-[18px]">
         <ActionForm
           action={createService}
           submitLabel="Opret ydelse"

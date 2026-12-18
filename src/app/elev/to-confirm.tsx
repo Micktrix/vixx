@@ -8,8 +8,8 @@ import { confirmScans, disputeScan } from "./actions";
 
 export type ToConfirm = { kind: string; id: string; title: string; lesson_date: string; instructor_name: string; lessons: number | null };
 
-const primary = "inline-flex h-10 items-center rounded-[10px] border border-accent bg-accent px-3 text-sm font-bold text-on-accent disabled:opacity-60";
-const plain = "inline-flex h-10 items-center rounded-[10px] border border-line2 bg-surface px-3 text-sm font-semibold disabled:opacity-60";
+const primary = "inline-flex h-10 items-center rounded-full border border-accent bg-accent px-3 text-sm font-bold text-on-accent disabled:opacity-60";
+const plain = "inline-flex h-10 items-center rounded-full border border-line2 bg-surface px-3 text-sm font-semibold disabled:opacity-60";
 
 // "Venter på din bekræftelse" (28. nov. 2026): hver scanning, læreren har lavet, bekræftes af eleven med "Bekræft"
 // (elevens underskrift kommer på) eller "Det passer ikke" (læreren får besked). Læreren kan køre videre imens.

@@ -58,7 +58,7 @@ export default async function RegisterPage({ searchParams }: PageProps<"/laerer/
       sub={formatLongDate(date)}
       back={{ href: back, label: "Kalender" }}
     >
-      <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]">
         {reg?.status === "rejected" && reg.decision_comment && (
           <p className="rounded-xl bg-bad-bg px-3.5 py-2.5 text-sm text-bad">Kontoret: {reg.decision_comment}</p>
         )}

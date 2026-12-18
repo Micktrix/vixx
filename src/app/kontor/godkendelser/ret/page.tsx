@@ -66,7 +66,7 @@ export default async function OfficeEditRegistrationPage({ searchParams }: PageP
         </p>
       </header>
 
-      <section className="flex max-w-[560px] flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="flex max-w-[560px] flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]">
         {reg.status === "rejected" && reg.decision_comment && (
           <p className="rounded-xl bg-bad-bg px-3.5 py-2.5 text-sm text-bad">Afvist: {reg.decision_comment}</p>
         )}

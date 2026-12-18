@@ -21,7 +21,7 @@ export function DayView({ schedule, date, past }: { schedule: Schedule; date: st
   });
 
   return (
-    <section className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+    <section className="overflow-x-auto rounded-[20px] bg-surface shadow-card">
       <div className="min-w-[860px]">
         <div className="flex border-b border-line text-[12px] text-muted">
           <div className="w-[210px] shrink-0 px-[18px] py-2 font-semibold">Underviser</div>

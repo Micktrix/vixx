@@ -13,7 +13,7 @@ export default async function StudentSignaturePage() {
 
   return (
     <Screen title="Min underskrift" sub={user.fullName} back={{ href: "/elev", label: "Tilbage" }}>
-      <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]">
         <p className="text-[15px]">
           Skriv under én gang. Når du bekræfter en kørt lektion her i appen, kommer din underskrift på din lektionsplan sammen med
           datoen.

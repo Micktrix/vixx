@@ -27,7 +27,7 @@ export function ModuleList({ modules, isAdmin }: { modules: ModuleRow[]; isAdmin
   return (
     <ol className="flex flex-col gap-3" data-testid="course-modules">
       {modules.map((m) => (
-        <li key={m.id} className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-[18px]" data-testid="course-module">
+        <li key={m.id} className="flex flex-col gap-2 rounded-[20px] bg-surface shadow-card p-[18px]" data-testid="course-module">
           <div>
             <h2 className="text-lg font-bold">
               Modul {m.number} – {m.name}

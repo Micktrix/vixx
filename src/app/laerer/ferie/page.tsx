@@ -26,7 +26,7 @@ export default async function HolidayRequestPage() {
       sub="Kontoret godkender din anmodning"
       back={{ href: "/laerer/overblik", label: "Overblik" }}
     >
-      <section className="rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="rounded-[20px] bg-surface shadow-card p-[18px]">
         <h2 className="mb-3 text-lg font-bold">Anmod om ferie</h2>
         <ActionForm action={requestHoliday} submitLabel="Send anmodning" pendingLabel="Sender …">
           <div className="grid grid-cols-2 gap-3">
@@ -37,7 +37,7 @@ export default async function HolidayRequestPage() {
         </ActionForm>
       </section>
 
-      <section className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="flex flex-col gap-2 rounded-[20px] bg-surface shadow-card p-[18px]">
         <h2 className="text-lg font-bold">Din kommende ferie</h2>
         {(holidays ?? []).map((h) => (
           <div key={h.id} className="flex items-center justify-between gap-3 border-b border-line py-2 last:border-b-0" data-testid="own-holiday">

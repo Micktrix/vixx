@@ -16,7 +16,7 @@ export default async function NewSchoolPage() {
         <h1 className="text-[30px] font-bold">Ny skole</h1>
         <p className="text-muted">Skolen får standardtyperne. Skolens admin opretter selv resten.</p>
       </header>
-      <section className="rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="rounded-[20px] bg-surface shadow-card p-[18px]">
         <ActionForm action={createSchool} submitLabel="Opret skole" pendingLabel="Opretter …" className="flex flex-col gap-5">
           <fieldset className="grid gap-3 sm:grid-cols-3">
             <legend className="mb-2 text-sm font-bold">Skolen</legend>

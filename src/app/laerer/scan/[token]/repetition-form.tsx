@@ -9,7 +9,7 @@ import { registerRepetition } from "./actions";
 export function RepetitionForm({ token, studentId }: { token: string; studentId: string }) {
   const { state, onSubmit, pending } = useFormAction(registerRepetition);
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-4" data-testid="repetition-form">
+    <form onSubmit={onSubmit} className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-4" data-testid="repetition-form">
       <input type="hidden" name="token" value={token} />
       <input type="hidden" name="studentId" value={studentId} />
       <b>Repetitionslektioner</b>
@@ -27,7 +27,7 @@ export function RepetitionForm({ token, studentId }: { token: string; studentId:
       <button
         type="submit"
         disabled={pending}
-        className="flex h-12 w-full items-center justify-center rounded-[14px] border border-accent bg-accent text-[15px] font-bold text-on-accent disabled:opacity-60"
+        className="flex h-12 w-full items-center justify-center rounded-full border border-accent bg-accent text-[15px] font-bold text-on-accent disabled:opacity-60"
       >
         {pending ? "Registrerer …" : "Registrér repetition"}
       </button>

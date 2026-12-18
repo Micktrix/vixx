@@ -76,7 +76,7 @@ export default async function AuditLogPage({ searchParams }: PageProps<"/kontor/
         <p className="text-muted">Hvem har ændret hvad og hvornår. Følsomme oplysninger vises ikke.</p>
       </header>
 
-      <form method="get" className="grid gap-3 rounded-[20px] border border-line bg-surface p-[18px] sm:grid-cols-[2fr_1fr_1fr_auto]">
+      <form method="get" className="grid gap-3 rounded-[20px] bg-surface shadow-card p-[18px] sm:grid-cols-[2fr_1fr_1fr_auto]">
         <label className="flex flex-col gap-1.5 text-sm font-bold">
           Søg
           <input name="q" defaultValue={query} placeholder="Fx et navn, en ydelse eller en note" className={inputClass} />
@@ -102,7 +102,7 @@ export default async function AuditLogPage({ searchParams }: PageProps<"/kontor/
       </form>
 
       {[...byDay].map(([day, list]) => (
-        <section key={day} className="rounded-[20px] border border-line bg-surface">
+        <section key={day} className="rounded-[20px] bg-surface shadow-card">
           <h2 className="border-b border-line px-[18px] py-3 font-bold">{formatLongDate(day)}</h2>
           <ul>
             {list.map((e) => {
@@ -126,7 +126,7 @@ export default async function AuditLogPage({ searchParams }: PageProps<"/kontor/
       ))}
 
       {!entries.length && (
-        <p className="rounded-[20px] border border-line bg-surface px-[18px] py-4 text-muted">
+        <p className="rounded-[20px] bg-surface shadow-card px-[18px] py-4 text-muted">
           {query || from || to ? "Ingen ændringer matcher søgningen." : "Ingen ændringer endnu."}
         </p>
       )}

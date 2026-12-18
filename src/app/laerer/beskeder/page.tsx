@@ -10,9 +10,9 @@ import { createClient } from "@/lib/supabase/server";
 import { Screen } from "../screen";
 
 const linkButton =
-  "flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-line2 bg-surface text-[15px] font-semibold";
+  "flex h-11 w-full items-center justify-center gap-2 rounded-full border border-line2 bg-surface text-[15px] font-semibold";
 
-const tile = "flex min-h-[52px] items-center rounded-[16px] border border-line bg-surface px-4 py-3 text-[15px] font-bold hover:border-accent";
+const tile = "flex min-h-[52px] items-center rounded-[16px] bg-surface shadow-card px-4 py-3 text-[15px] font-bold hover:border-accent";
 
 export default async function InstructorMessagesPage() {
   const { user, membership } = await requireRole(["instructor"]);
@@ -79,7 +79,7 @@ export default async function InstructorMessagesPage() {
         </Link>
       </nav>
       {/* Beskederne foldet sammen, så de ikke fylder siden (Michael 16. dec. 2026); antallet af ulæste står i overskriften. */}
-      <details className="group rounded-[16px] border border-line bg-surface" data-testid="messages">
+      <details className="group rounded-[16px] bg-surface shadow-card" data-testid="messages">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 [&::-webkit-details-marker]:hidden">
           <b className="text-[16px]">
             Beskeder
@@ -102,7 +102,7 @@ export default async function InstructorMessagesPage() {
           </article>
         ))}
         {!messages?.length && (
-          <p className="rounded-[16px] border border-line bg-surface px-4 py-3 text-sm text-muted">
+          <p className="rounded-[16px] bg-surface shadow-card px-4 py-3 text-sm text-muted">
             Ingen beskeder. Når kontoret skriver til dig, kan du se det her.
           </p>
         )}
@@ -115,7 +115,7 @@ export default async function InstructorMessagesPage() {
         )}
       </section>
       </details>
-      <section className="flex flex-col gap-2.5 rounded-[20px] border border-line bg-surface p-[18px] text-[15px]">
+      <section className="flex flex-col gap-2.5 rounded-[20px] bg-surface shadow-card p-[18px] text-[15px]">
         <Row label="Logget ind som" value={<b>{user.fullName}</b>} />
         <Row label="Telefon" value={formatPhone(user.phone)} />
         <Row label="Adresse" value={address || "–"} />

@@ -85,7 +85,7 @@ export default async function DemoStudentPage({ searchParams }: PageProps<"/kont
       </header>
 
       {!demo ? (
-        <section className="flex max-w-[760px] flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
+        <section className="flex max-w-[760px] flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]">
           <h2 className="text-lg font-bold">Opret demo-elev</h2>
           {courses?.length ? (
             <ActionForm action={createDemoStudent} submitLabel="Opret demo-elev" className="flex flex-wrap items-end gap-3">
@@ -114,7 +114,7 @@ export default async function DemoStudentPage({ searchParams }: PageProps<"/kont
           </div>
 
           <div className="flex max-w-[420px] min-w-[280px] flex-1 flex-col gap-4">
-            <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
+            <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]">
               <h2 className="text-lg font-bold">Demo-elevens faste lærere</h2>
               <ActionForm action={saveStudentTeachers} submitLabel="Gem" className="flex flex-col gap-3">
                 <input type="hidden" name="id" value={demo.id} />
@@ -131,7 +131,7 @@ export default async function DemoStudentPage({ searchParams }: PageProps<"/kont
               </ActionForm>
             </section>
 
-            <details className="rounded-[20px] border border-line bg-surface p-[18px]">
+            <details className="rounded-[20px] bg-surface shadow-card p-[18px]">
               <summary className="cursor-pointer font-bold">Start forfra</summary>
               <ActionForm
                 action={resetDemoStudent}

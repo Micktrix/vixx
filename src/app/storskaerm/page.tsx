@@ -123,7 +123,7 @@ export default async function DashboardPage() {
       </section>
 
       <div className="grid min-h-0 flex-1 gap-[clamp(10px,1.2vw,20px)] xl:grid-cols-[1fr_minmax(300px,24vw)]">
-        <section className="flex min-h-0 flex-col overflow-hidden rounded-[20px] border border-line bg-surface">
+        <section className="flex min-h-0 flex-col overflow-hidden rounded-[20px] bg-surface shadow-card">
           <div className="flex shrink-0 border-b border-line text-[clamp(12px,0.75vw,14px)] text-muted">
             <div className="w-[clamp(150px,11vw,220px)] shrink-0 px-5 py-2.5 font-semibold">Underviser</div>
             <div className="relative flex-1">
@@ -164,7 +164,7 @@ export default async function DashboardPage() {
           {!rows.length && <p className="px-5 py-6 text-lg text-muted">Intet planlagt i dag.</p>}
         </section>
 
-        <aside className="flex min-h-0 flex-col gap-5 overflow-hidden rounded-[20px] border border-line bg-surface p-5" data-testid="free-resources">
+        <aside className="flex min-h-0 flex-col gap-5 overflow-hidden rounded-[20px] bg-surface shadow-card p-5" data-testid="free-resources">
           <FreeList title="Ledige lokaler" items={freeRooms} empty="Alle lokaler er optaget." testId="free-rooms" />
           <FreeList title="Ledige biler" items={freeVehicles} empty="Alle biler er optaget." testId="free-vehicles" />
         </aside>

@@ -47,7 +47,7 @@ export default async function NewBookingPage({ searchParams }: PageProps<"/laere
       sub={formatLongDate(date)}
       back={{ href: back, label: "Book" }}
     >
-      <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]">
         {taken.length > 0 && (
           <p className="rounded-xl bg-soft px-3.5 py-2.5 text-sm">
             Optaget: {taken.map((b) => formatSpan(b)).join(", ")}

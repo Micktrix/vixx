@@ -26,7 +26,7 @@ export default async function NewStudentPage({ searchParams }: PageProps<"/konto
         <h1 className="text-[30px] font-bold">Ny elev</h1>
         <p className="text-muted">Telefonnummeret bliver både brugernavn og første kode. Ved første login vælger eleven sin egen kode.</p>
       </header>
-      <section className="max-w-[760px] rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="max-w-[760px] rounded-[20px] bg-surface shadow-card p-[18px]">
         <ActionForm action={createStudent} submitLabel="Opret elev" className="flex flex-col gap-4">
           <div className="grid gap-3 sm:grid-cols-2">
             <TextField label="Navn" name="fullName" required maxLength={80} />

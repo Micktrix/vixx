@@ -60,7 +60,7 @@ export async function StudentHome({
 
   return (
     <Screen title={`Hej ${firstName}`} sub={schoolName} action={action}>
-      <Link href={qrHref} className="flex items-center justify-center rounded-[18px] bg-accent px-4 py-4 text-[17px] font-bold text-on-accent">
+      <Link href={qrHref} className="flex items-center justify-center rounded-full bg-accent px-4 py-4 text-[17px] font-bold text-on-accent">
         Vis min QR-kode
       </Link>
       <ToConfirmBox items={(toConfirm ?? []) as ToConfirm[]} hasSignature={!!signature} />
@@ -112,7 +112,7 @@ async function loadStudentEu(supabase: Awaited<ReturnType<typeof createClient>>,
 function StudentEu({ eu }: { eu: NonNullable<Awaited<ReturnType<typeof loadStudentEu>>> }) {
   const p = eu.progress;
   return (
-    <section className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-4" data-testid="student-eu">
+    <section className="flex flex-col gap-2 rounded-[20px] bg-surface shadow-card p-4" data-testid="student-eu">
       <h2 className="text-xl font-bold">{eu.name}</h2>
       <p className="text-[14px] text-muted">
         {euOfText(p.hoursDone, p.hoursTotal)} · {p.driveLessons} køretimer á 45 min.

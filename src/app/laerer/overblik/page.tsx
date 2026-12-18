@@ -89,7 +89,7 @@ export default async function InstructorOverviewPage({ searchParams }: PageProps
         )}
       </section>
 
-      <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]">
         <h2 className="font-bold">Pr. ydelse</h2>
         {[...byService].map(([name, v]) => (
           <div key={name} className="flex flex-col gap-1">

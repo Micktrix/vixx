@@ -27,7 +27,7 @@ export default async function CanWorkPage({ searchParams }: PageProps<"/laerer/k
       sub="Vælg de datoer, du kan arbejde"
       back={{ href: `/laerer?dag=${chosen}`, label: "Kalender" }}
     >
-      <section className="rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="rounded-[20px] bg-surface shadow-card p-[18px]">
         <ActionForm action={saveCanWork} submitLabel="Gem" className="flex flex-col gap-4">
           <fieldset className="flex flex-col gap-2">
             <legend className="mb-1 text-sm font-bold">

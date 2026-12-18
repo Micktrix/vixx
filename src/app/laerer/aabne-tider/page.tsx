@@ -36,7 +36,7 @@ export default async function OpenSlotsPage() {
       sub="Tider dine elever kan anmode om"
       back={{ href: "/laerer", label: "Kalender" }}
     >
-      <section className="rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="rounded-[20px] bg-surface shadow-card p-[18px]">
         <ActionForm action={openSlot} submitLabel="Åbn tid" className="flex flex-col gap-3">
           <TextField label="Dato" name="date" type="date" required min={today} defaultValue={today} />
           <div className="grid grid-cols-2 gap-3">
@@ -71,7 +71,7 @@ export default async function OpenSlotsPage() {
           const active = requests.find((r) => r.status === "pending" || r.status === "approved");
           const name = active?.students?.profiles?.full_name ?? "";
           return (
-            <li key={s.id} className="flex flex-col gap-2 rounded-[16px] border border-line bg-surface px-4 py-3">
+            <li key={s.id} className="flex flex-col gap-2 rounded-[16px] bg-surface shadow-card px-4 py-3">
               <div className="flex items-start justify-between gap-2">
                 <span>
                   <b>

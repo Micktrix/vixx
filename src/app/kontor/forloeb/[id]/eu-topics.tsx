@@ -23,7 +23,7 @@ export async function EuTopicList({ courseId, editing }: { courseId: string; edi
   const next = (list: Row[]) => (list.at(-1)?.sort ?? 0) + 1;
   return (
     <>
-      <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]" data-testid="eu-topics">
+      <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]" data-testid="eu-topics">
         <h2 className="text-lg font-bold">Emner</h2>
         <ol className="flex flex-col gap-1 text-[15px]">
           {topics.map((t) =>
@@ -84,7 +84,7 @@ export async function EuTopicList({ courseId, editing }: { courseId: string; edi
         )}
       </section>
 
-      <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]" data-testid="eu-files">
+      <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]" data-testid="eu-files">
         <h2 className="text-lg font-bold">Skolens blanket (PDF)</h2>
         <p className="text-sm text-muted">
           Vixx printer sin egen kopi af blanketten. Når blanketten ændres, lægger admin den nye op her og retter emner og timer ovenfor (lås op først).

@@ -153,7 +153,7 @@ export default async function ApprovalsPage({ searchParams }: PageProps<"/kontor
       {status === "pending" && rows.length > 0 ? (
         groupByTeacher(rows).map((g) => <TeacherGroup key={g.id} rows={g.rows} isLocked={isLocked} deciderName={deciderName} />)
       ) : rows.length ? (
-        <section className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+        <section className="overflow-x-auto rounded-[20px] bg-surface shadow-card">
           <table className="w-full min-w-[900px] text-left text-[14px]">
             <thead className="text-[12px] text-muted">
               <tr>
@@ -186,7 +186,7 @@ export default async function ApprovalsPage({ searchParams }: PageProps<"/kontor
           </table>
         </section>
       ) : (
-        <p className="rounded-[20px] border border-line bg-surface px-[18px] py-4 text-muted">{EMPTY[status]}</p>
+        <p className="rounded-[20px] bg-surface shadow-card px-[18px] py-4 text-muted">{EMPTY[status]}</p>
       )}
     </>
   );
@@ -285,7 +285,7 @@ function TeacherGroup({ rows, isLocked, deciderName }: { rows: ApprovalRow[]; is
   );
 
   return (
-    <section className="flex flex-col rounded-[20px] border border-line bg-surface" data-testid="approval-teacher">
+    <section className="flex flex-col rounded-[20px] bg-surface shadow-card" data-testid="approval-teacher">
       <div className="flex flex-wrap items-start justify-between gap-3 px-[18px] py-3.5">
         <div className="flex flex-col gap-1">
           <h2 className="text-lg font-bold">{rows[0].instructorName}</h2>
@@ -367,7 +367,7 @@ function Actions({ row }: { row: ApprovalRow }) {
   const edit = (
     <Link
       href={`/kontor/godkendelser/ret?id=${row.id}`}
-      className="inline-flex h-9 items-center rounded-[10px] border border-line2 bg-surface px-3 text-sm font-semibold"
+      className="inline-flex h-9 items-center rounded-full border border-line2 bg-surface px-3 text-sm font-semibold"
     >
       {row.status === "rejected" ? "Ret og godkend" : "Ret"}
     </Link>

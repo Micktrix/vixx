@@ -41,7 +41,7 @@ export default async function AbsencePage({ searchParams }: PageProps<"/kontor/f
         <p className="text-muted">Fravær blokerer tiden og tæller aldrig i lønnen.</p>
       </header>
 
-      <section className="rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="rounded-[20px] bg-surface shadow-card p-[18px]">
         <ActionForm action={saveAbsence} submitLabel={absence ? "Gem ændringer" : "Gem fravær"} className="flex flex-col gap-5">
           {absence && <input type="hidden" name="id" value={absence.id} />}
           <label className="flex flex-col gap-1.5 text-sm font-bold">

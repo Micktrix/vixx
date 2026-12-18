@@ -30,13 +30,13 @@ export default async function OfficeInstructorsPage() {
         <div className="flex flex-wrap gap-2">
           <Link
             href="/kontor/undervisere/ny?gaest=1"
-            className="inline-flex h-11 items-center rounded-xl border border-line2 bg-surface px-4 text-[15px] font-semibold"
+            className="inline-flex h-11 items-center rounded-full border border-line2 bg-surface px-4 text-[15px] font-semibold"
           >
             + Tilføj gæstelærer
           </Link>
           <Link
             href="/kontor/undervisere/ny"
-            className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
+            className="inline-flex h-11 items-center rounded-full border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
           >
             + Opret bruger
           </Link>
@@ -51,7 +51,7 @@ export default async function OfficeInstructorsPage() {
 
 function PeopleTable({ title, people }: { title: string; people: Person[] }) {
   return (
-    <section className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+    <section className="overflow-x-auto rounded-[20px] bg-surface shadow-card">
       <h2 className="border-b border-line px-[18px] py-3.5 text-lg font-bold">
         {title} <span className="text-base font-normal text-muted">({people.length})</span>
       </h2>

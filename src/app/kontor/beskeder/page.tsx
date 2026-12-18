@@ -47,7 +47,7 @@ export default async function OfficeMessagesPage() {
       </header>
 
       <div className="grid gap-[18px] lg:grid-cols-[1fr_1.4fr]">
-        <section className="self-start rounded-[20px] border border-line bg-surface p-[18px]">
+        <section className="self-start rounded-[20px] bg-surface shadow-card p-[18px]">
           <h2 className="mb-3 text-lg font-bold">Ny besked</h2>
           <ActionForm action={sendMessage} submitLabel="Send" pendingLabel="Sender …">
             <label className="flex flex-col gap-1.5 text-sm font-bold">
@@ -75,7 +75,7 @@ export default async function OfficeMessagesPage() {
           </ActionForm>
         </section>
 
-        <section className="rounded-[20px] border border-line bg-surface">
+        <section className="rounded-[20px] bg-surface shadow-card">
           <h2 className="border-b border-line px-[18px] py-3 text-lg font-bold">Sendte beskeder</h2>
           <ul>
             {messages.map((m) => {

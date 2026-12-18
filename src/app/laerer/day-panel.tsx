@@ -36,7 +36,7 @@ export function DayPanel({
   const total = regs.filter((r) => r.status !== "rejected").reduce((n, r) => n + r.count, 0);
 
   return (
-    <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]" data-testid="day-panel">
+    <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]" data-testid="day-panel">
       <div className="flex items-baseline justify-between gap-2">
         <h2 className="text-lg font-bold">{formatLongDate(date)}</h2>
         <span className="text-sm text-muted">
@@ -150,7 +150,7 @@ export function DayPanel({
           {!locked && !future && (
             <Link
               href={`/laerer/registrer?lektion=${l.id}`}
-              className="inline-flex h-10 shrink-0 items-center rounded-[10px] border border-accent bg-accent px-3 text-sm font-bold text-on-accent"
+              className="inline-flex h-10 shrink-0 items-center rounded-full border border-accent bg-accent px-3 text-sm font-bold text-on-accent"
             >
               Til løn
             </Link>
@@ -164,7 +164,7 @@ export function DayPanel({
             <span className="flex shrink-0 items-start gap-2">
               <Link
                 href={`/laerer/planlaeg?id=${l.id}`}
-                className="inline-flex h-10 items-center rounded-[10px] border border-line2 bg-surface px-3 text-sm font-semibold"
+                className="inline-flex h-10 items-center rounded-full border border-line2 bg-surface px-3 text-sm font-semibold"
               >
                 Ret
               </Link>

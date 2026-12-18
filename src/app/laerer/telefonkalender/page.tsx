@@ -22,7 +22,7 @@ export default async function PhoneCalendarPage() {
           newLink={newCalendarLink}
         />
       ) : (
-        <p className="rounded-[16px] border border-line bg-surface px-4 py-3 text-muted">Kalenderen er ikke klar endnu. Kontakt kontoret.</p>
+        <p className="rounded-[16px] bg-surface shadow-card px-4 py-3 text-muted">Kalenderen er ikke klar endnu. Kontakt kontoret.</p>
       )}
     </Screen>
   );

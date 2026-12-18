@@ -4,7 +4,7 @@ import { KIND_LABEL, loadBookings, loadResources, type Booking, type ResourceKin
 import { addDays, formatLongDate, formatShortDay, isWeekend, parseDateInput, todayDk, weekNumber, weekStart } from "@/lib/dates";
 import { formatDuration, formatSpan, fromMinutes } from "@/lib/schedule";
 
-const button = "inline-flex h-10 items-center rounded-[10px] border border-line2 bg-surface px-3 text-sm font-semibold";
+const button = "inline-flex h-10 items-center rounded-full border border-line2 bg-surface px-3 text-sm font-semibold";
 const HOURS = { from: 7 * 60, to: 21 * 60 };
 
 export function bookingHref(p: { resource?: string; date?: string; start?: string; booking?: string }) {
@@ -48,7 +48,7 @@ export async function ResourceCalendar({ kind, searchParams }: { kind: ResourceK
         </div>
         <Link
           href={bookingHref({ date: date >= today ? date : today, resource: list[0]?.id })}
-          className="inline-flex h-10 items-center rounded-[10px] border border-accent bg-accent px-3.5 text-sm font-bold text-on-accent"
+          className="inline-flex h-10 items-center rounded-full border border-accent bg-accent px-3.5 text-sm font-bold text-on-accent"
         >
           + Book {KIND_LABEL[kind].one}
         </Link>
@@ -78,11 +78,11 @@ export async function ResourceCalendar({ kind, searchParams }: { kind: ResourceK
       </div>
 
       {list.length === 0 ? (
-        <p className="rounded-[20px] border border-line bg-surface px-[18px] py-4 text-muted">
+        <p className="rounded-[20px] bg-surface shadow-card px-[18px] py-4 text-muted">
           Ingen {KIND_LABEL[kind].many.toLowerCase()} endnu. De oprettes under Indstillinger.
         </p>
       ) : view === "dag" ? (
-        <section className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+        <section className="overflow-x-auto rounded-[20px] bg-surface shadow-card">
           <div className="min-w-[860px]">
             <div className="flex border-b border-line text-[12px] text-muted">
               <div className="w-[190px] shrink-0 px-[18px] py-2 font-semibold">{kind === "room" ? "Lokale" : "Køretøj"}</div>
@@ -142,7 +142,7 @@ export async function ResourceCalendar({ kind, searchParams }: { kind: ResourceK
           </div>
         </section>
       ) : (
-        <section className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+        <section className="overflow-x-auto rounded-[20px] bg-surface shadow-card">
           <table className="w-full min-w-[900px] table-fixed text-left text-[13px]">
             <thead>
               <tr className="text-[12px] text-muted">

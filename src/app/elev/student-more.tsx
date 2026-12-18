@@ -33,7 +33,7 @@ export async function StudentMore({
 
   return (
     <Screen title="Mere" sub={name}>
-      <section className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-[18px]" data-testid="student-contacts">
+      <section className="flex flex-col gap-2 rounded-[20px] bg-surface shadow-card p-[18px]" data-testid="student-contacts">
         <h2 className="font-bold">Kontakt</h2>
         {people.map((c) => (
           <div key={`${c.is_school}-${c.name}`} className="flex items-center justify-between gap-2 border-b border-line py-2 last:border-b-0">
@@ -52,7 +52,7 @@ export async function StudentMore({
       </section>
 
       {!demo && (
-        <Link href="/elev/underskrift" className="flex items-center justify-between rounded-[20px] border border-line bg-surface p-[18px] font-bold">
+        <Link href="/elev/underskrift" className="flex items-center justify-between rounded-[20px] bg-surface shadow-card p-[18px] font-bold">
           Min underskrift
           <span className="text-accent-ink">›</span>
         </Link>
@@ -64,7 +64,7 @@ export async function StudentMore({
         newLink={demo ? undefined : newStudentCalendarLink}
       />
 
-      <section className="flex flex-col gap-1 rounded-[20px] border border-line bg-surface p-[18px] text-[15px]">
+      <section className="flex flex-col gap-1 rounded-[20px] bg-surface shadow-card p-[18px] text-[15px]">
         <h2 className="font-bold">Dig</h2>
         <p>{name}</p>
         {!demo && <p className="text-muted">{formatPhone(phone)}</p>}

@@ -18,7 +18,7 @@ export default async function SignaturePage() {
 
   return (
     <Screen title="Min underskrift" sub={user.fullName} back={{ href: "/laerer/beskeder", label: "Tilbage" }}>
-      <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]">
         <p className="text-[15px]">
           Skriv under én gang. Når du afslutter et modul i elevens modulplan, sætter Vixx din underskrift på sammen med dato og
           dit navn.

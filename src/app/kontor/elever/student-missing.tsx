@@ -45,7 +45,7 @@ export async function StudentMissing({
 
   return (
     <PlannerProvider teachers={teachers} plan={plan} today={todayDk()} instructorId={instructorId} date={date}>
-      <section className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-[18px]" data-testid="plan-missing">
+      <section className="flex flex-col gap-2 rounded-[20px] bg-surface shadow-card p-[18px]" data-testid="plan-missing">
         <h2 className="text-lg font-bold">{student.name} mangler</h2>
         {course && !course.lessons.length && <p className="text-sm text-muted">{course.name} har ingen lektionsplan. Brug &quot;Anden lektion&quot;.</p>}
         {course && course.lessons.length > 0 && !missing.length && <p className="text-sm text-muted">Alle lektioner i lektionsplanen er kørt.</p>}

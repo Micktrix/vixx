@@ -10,7 +10,7 @@ export function WeekView({ schedule, weekStart, today }: { schedule: Schedule; w
   const days = Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
 
   return (
-    <section className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+    <section className="overflow-x-auto rounded-[20px] bg-surface shadow-card">
       <table className="w-full min-w-[980px] table-fixed text-left text-[13px]">
         <colgroup>
           <col className="w-[170px]" />

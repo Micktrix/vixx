@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Kontoret planlægger, lærerne registrerer fra telefonen, eleverne følger deres forløb, og lønnen er klar til Dataløn. Alt samlet ét sted.",
 };
 
-const primary = "inline-flex h-12 items-center rounded-[14px] border border-accent bg-accent px-5 text-[15px] font-bold text-on-accent";
+const primary = "inline-flex h-12 items-center rounded-full border border-accent bg-accent px-5 text-[15px] font-bold text-on-accent";
 const secondary = "inline-flex h-12 items-center rounded-[14px] border border-line2 bg-surface px-5 text-[15px] font-bold";
 
 export default function LandingPage() {
@@ -200,7 +200,7 @@ function Role({ icon, title, text }: { icon: ReactNode; title: string; text: str
 
 function Feature({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-1.5 rounded-[18px] border border-line bg-surface p-5">
+    <div className="flex flex-col gap-1.5 rounded-[18px] bg-surface shadow-card p-5">
       <h3 className="text-[17px] font-bold">{title}</h3>
       <p className="text-[15px] text-muted">{children}</p>
     </div>
@@ -229,7 +229,7 @@ function PhoneMock() {
       <p className="mb-4 text-2xl font-bold">Torsdag 12. november</p>
       <div className="flex flex-col gap-2.5">
         {lessons.map((l) => (
-          <div key={l.time} className="flex items-center justify-between rounded-[16px] border border-line bg-surface px-4 py-3">
+          <div key={l.time} className="flex items-center justify-between rounded-[16px] bg-surface shadow-card px-4 py-3">
             <span>
               <b className="block">{l.time}</b>
               <span className="text-[13px] text-muted">{l.what}</span>
@@ -237,7 +237,7 @@ function PhoneMock() {
             <span className={`text-sm font-semibold ${l.tone}`}>{l.status}</span>
           </div>
         ))}
-        <span className="mt-1 flex h-11 items-center justify-center rounded-[14px] bg-accent text-[15px] font-bold text-on-accent">Til løn</span>
+        <span className="mt-1 flex h-11 items-center justify-center rounded-full bg-accent text-[15px] font-bold text-on-accent">Til løn</span>
       </div>
     </div>
   );

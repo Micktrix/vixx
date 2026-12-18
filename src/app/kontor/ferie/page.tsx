@@ -85,7 +85,7 @@ export default async function OfficeHolidaysPage({ searchParams }: PageProps<"/k
         {rows.map((h) => (
           <article
             key={h.id}
-            className="flex flex-wrap items-start justify-between gap-3 rounded-[16px] border border-line bg-surface px-[18px] py-3.5"
+            className="flex flex-wrap items-start justify-between gap-3 rounded-[16px] bg-surface shadow-card px-[18px] py-3.5"
             data-testid="holiday"
           >
             <div className="flex flex-col gap-0.5">
@@ -129,7 +129,7 @@ export default async function OfficeHolidaysPage({ searchParams }: PageProps<"/k
           </article>
         ))}
         {rows.length === 0 && (
-          <p className="rounded-[16px] border border-line bg-surface px-[18px] py-4 text-muted">Ingen her.</p>
+          <p className="rounded-[16px] bg-surface shadow-card px-[18px] py-4 text-muted">Ingen her.</p>
         )}
       </section>
       <p className="text-[13px] text-muted">

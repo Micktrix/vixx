@@ -30,7 +30,7 @@ export function ProgressBoard({
   // KTA står i faktaboksen (grøn, når KTA-lektionen er kørt eller KTA er markeret), ikke i lektionsrækken.
   const lessons = course.lessons.filter((l) => l.kind !== "kta");
   return (
-    <section className="overflow-x-auto rounded-[20px] border border-line bg-surface" data-testid="progress-board">
+    <section className="overflow-x-auto rounded-[20px] bg-surface shadow-card" data-testid="progress-board">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line px-[18px] py-3">
         <h2 className="text-lg font-bold">{course.name}</h2>
         <span className="text-[13px] text-muted">

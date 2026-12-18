@@ -5,7 +5,7 @@ import { LogoMark } from "./logo-mark";
 export function ErrorCard({ title, children }: { title: string; children: ReactNode }) {
   return (
     <main className="flex min-h-dvh items-center justify-center bg-bg p-5">
-      <div className="flex w-full max-w-[420px] flex-col gap-4 rounded-[20px] border border-line bg-surface p-6">
+      <div className="flex w-full max-w-[420px] flex-col gap-4 rounded-[20px] bg-surface shadow-card p-6">
         <LogoMark />
         <h1 className="text-2xl font-bold">{title}</h1>
         {children}

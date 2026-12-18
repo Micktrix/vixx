@@ -28,7 +28,7 @@ export type PlanTarget =
   | { type: "eu"; euTopicId: string; count: number; label: string }
   | { type: "appointment"; kind: string; label: string };
 
-const primary = "h-11 rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent disabled:opacity-60";
+const primary = "h-11 rounded-full border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent disabled:opacity-60";
 const plain = "h-11 rounded-xl border border-line bg-surface px-4 text-[15px] font-semibold";
 
 // Feltet på tavlen som knap. Uden planlæg-boks (fx en anden side) vises feltet som før.
@@ -65,7 +65,7 @@ export function PlanCell({
           <div
             role="dialog"
             aria-label={`Planlæg ${target.label}`}
-            className="flex w-full max-w-[420px] flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px] text-left text-[15px]"
+            className="flex w-full max-w-[420px] flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px] text-left text-[15px]"
             onClick={(e) => e.stopPropagation()}
             data-testid="plan-dialog"
           >

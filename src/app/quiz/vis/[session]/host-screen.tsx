@@ -24,7 +24,7 @@ type HostState = {
 
 const COLORS = ["bg-[#c0392b]", "bg-[#2471a3]", "bg-[#b7950b]", "bg-[#1e8449]"];
 const LETTERS = ["A", "B", "C", "D"];
-const big = "inline-flex h-14 items-center rounded-2xl border border-accent bg-accent px-7 text-xl font-bold text-on-accent disabled:opacity-60";
+const big = "inline-flex h-14 items-center rounded-full border border-accent bg-accent px-7 text-xl font-bold text-on-accent disabled:opacity-60";
 
 // Storskærmen: QR-kode og deltagere, spørgsmål med nedtælling, svarfordeling og pointtavle. Spørger serveren
 // hvert sekund. Når tiden er gået, eller alle har svaret, vises svaret af sig selv.
@@ -81,7 +81,7 @@ export function HostScreen({ sessionId, code, joinUrl, qrSvg }: { sessionId: str
 
       {state.status === "lobby" && (
         <section className="grid flex-1 items-center gap-10 lg:grid-cols-[minmax(280px,420px)_1fr]">
-          <div className="flex flex-col items-center gap-4 rounded-[28px] border border-line bg-surface p-6">
+          <div className="flex flex-col items-center gap-4 rounded-[28px] bg-surface shadow-card p-6">
             <div className="w-full rounded-2xl bg-white p-3 [&_svg]:h-auto [&_svg]:w-full" dangerouslySetInnerHTML={{ __html: qrSvg }} />
             <p className="text-center text-lg">
               Scan koden, eller gå til <b>{joinUrl.replace(/^https?:\/\//, "").replace(/\/q\/.*$/, "/q")}</b>
@@ -174,7 +174,7 @@ export function HostScreen({ sessionId, code, joinUrl, qrSvg }: { sessionId: str
         <section className="flex flex-1 flex-col gap-6">
           <Leaderboard players={state.players.slice(0, 10)} final />
           {state.results && (
-            <div className="rounded-[24px] border border-line bg-surface p-6" data-testid="quiz-results">
+            <div className="rounded-[24px] bg-surface shadow-card p-6" data-testid="quiz-results">
               <h2 className="mb-3 text-2xl font-bold">Sådan gik det pr. spørgsmål</h2>
               <ul className="flex flex-col gap-2 text-lg">
                 {state.results.map((r, i) => (
@@ -206,7 +206,7 @@ export function HostScreen({ sessionId, code, joinUrl, qrSvg }: { sessionId: str
 
 function Leaderboard({ players, final = false }: { players: { id: string; nickname: string; score: number }[]; final?: boolean }) {
   return (
-    <div className="rounded-[24px] border border-line bg-surface p-6" data-testid="quiz-leaderboard">
+    <div className="rounded-[24px] bg-surface shadow-card p-6" data-testid="quiz-leaderboard">
       <h2 className="mb-3 text-2xl font-bold">{final ? "Vinderne" : "Pointtavle"}</h2>
       <ol className="flex flex-col gap-2 text-xl">
         {players.map((p, i) => (

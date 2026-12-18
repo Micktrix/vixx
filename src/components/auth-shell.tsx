@@ -11,7 +11,7 @@ export function AuthShell({ caption, title, children }: { caption: string; title
           <p className="mt-2.5 text-sm text-muted">{caption}</p>
           <p className="text-[26px] font-bold">{title}</p>
         </div>
-        <div className="mx-3.5 -mt-7 mb-6 flex flex-col gap-3.5 rounded-[20px] border border-line bg-surface px-[18px] pt-[22px] pb-6">
+        <div className="mx-3.5 -mt-7 mb-6 flex flex-col gap-3.5 rounded-[20px] bg-surface shadow-card px-[18px] pt-[22px] pb-6">
           {children}
         </div>
       </div>
@@ -43,7 +43,7 @@ export function PrimaryButton({ children, pending }: { children: ReactNode; pend
     <button
       type="submit"
       disabled={pending}
-      className="flex h-[52px] w-full items-center justify-center rounded-[14px] border border-accent bg-accent text-base font-bold text-on-accent disabled:opacity-60"
+      className="flex h-[52px] w-full items-center justify-center rounded-full border border-accent bg-accent text-base font-bold text-on-accent disabled:opacity-60"
     >
       {children}
     </button>

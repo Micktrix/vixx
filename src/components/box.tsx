@@ -23,7 +23,7 @@ export function Box({
   );
   if (collapsible)
     return (
-      <details open={defaultOpen || undefined} data-box="" className="group rounded-[20px] border border-line bg-surface p-[18px]">
+      <details open={defaultOpen || undefined} data-box="" className="group rounded-[20px] bg-surface shadow-card p-[18px]">
         <summary className="flex cursor-pointer list-none flex-wrap items-baseline justify-between gap-2 [&::-webkit-details-marker]:hidden">
           <span className="flex items-baseline gap-2">
             <span className="inline-block text-muted transition-transform group-open:rotate-90">›</span>
@@ -35,7 +35,7 @@ export function Box({
       </details>
     );
   return (
-    <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
+    <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]">
       <div className="flex flex-wrap items-baseline justify-between gap-2">{head}</div>
       {children}
     </section>

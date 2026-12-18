@@ -39,7 +39,7 @@ export default async function FindInstructorPage({ searchParams }: PageProps<"/k
         <h1 className="text-[30px] font-bold">Find ledig underviser</h1>
       </header>
 
-      <form className="grid gap-3 rounded-[20px] border border-line bg-surface p-[18px] sm:grid-cols-2 lg:grid-cols-4" method="get">
+      <form className="grid gap-3 rounded-[20px] bg-surface shadow-card p-[18px] sm:grid-cols-2 lg:grid-cols-4" method="get">
         <label className="flex flex-col gap-1.5 text-sm font-bold">
           Dato
           <input type="date" name="dato" defaultValue={date} className={inputClass} />
@@ -68,7 +68,7 @@ export default async function FindInstructorPage({ searchParams }: PageProps<"/k
       </form>
 
       {searched && (
-        <section className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]">
+        <section className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]">
           <h2 className="text-lg font-bold">
             {formatLongDate(date)} · {formatSpan(span)}
           </h2>

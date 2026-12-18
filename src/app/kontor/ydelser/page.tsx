@@ -44,14 +44,14 @@ export default async function ServicesPage() {
         {isAdmin && (
           <Link
             href="/kontor/ydelser/ny"
-            className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
+            className="inline-flex h-11 items-center rounded-full border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
           >
             + Ny ydelse
           </Link>
         )}
       </header>
 
-      <section className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+      <section className="overflow-x-auto rounded-[20px] bg-surface shadow-card">
         <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-[18px] py-3.5">
           <h2 className="text-lg font-bold">Ydelser</h2>
           <span className="text-[13px] text-muted">

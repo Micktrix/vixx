@@ -14,7 +14,7 @@ export function MonthView({ schedule, month, today }: { schedule: Schedule; mont
   const names = new Map(schedule.instructors.map((i) => [i.id, i.name.split(" ")[0]]));
 
   return (
-    <section className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+    <section className="overflow-x-auto rounded-[20px] bg-surface shadow-card">
       <div className="grid min-w-[760px] grid-cols-7">
         {WEEKDAYS.map((w) => (
           <div key={w} className="border-b border-line px-2.5 py-2 text-[12px] font-semibold text-muted">

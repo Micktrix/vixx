@@ -16,7 +16,7 @@ type SchoolRow = {
   school_members: { role: "admin" | "office" | "instructor"; active: boolean }[];
 };
 
-const button = "inline-flex h-9 items-center rounded-[10px] border border-line2 bg-surface px-3 text-sm font-semibold";
+const button = "inline-flex h-9 items-center rounded-full border border-line2 bg-surface px-3 text-sm font-semibold";
 
 // Platform-ejerens oversigt: alle skoler, opret ny skole, gå ind på en skole.
 export default async function PlatformPage() {
@@ -42,7 +42,7 @@ export default async function PlatformPage() {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/platform/ny"
-            className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
+            className="inline-flex h-11 items-center rounded-full border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
           >
             + Ny skole
           </Link>
@@ -54,7 +54,7 @@ export default async function PlatformPage() {
         </div>
       </header>
 
-      <section className="overflow-x-auto rounded-[20px] border border-line bg-surface">
+      <section className="overflow-x-auto rounded-[20px] bg-surface shadow-card">
         <table className="w-full min-w-[640px] text-left text-[15px]">
           <thead className="text-[13px] text-muted">
             <tr>

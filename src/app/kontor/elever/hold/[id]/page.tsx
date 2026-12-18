@@ -72,7 +72,7 @@ export default async function TeamPage({ params }: PageProps<"/kontor/elever/hol
         {team.active && (
           <Link
             href={`/kontor/elever/ny?hold=${team.id}`}
-            className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
+            className="inline-flex h-11 items-center rounded-full border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
           >
             + Elev på holdet
           </Link>
@@ -88,7 +88,7 @@ export default async function TeamPage({ params }: PageProps<"/kontor/elever/hol
 
       <PlanTeachersBox target="team" id={team.id} teachers={teachers} chosen={(chosen ?? []).map((t) => t.instructor_id)} />
 
-      <details className="rounded-[20px] border border-line bg-surface p-[18px]">
+      <details className="rounded-[20px] bg-surface shadow-card p-[18px]">
         <summary className="cursor-pointer font-bold">Ret holdet</summary>
         <ActionForm action={saveTeam} submitLabel="Gem" className="mt-3 flex flex-col gap-3">
           <input type="hidden" name="id" value={team.id} />

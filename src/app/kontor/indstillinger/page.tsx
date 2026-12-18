@@ -138,7 +138,7 @@ export default async function OfficeSettingsPage() {
 // Oprettede lokaler eller køretøjer i en fold-ud-liste. Ubrugte kan slettes; brugte kan kun slås fra.
 function ResourceList({ title, resources }: { title: string; resources: Resource[] }) {
   return (
-    <details className="group rounded-[20px] border border-line bg-surface" data-testid="resource-list">
+    <details className="group rounded-[20px] bg-surface shadow-card" data-testid="resource-list">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-[18px]">
         <h2 className="text-lg font-bold">
           {title} <span className="text-base font-normal text-muted">({resources.length})</span>

@@ -25,7 +25,7 @@ export default async function OwnDetailsPage() {
 
   return (
     <Screen title="Mine oplysninger" sub={user.fullName} back={back}>
-      <section className="rounded-[20px] border border-line bg-surface p-[18px]">
+      <section className="rounded-[20px] bg-surface shadow-card p-[18px]">
         <ActionForm action={updateOwnDetails} submitLabel="Gem oplysninger" className="flex flex-col gap-5">
           <Group legend="Kontakt" fields={CONTACT_FIELDS} values={values} />
           <Group legend="Nærmeste pårørende" fields={KIN_FIELDS} values={values} />

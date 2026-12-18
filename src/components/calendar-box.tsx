@@ -31,7 +31,7 @@ export function CalendarBox({
 
   return (
     <section
-      className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]"
+      className="flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]"
       data-testid="calendar-box"
     >
       <h2 className="font-bold">Kalender i telefonen</h2>

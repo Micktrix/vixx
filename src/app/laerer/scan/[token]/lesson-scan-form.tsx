@@ -9,7 +9,7 @@ import { recordLessonScan } from "./actions";
 
 const check = "size-[20px] shrink-0 accent-accent";
 const primary =
-  "flex h-12 w-full items-center justify-center rounded-[14px] border border-accent bg-accent text-[15px] font-bold text-on-accent disabled:opacity-60";
+  "flex h-12 w-full items-center justify-center rounded-full border border-accent bg-accent text-[15px] font-bold text-on-accent disabled:opacity-60";
 
 type Lesson = SchoolLesson & { done: LessonSignoff | null };
 
@@ -56,7 +56,7 @@ export function LessonScanForm({
         <input key={m.id} type="hidden" name="complete" value={m.number} />
       ))}
 
-      <fieldset className="flex flex-col gap-1.5 rounded-[20px] border border-line bg-surface p-4" data-testid="lesson-list">
+      <fieldset className="flex flex-col gap-1.5 rounded-[20px] bg-surface shadow-card p-4" data-testid="lesson-list">
         <legend className="sr-only">Lektion</legend>
         {/* Kørte lektioner vises ikke ved scanning (Michael 26. nov. 2026), kun hvor mange der er kørt. */}
         <p className="px-1 text-[13px] text-muted" data-testid="lessons-done">

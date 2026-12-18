@@ -56,7 +56,7 @@ export default async function BookPage({ searchParams }: PageProps<"/laerer/book
       )}
 
       {mine.length > 0 && (
-        <section className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-[18px]">
+        <section className="flex flex-col gap-2 rounded-[20px] bg-surface shadow-card p-[18px]">
           <h2 className="font-bold">Mine bookinger</h2>
           {mine.map((b) => (
             <Link
@@ -82,7 +82,7 @@ export default async function BookPage({ searchParams }: PageProps<"/laerer/book
       {list.map((r) => {
         const own = bookings.filter((b) => b.resourceId === r.id);
         return (
-          <section key={r.id} className="flex flex-col gap-2 rounded-[20px] border border-line bg-surface p-[18px]" data-testid="resource-card">
+          <section key={r.id} className="flex flex-col gap-2 rounded-[20px] bg-surface shadow-card p-[18px]" data-testid="resource-card">
             <div className="flex items-center justify-between gap-2">
               <b>
                 {r.name}
@@ -90,7 +90,7 @@ export default async function BookPage({ searchParams }: PageProps<"/laerer/book
               {date >= today && (
                 <Link
                   href={`/laerer/book/ny?ressource=${r.id}&dato=${date}`}
-                  className="inline-flex h-9 items-center rounded-[10px] border border-accent bg-accent px-3 text-sm font-bold text-on-accent"
+                  className="inline-flex h-9 items-center rounded-full border border-accent bg-accent px-3 text-sm font-bold text-on-accent"
                 >
                   Book
                 </Link>
@@ -125,7 +125,7 @@ export default async function BookPage({ searchParams }: PageProps<"/laerer/book
         );
       })}
       {!list.length && (
-        <p className="rounded-[20px] border border-line bg-surface p-[18px] text-sm text-muted">
+        <p className="rounded-[20px] bg-surface shadow-card p-[18px] text-sm text-muted">
           Ingen {kind === "room" ? "lokaler" : "køretøjer"} at booke.
         </p>
       )}

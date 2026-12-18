@@ -6,7 +6,7 @@ import { requireRole } from "@/lib/auth/session";
 import { createQuiz, deleteQuestion, deleteQuiz, startQuiz, updateQuiz } from "@/lib/quiz-actions";
 import { imageUrl, loadQuiz, loadQuizzes, type QuizSummary } from "@/lib/quiz-data";
 
-const box = "flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]";
+const box = "flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]";
 const LETTERS = ["A", "B", "C", "D"];
 
 // Quiz-oversigten for lærere og kontor: egne quizzer og skolens delte (flueben "Del med de andre lærere").
