@@ -24,7 +24,7 @@ export function Screen({
             </Link>
           )}
           <p className="text-[13px] text-muted">{sub}</p>
-          <h1 className="text-2xl font-bold">{title}</h1>
+          <h1 className="text-[28px] leading-tight font-bold">{title}</h1>
         </div>
         {action}
       </header>

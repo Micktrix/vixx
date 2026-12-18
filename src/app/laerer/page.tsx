@@ -10,7 +10,7 @@ import { getTeacher, isLocked, loadTeacherPeriod, type TeacherPeriod } from "./t
 
 const WEEKDAYS = ["Ma", "Ti", "On", "To", "Fr", "Lø", "Sø"];
 const dot = { pending: "bg-pend", approved: "bg-ok", rejected: "bg-bad" } as const;
-const navButton = "inline-flex size-[42px] items-center justify-center rounded-xl border border-line bg-surface text-lg";
+const navButton = "inline-flex size-11 items-center justify-center rounded-full bg-surface shadow-card text-lg";
 
 // Dage i perioden, hvor der var planlagt noget, men intet er registreret (og ingen godkendt ferie).
 function missingDays(period: TeacherPeriod, days: string[], today: string) {
@@ -83,7 +83,7 @@ export default async function InstructorCalendarPage({ searchParams }: PageProps
   return (
     <Screen title="Kalender" sub={`Hej ${teacher.user.fullName.split(" ")[0]}`} action={nav}>
       {waiting.length > 0 && (
-        <details className="group rounded-[16px] border border-accent-line bg-accent-bg" data-testid="waiting">
+        <details className="group rounded-[20px] bg-accent-bg" data-testid="waiting">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-2.5 [&::-webkit-details-marker]:hidden">
             <span className="text-[15px]">
               <b>{waitingCount === 1 ? "1 ting venter" : `${waitingCount} ting venter`}</b>
@@ -193,15 +193,15 @@ export default async function InstructorCalendarPage({ searchParams }: PageProps
                 aria-label={`${formatDate(d)}${regs.length ? `, ${registered} lektioner registreret` : ""}`}
                 aria-current={d === selected ? "date" : undefined}
                 className={[
-                  "flex h-[58px] flex-col items-center justify-start gap-0.5 rounded-xl border pt-1.5 text-[15px]",
-                  d === selected ? "border-accent bg-accent-bg" : isMissing ? "border-bad/40 bg-bad-bg" : "border-line bg-surface",
+                  "flex h-[58px] flex-col items-center justify-start gap-0.5 rounded-2xl pt-1.5 text-[15px]",
+                  d === selected ? "bg-accent text-on-accent shadow-card" : isMissing ? "bg-bad-bg ring-1 ring-bad/30 ring-inset" : "bg-surface shadow-card",
                   isWeekend(d) && d !== selected ? "text-muted" : "",
                   d === today ? "font-bold" : "",
                   canWork && d !== selected ? "ring-2 ring-ok/40 ring-inset" : "",
                 ].join(" ")}
               >
                 <span>{Number(d.slice(8))}</span>
-                <span className={`text-[10.5px] leading-none ${absent || holiday ? "text-muted" : "text-accent-ink"}`}>{label}</span>
+                <span className={`text-[10.5px] leading-none ${d === selected ? "text-on-accent/85" : absent || holiday ? "text-muted" : "text-accent-ink"}`}>{label}</span>
                 <span className="flex gap-0.5">
                   {regs.map((r) => (
                     <i key={r.id} className={`size-1.5 rounded-full ${dot[r.status]}`} />

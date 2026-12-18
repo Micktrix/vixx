@@ -8,7 +8,22 @@ import { deleteCanWork, deleteOwnLesson, deletePlannedLesson } from "./actions";
 import { isLocked, STATUS_LABEL, type Teacher, type TeacherPeriod } from "./teacher-data";
 
 const statusTone = { pending: "neutral", approved: "ok", rejected: "bad" } as const;
-const bigButton = "flex h-12 w-full items-center justify-center rounded-[14px] text-[15px] font-bold";
+const bigButton = "flex h-12 w-full items-center justify-center rounded-full text-[15px] font-bold";
+
+// Start- og sluttid over hinanden til venstre i lektionskortet ("08:00" fed, "09:30" dæmpet).
+function TimeColumn({ span }: { span: string }) {
+  const [from, to] = span.split("–");
+  return (
+    <span className="flex w-[52px] shrink-0 flex-col tabular-nums leading-tight">
+      {/* Tankestregen er skjult, men læses op og holder teksten "08:00–09:30" samlet. */}
+      <b className="text-[15px]">
+        {from}
+        {to && <span className="sr-only">–</span>}
+      </b>
+      {to && <span className="text-[13px] text-muted">{to}</span>}
+    </span>
+  );
+}
 
 // Dagspanelet under lærerens kalender, som i prototypen.
 export function DayPanel({
@@ -87,10 +102,9 @@ export function DayPanel({
         const editable = !locked && r.status !== "approved";
         const body = (
           <>
-            <span className="flex min-w-0 flex-col">
-              <span>
-                <span className="text-muted">{formatSpan(r)}</span> <b>{r.serviceName}</b>
-              </span>
+            <TimeColumn span={formatSpan(r)} />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <b>{r.serviceName}</b>
               {!r.scheduledLessonId && (
                 <span>
                   <Pill tone="accent">Uplanlagt</Pill>
@@ -116,9 +130,9 @@ export function DayPanel({
             </span>
           </>
         );
-        const cls = "flex items-start justify-between gap-3 rounded-xl border border-line px-3.5 py-2.5 text-[15px]";
+        const cls = "flex items-start justify-between gap-3 rounded-2xl bg-bg px-3.5 py-3 text-[15px]";
         return editable ? (
-          <Link key={r.id} href={`/laerer/registrer?id=${r.id}`} className={`${cls} hover:border-accent`} data-testid="registration">
+          <Link key={r.id} href={`/laerer/registrer?id=${r.id}`} className={`${cls} hover:ring-2 hover:ring-accent/40`} data-testid="registration">
             {body}
           </Link>
         ) : (
@@ -131,17 +145,18 @@ export function DayPanel({
       {open.map((l) => (
         <div
           key={l.id}
-          className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 ${
-            l.origin === "instructor" ? "border-line bg-bg" : "border-accent-line bg-accent-bg"
+          className={`flex items-center justify-between gap-3 rounded-2xl px-3.5 py-3 ${
+            l.origin === "instructor" ? "bg-bg" : "bg-accent-bg"
           }`}
           data-testid="planned"
         >
-          <span className="flex min-w-0 flex-col text-[15px]">
+          <TimeColumn span={formatSpan(l)} />
+          <span className="flex min-w-0 flex-1 flex-col text-[15px]">
             <span className="text-[12px] font-semibold text-muted">
               {l.planned ? "Planlagt" : l.origin === "instructor" ? "Planlagt af dig" : "Planlagt af kontoret"}
             </span>
             <span>
-              <b>{formatSpan(l)}</b> · {l.serviceName} · {l.count} lek.
+              <b>{l.serviceName}</b> · {l.count} lek.
               {lessonResources[l.id] && ` · ${lessonResources[l.id]}`}
             </span>
             {l.studentName && <span className="text-[13px] text-muted">{l.studentName.includes(",") ? "Elever" : "Elev"}: {l.studentName}</span>}
