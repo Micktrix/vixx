@@ -33,7 +33,7 @@ Reference for skærme og flow: `docs/prototype.html` (åbn i browser). Prototype
 ## Sprog og stil
 - **Al tekst i brugerfladen er på dansk.** Kort, venlig og konkret. Datoer som "Torsdag 29. oktober". Tid som "08:00–10:15". Beløb som "1.820 kr.".
 - Kode, tabeller og variabelnavne på **engelsk**.
-- Lys, rolig farvepalet (se prototypen): varm lys baggrund, hvide flader, én orange accentfarve (#DD7434), dæmpede statusfarver. Ingen navy, ingen mørk tilstand foreløbig.
+- Lys, rolig, nordisk farvepalet (nyt design 18. dec. 2026, erstatter prototypens orange): kølig lys baggrund (#F3F5F2), hvide flader, én fjordgrøn accentfarve (#1F6F78) med hvid tekst, dæmpede statusfarver. Overskrifter i Bricolage Grotesque, brødtekst i DM Sans. Ingen sorte knapper, ingen navy, ingen mørk tilstand foreløbig. Forslaget: https://claude.ai/artifact/J1ofvJ6jVDkkWKELRw2HWr
 
 ## Multi-tenant og sikkerhed (vigtigst)
 - Alle forretningstabeller har `school_id`. **RLS er slået til på alle tabeller**, og en bruger kan kun se data fra sin egen skole.

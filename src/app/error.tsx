@@ -36,7 +36,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-ink"
+            className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
           >
             Indlæs siden igen
           </button>
@@ -53,7 +53,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <button
           type="button"
           onClick={reset}
-          className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-ink"
+          className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
         >
           Prøv igen
         </button>

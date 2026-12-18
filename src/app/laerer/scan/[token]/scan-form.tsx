@@ -10,7 +10,7 @@ import { recordScan } from "./actions";
 const box = "flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-4";
 const check = "size-[20px] shrink-0 accent-accent";
 const primary =
-  "flex h-12 w-full items-center justify-center rounded-[14px] border border-accent bg-accent text-[15px] font-bold text-ink disabled:opacity-60";
+  "flex h-12 w-full items-center justify-center rounded-[14px] border border-accent bg-accent text-[15px] font-bold text-on-accent disabled:opacity-60";
 
 // Scanning af eleven (ombygning 21. nov. 2026): modulerne én gang med fremskridt, antal lektioner (1 = 45 min.),
 // modulets køreemner med flueben fra start, og afslutning af modulet i samme tryk, når minimum nås.

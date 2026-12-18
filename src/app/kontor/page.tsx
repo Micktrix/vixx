@@ -65,7 +65,7 @@ export default async function OfficeCalendarPage({ searchParams }: PageProps<"/k
           </Link>
           <Link
             href={planHref({ instructor: instructor ?? undefined, date: date >= today ? date : today })}
-            className="inline-flex h-10 items-center rounded-[10px] border border-accent bg-accent px-3.5 text-sm font-bold text-ink"
+            className="inline-flex h-10 items-center rounded-[10px] border border-accent bg-accent px-3.5 text-sm font-bold text-on-accent"
           >
             + Planlæg
           </Link>

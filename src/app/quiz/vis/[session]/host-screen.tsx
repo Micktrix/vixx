@@ -24,7 +24,7 @@ type HostState = {
 
 const COLORS = ["bg-[#c0392b]", "bg-[#2471a3]", "bg-[#b7950b]", "bg-[#1e8449]"];
 const LETTERS = ["A", "B", "C", "D"];
-const big = "inline-flex h-14 items-center rounded-2xl border border-accent bg-accent px-7 text-xl font-bold text-ink disabled:opacity-60";
+const big = "inline-flex h-14 items-center rounded-2xl border border-accent bg-accent px-7 text-xl font-bold text-on-accent disabled:opacity-60";
 
 // Storskærmen: QR-kode og deltagere, spørgsmål med nedtælling, svarfordeling og pointtavle. Spørger serveren
 // hvert sekund. Når tiden er gået, eller alle har svaret, vises svaret af sig selv.
@@ -120,7 +120,7 @@ export function HostScreen({ sessionId, code, joinUrl, qrSvg }: { sessionId: str
           <div className="flex items-start justify-between gap-6">
             <h2 className="text-4xl leading-tight font-bold">{q.text}</h2>
             {state.status === "question" && (
-              <span className="flex size-24 shrink-0 items-center justify-center rounded-full bg-accent text-4xl font-bold" data-testid="quiz-timer">
+              <span className="flex size-24 shrink-0 items-center justify-center rounded-full bg-accent text-4xl font-bold text-on-accent" data-testid="quiz-timer">
                 {q.secondsLeft}
               </span>
             )}

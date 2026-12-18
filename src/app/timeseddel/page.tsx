@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { PrintButton } from "./print-button";
 
 const navButton = "inline-flex h-10 items-center rounded-[10px] border border-line2 bg-surface px-3 text-sm font-semibold";
-const tab = (on: boolean) => `rounded-lg px-3 py-1.5 text-sm font-bold ${on ? "bg-accent text-ink" : "text-muted hover:text-ink"}`;
+const tab = (on: boolean) => `rounded-lg px-3 py-1.5 text-sm font-bold ${on ? "bg-accent text-on-accent" : "text-muted hover:text-ink"}`;
 
 type Row = {
   instructor_id: string;

@@ -83,7 +83,7 @@ export default async function InstructorMessagesPage() {
         <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 [&::-webkit-details-marker]:hidden">
           <b className="text-[16px]">
             Beskeder
-            {unread.length > 0 && <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-[12px] text-ink">{unread.length} nye</span>}
+            {unread.length > 0 && <span className="ml-2 rounded-full bg-accent px-2 py-0.5 text-[12px] text-on-accent">{unread.length} nye</span>}
           </b>
           <span className="text-muted transition-transform group-open:rotate-180">▾</span>
         </summary>

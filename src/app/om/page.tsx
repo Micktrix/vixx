@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Kontoret planlægger, lærerne registrerer fra telefonen, eleverne følger deres forløb, og lønnen er klar til Dataløn. Alt samlet ét sted.",
 };
 
-const primary = "inline-flex h-12 items-center rounded-[14px] border border-accent bg-accent px-5 text-[15px] font-bold text-ink";
+const primary = "inline-flex h-12 items-center rounded-[14px] border border-accent bg-accent px-5 text-[15px] font-bold text-on-accent";
 const secondary = "inline-flex h-12 items-center rounded-[14px] border border-line2 bg-surface px-5 text-[15px] font-bold";
 
 export default function LandingPage() {
@@ -140,7 +140,7 @@ export default function LandingPage() {
               <span
                 key={n}
                 className={`flex aspect-square items-center justify-center rounded-lg text-sm font-bold ${
-                  i < 7 ? "bg-ok text-white" : i === 7 ? "bg-accent text-ink" : "border border-line2 bg-surface text-muted"
+                  i < 7 ? "bg-ok text-white" : i === 7 ? "bg-accent text-on-accent" : "border border-line2 bg-surface text-muted"
                 }`}
               >
                 {n}
@@ -237,7 +237,7 @@ function PhoneMock() {
             <span className={`text-sm font-semibold ${l.tone}`}>{l.status}</span>
           </div>
         ))}
-        <span className="mt-1 flex h-11 items-center justify-center rounded-[14px] bg-accent text-[15px] font-bold text-ink">Til løn</span>
+        <span className="mt-1 flex h-11 items-center justify-center rounded-[14px] bg-accent text-[15px] font-bold text-on-accent">Til løn</span>
       </div>
     </div>
   );

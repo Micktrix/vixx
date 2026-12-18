@@ -38,7 +38,7 @@ export function BottomNav({ unread }: { unread: number }) {
             {t.href === "/laerer/beskeder" && unread > 0 && (
               <span
                 aria-label={`${unread} ulæste`}
-                className="absolute -top-1 right-3 min-w-[18px] rounded-full bg-accent px-1 text-center text-[11px] leading-[18px] font-bold text-ink"
+                className="absolute -top-1 right-3 min-w-[18px] rounded-full bg-accent px-1 text-center text-[11px] leading-[18px] font-bold text-on-accent"
               >
                 {unread}
               </span>

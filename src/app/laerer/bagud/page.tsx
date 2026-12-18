@@ -17,7 +17,7 @@ export default async function TeacherBehindPage({ searchParams }: PageProps<"/la
     <Screen title="Planlæg" sub={teacher.membership.schoolName}>
       <Link
         href="/laerer/planlaeg"
-        className="flex h-12 w-full items-center justify-center rounded-[14px] border border-accent bg-accent text-[15px] font-bold text-ink"
+        className="flex h-12 w-full items-center justify-center rounded-[14px] border border-accent bg-accent text-[15px] font-bold text-on-accent"
       >
         + Planlæg undervisning
       </Link>

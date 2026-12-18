@@ -1,31 +1,33 @@
 @import "tailwindcss";
 
-/* Farver og typografi fra docs/prototype.html. Ingen mørk tilstand foreløbig. */
+/* Nordisk palet (nyt design 18. dec. 2026): fjordgrøn accent med hvid tekst. Ingen mørk tilstand foreløbig. */
 @theme {
-  --color-bg: #f5f4f2;
+  --color-bg: #f3f5f2;
   --color-surface: #ffffff;
-  --color-ink: #262422;
-  --color-muted: #716c66;
-  --color-line: #e8e5e1;
-  --color-line2: #d9d5cf;
-  --color-soft: #f0eeeb;
+  --color-ink: #1e2422;
+  --color-muted: #5c6461;
+  --color-line: #e3e7e2;
+  --color-line2: #d3d9d4;
+  --color-soft: #ecefeb;
 
-  --color-accent: #dd7434;
-  --color-accent-ink: #a9531d;
-  --color-accent-bg: #fbf0e7;
-  --color-accent-line: #f0cbae;
+  --color-accent: #1f6f78;
+  --color-on-accent: #ffffff; /* tekst på accentfarven */
+  --color-accent-ink: #1a6670;
+  --color-accent-bg: #e2eff0;
+  --color-accent-line: #a9cdd0;
 
   --color-ok: #3d7a55;
   --color-ok-bg: #e8f1ea;
   --color-bad: #b0453a;
   --color-bad-bg: #faebe8;
-  --color-pend: #716c66;
-  --color-pend-bg: #f1eee9;
+  --color-pend: #5c6461;
+  --color-pend-bg: #ecefeb;
   --color-warn: #8a6a12; /* gul: booket i faktaboksen */
   --color-warn-bg: #fbf3d4;
   --color-warn-line: #ecd98f;
 
   --font-sans: var(--font-dm-sans), Helvetica, Arial, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-dm-sans), Helvetica, Arial, sans-serif;
 }
 
 :root {
@@ -43,4 +45,16 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/* Overskrifter i Bricolage Grotesque, tal med lige bredde så tider og beløb flugter. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.tabular-nums,
+time {
+  font-variant-numeric: tabular-nums;
 }

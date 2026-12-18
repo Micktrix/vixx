@@ -8,7 +8,7 @@ import { deleteFolder, deleteMaterial, moveMaterial, saveFolder } from "@/lib/ma
 import { formatSize, loadFolders, loadMaterials, type Folder, type Material } from "@/lib/materials";
 
 const box = "flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[18px]";
-const tab = (on: boolean) => `flex-1 rounded-lg px-3 py-1.5 text-center text-sm font-bold ${on ? "bg-accent text-ink" : "text-muted hover:text-ink"}`;
+const tab = (on: boolean) => `flex-1 rounded-lg px-3 py-1.5 text-center text-sm font-bold ${on ? "bg-accent text-on-accent" : "text-muted hover:text-ink"}`;
 
 // Vidensbanken for lærere og kontor: skolens mapper (oprettet af admin) og egne, private materialer.
 // Bruges både i kontoret og i lærer-appen; `base` er sidens adresse.
@@ -161,7 +161,7 @@ function MaterialRow({
             Åbn
           </a>
           {m.kind === "file" && (
-            <a href={`/api/materialer/${m.id}?hent`} className="rounded-xl border border-accent bg-accent px-3 py-1.5 text-sm font-bold text-ink">
+            <a href={`/api/materialer/${m.id}?hent`} className="rounded-xl border border-accent bg-accent px-3 py-1.5 text-sm font-bold text-on-accent">
               Hent
             </a>
           )}

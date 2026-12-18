@@ -42,7 +42,7 @@ export default async function PlatformPage() {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/platform/ny"
-            className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-ink"
+            className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
           >
             + Ny skole
           </Link>

@@ -60,7 +60,7 @@ export async function StudentHome({
 
   return (
     <Screen title={`Hej ${firstName}`} sub={schoolName} action={action}>
-      <Link href={qrHref} className="flex items-center justify-center rounded-[18px] bg-accent px-4 py-4 text-[17px] font-bold text-ink">
+      <Link href={qrHref} className="flex items-center justify-center rounded-[18px] bg-accent px-4 py-4 text-[17px] font-bold text-on-accent">
         Vis min QR-kode
       </Link>
       <ToConfirmBox items={(toConfirm ?? []) as ToConfirm[]} hasSignature={!!signature} />

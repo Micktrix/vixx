@@ -85,7 +85,7 @@ export function MaterialAddForm({ folders, defaultFolderId = "" }: { folders: Fo
             type="button"
             onClick={() => setKind(k)}
             aria-pressed={kind === k}
-            className={`flex-1 rounded-lg px-3 py-1.5 ${kind === k ? "bg-accent text-ink" : "text-muted"}`}
+            className={`flex-1 rounded-lg px-3 py-1.5 ${kind === k ? "bg-accent text-on-accent" : "text-muted"}`}
           >
             {k === "file" ? "Fil" : "Link"}
           </button>

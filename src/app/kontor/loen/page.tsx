@@ -85,7 +85,7 @@ export default async function PayrollPage({ searchParams }: PageProps<"/kontor/l
           <a
             href={`/kontor/loen/eksport?periode=${period.start}`}
             download
-            className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-ink"
+            className="inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent"
           >
             Eksport til Dataløn (CSV)
           </a>

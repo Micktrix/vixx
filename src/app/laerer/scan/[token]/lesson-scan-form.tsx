@@ -9,7 +9,7 @@ import { recordLessonScan } from "./actions";
 
 const check = "size-[20px] shrink-0 accent-accent";
 const primary =
-  "flex h-12 w-full items-center justify-center rounded-[14px] border border-accent bg-accent text-[15px] font-bold text-ink disabled:opacity-60";
+  "flex h-12 w-full items-center justify-center rounded-[14px] border border-accent bg-accent text-[15px] font-bold text-on-accent disabled:opacity-60";
 
 type Lesson = SchoolLesson & { done: LessonSignoff | null };
 

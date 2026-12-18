@@ -77,7 +77,7 @@ export function EuSignForm({ studentId, topics, drives, today }: { studentId: st
         <button
           type="submit"
           disabled={pending || count === 0}
-          className="self-start rounded-[12px] border border-accent bg-accent px-4 py-2 text-sm font-bold text-ink disabled:opacity-60"
+          className="self-start rounded-[12px] border border-accent bg-accent px-4 py-2 text-sm font-bold text-on-accent disabled:opacity-60"
         >
           {pending ? "Gemmer …" : count ? `Bekræft EU (${count})` : "Vælg emner eller en køretime"}
         </button>

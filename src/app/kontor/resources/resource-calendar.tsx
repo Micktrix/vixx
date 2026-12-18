@@ -48,7 +48,7 @@ export async function ResourceCalendar({ kind, searchParams }: { kind: ResourceK
         </div>
         <Link
           href={bookingHref({ date: date >= today ? date : today, resource: list[0]?.id })}
-          className="inline-flex h-10 items-center rounded-[10px] border border-accent bg-accent px-3.5 text-sm font-bold text-ink"
+          className="inline-flex h-10 items-center rounded-[10px] border border-accent bg-accent px-3.5 text-sm font-bold text-on-accent"
         >
           + Book {KIND_LABEL[kind].one}
         </Link>

@@ -43,7 +43,7 @@ export default async function BookPage({ searchParams }: PageProps<"/laerer/book
             key={k}
             href={href({ type: k })}
             aria-current={k === kind ? "page" : undefined}
-            className={`flex-1 rounded-[10px] py-2 text-center text-sm font-bold ${k === kind ? "bg-accent text-ink" : "text-muted"}`}
+            className={`flex-1 rounded-[10px] py-2 text-center text-sm font-bold ${k === kind ? "bg-accent text-on-accent" : "text-muted"}`}
           >
             {k === "room" ? "Lokaler" : "Køretøjer"}
           </Link>
@@ -90,7 +90,7 @@ export default async function BookPage({ searchParams }: PageProps<"/laerer/book
               {date >= today && (
                 <Link
                   href={`/laerer/book/ny?ressource=${r.id}&dato=${date}`}
-                  className="inline-flex h-9 items-center rounded-[10px] border border-accent bg-accent px-3 text-sm font-bold text-ink"
+                  className="inline-flex h-9 items-center rounded-[10px] border border-accent bg-accent px-3 text-sm font-bold text-on-accent"
                 >
                   Book
                 </Link>

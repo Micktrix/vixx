@@ -12,7 +12,7 @@ export function PartSwitch({ teaches, demo, className = "" }: { teaches: boolean
       href={href}
       aria-current={current === part ? "page" : undefined}
       className={`flex-1 rounded-lg px-3 py-1.5 text-center text-sm font-bold ${
-        current === part ? "bg-accent text-ink" : "text-muted hover:text-ink"
+        current === part ? "bg-accent text-on-accent" : "text-muted hover:text-ink"
       }`}
     >
       {label}

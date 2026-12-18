@@ -11,7 +11,7 @@ import { saveTeam, setTeamActive } from "./actions";
 import { FINISH_LABEL, isEuKind, loadStudents, progress } from "./data";
 import { ProgressBar } from "./progress-bar";
 
-const linkButton = "inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-ink";
+const linkButton = "inline-flex h-11 items-center rounded-xl border border-accent bg-accent px-4 text-[15px] font-bold text-on-accent";
 
 // Kontor → Elever: søgning efter en elev på tværs af hold, nyt hold, og holdene som liste (aktive først,
 // afsluttede nederst) med elevernes fremskridt i forløbet.

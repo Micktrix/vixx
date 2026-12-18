@@ -27,7 +27,7 @@ export function RepetitionForm({ token, studentId }: { token: string; studentId:
       <button
         type="submit"
         disabled={pending}
-        className="flex h-12 w-full items-center justify-center rounded-[14px] border border-accent bg-accent text-[15px] font-bold text-ink disabled:opacity-60"
+        className="flex h-12 w-full items-center justify-center rounded-[14px] border border-accent bg-accent text-[15px] font-bold text-on-accent disabled:opacity-60"
       >
         {pending ? "Registrerer …" : "Registrér repetition"}
       </button>

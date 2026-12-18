@@ -30,7 +30,7 @@ function Badge({ count }: { count: number }) {
   return (
     <span
       aria-label={`${count} venter`}
-      className="ml-auto min-w-[22px] rounded-full bg-accent px-1.5 text-center text-[12px] leading-[22px] font-bold text-ink"
+      className="ml-auto min-w-[22px] rounded-full bg-accent px-1.5 text-center text-[12px] leading-[22px] font-bold text-on-accent"
     >
       {count}
     </span>
