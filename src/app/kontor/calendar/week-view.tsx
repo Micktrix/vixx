@@ -53,10 +53,10 @@ export function WeekView({ schedule, weekStart, today }: { schedule: Schedule; w
                   return (
                     <td key={d} className={`px-1.5 py-1.5 ${d < today ? "bg-soft/60" : ""}`}>
                       <div className="flex flex-col gap-1">
-                        {day.holiday === "approved" && <span className="rounded-md bg-soft px-1.5 py-1 font-bold text-muted">Ferie</span>}
+                        {day.holiday === "approved" && <span className="rounded-lg bg-soft px-1.5 py-1 font-bold text-muted">Ferie</span>}
                         {day.holiday === "pending" && <span className="text-[11px] font-semibold text-accent-ink">Ferie anmodet</span>}
                         {absences.map((a) => (
-                          <span key={a.id} className="rounded-md bg-bad-bg px-1.5 py-1 text-bad">
+                          <span key={a.id} className="rounded-lg bg-bad-bg px-1.5 py-1 text-bad">
                             {REASON_LABEL[a.reason]} {formatSpan(a)}
                           </span>
                         ))}
@@ -64,7 +64,7 @@ export function WeekView({ schedule, weekStart, today }: { schedule: Schedule; w
                           <Link
                             key={l.id}
                             href={planHref({ lesson: l.id })}
-                            className="rounded-md border border-accent-line bg-accent-bg px-1.5 py-1 hover:border-accent"
+                            className="rounded-lg bg-accent-bg px-2 py-1 hover:ring-2 hover:ring-accent/40"
                           >
                             <b>{l.start}</b> {l.serviceName} · {l.count}
                           </Link>
@@ -73,14 +73,14 @@ export function WeekView({ schedule, weekStart, today }: { schedule: Schedule; w
                           <Link
                             key={b.id}
                             href={`/kontor/booking?id=${b.id}`}
-                            className="rounded-md border border-line2 bg-soft px-1.5 py-1 hover:border-ink/40"
+                            className="rounded-lg bg-soft px-2 py-1 hover:ring-2 hover:ring-ink/20"
                           >
                             <b>{fromMinutes(b.from)}</b> {b.title}
                           </Link>
                         ))}
                         {instructor.onRequest &&
                           day.canWork.map((c, i) => (
-                            <span key={i} className="rounded-md bg-ok-bg px-1.5 py-1 text-ok">
+                            <span key={i} className="rounded-lg bg-ok-bg px-1.5 py-1 text-ok">
                               Kan {formatSpan(c)}
                             </span>
                           ))}

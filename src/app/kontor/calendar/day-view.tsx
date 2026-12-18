@@ -81,7 +81,7 @@ export function DayView({ schedule, date, past }: { schedule: Schedule; date: st
                     <span
                       key={i}
                       title={`Kan arbejde ${formatSpan(c)}`}
-                      className="absolute inset-y-1 rounded-md bg-ok-bg"
+                      className="absolute inset-y-1 rounded-xl border-[1.5px] border-dashed border-ok/40 bg-ok-bg/60"
                       style={pos(c)}
                     />
                   ))}
@@ -90,7 +90,7 @@ export function DayView({ schedule, date, past }: { schedule: Schedule; date: st
                     key={a.id}
                     href={absenceHref({ absence: a.id })}
                     title={`${REASON_LABEL[a.reason]} ${formatSpan(a)}${a.note ? ` – ${a.note}` : ""}`}
-                    className="absolute inset-y-2 overflow-hidden rounded-lg border border-bad/30 bg-bad-bg px-2 py-1 text-[12px] text-bad"
+                    className="absolute inset-y-2 overflow-hidden rounded-xl bg-bad-bg px-2.5 py-1 text-[12px] text-bad"
                     style={pos(a)}
                   >
                     <b>{REASON_LABEL[a.reason]}</b> {formatSpan(a)}
@@ -101,7 +101,7 @@ export function DayView({ schedule, date, past }: { schedule: Schedule; date: st
                     key={b.id}
                     href={`/kontor/booking?id=${b.id}`}
                     title={`${b.title} · ${b.resourceName} ${formatSpan(b)}`}
-                    className="absolute inset-y-2 overflow-hidden rounded-lg border border-line2 bg-soft px-2 py-1 text-[12px] leading-tight hover:border-ink/40"
+                    className="absolute inset-y-2 overflow-hidden rounded-xl bg-soft px-2.5 py-1 text-[12px] leading-tight hover:ring-2 hover:ring-ink/20"
                     style={pos(b)}
                     data-testid="booking-block"
                   >
@@ -117,7 +117,7 @@ export function DayView({ schedule, date, past }: { schedule: Schedule; date: st
                     key={l.id}
                     href={planHref({ lesson: l.id })}
                     title={`${formatSpan(l)} ${l.serviceName} · ${l.count} lek.${l.studentName ? ` · ${l.studentName}` : ""}`}
-                    className="absolute inset-y-2 overflow-hidden rounded-lg border border-accent-line bg-accent-bg px-2 py-1 text-[12px] leading-tight hover:border-accent"
+                    className="absolute inset-y-2 overflow-hidden rounded-xl bg-accent-bg px-2.5 py-1 text-[12px] leading-tight hover:ring-2 hover:ring-accent/40"
                     style={pos(l)}
                     data-testid="lesson-block"
                   >

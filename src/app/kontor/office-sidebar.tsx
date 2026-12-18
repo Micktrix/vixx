@@ -21,8 +21,8 @@ type Props = {
 };
 
 const itemClass = (current: boolean) =>
-  `flex w-full items-center gap-2 rounded-[10px] px-3 py-2.5 text-[15px] whitespace-nowrap min-[860px]:gap-3.5 ${
-    current ? "bg-accent-bg font-bold text-accent-ink" : "font-medium text-muted hover:bg-soft"
+  `flex w-full items-center gap-2 rounded-[12px] px-3 py-2.5 text-[15px] whitespace-nowrap min-[860px]:gap-3.5 ${
+    current ? "bg-accent-bg font-bold text-accent-ink" : "font-semibold text-ink/75 hover:bg-soft hover:text-ink"
   }`;
 
 function Badge({ count }: { count: number }) {
@@ -50,7 +50,7 @@ export function OfficeSidebar({ schoolName, schoolLogo, userName, canSwitchSchoo
   return (
     <nav
       aria-label="Kontormenu"
-      className="border-b border-line bg-surface min-[860px]:sticky min-[860px]:top-0 min-[860px]:h-screen min-[860px]:w-60 min-[860px]:shrink-0 min-[860px]:border-r min-[860px]:border-b-0"
+      className="bg-surface shadow-[0_1px_0_var(--color-line)] min-[860px]:sticky min-[860px]:top-0 min-[860px]:h-screen min-[860px]:w-62 min-[860px]:shrink-0 min-[860px]:shadow-[1px_0_0_var(--color-line)]"
     >
       <div className="flex flex-row flex-wrap gap-1 p-2.5 min-[860px]:h-full min-[860px]:flex-col min-[860px]:flex-nowrap min-[860px]:overflow-y-auto min-[860px]:px-3 min-[860px]:py-5">
         <div className="hidden items-center gap-3 px-2 pb-5 min-[860px]:flex">
@@ -61,7 +61,7 @@ export function OfficeSidebar({ schoolName, schoolLogo, userName, canSwitchSchoo
             <LogoMark />
           )}
           <div className="min-w-0">
-            <b className="block text-[15px]">Timeregistrering</b>
+            <b className="block font-display text-[19px] leading-tight">Vixx</b>
             <span className="text-[13px] text-muted">{schoolName}</span>
           </div>
         </div>

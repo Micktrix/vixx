@@ -83,16 +83,16 @@ export default async function OfficeCalendarPage({ searchParams }: PageProps<"/k
           <Link href={calendarHref({ ...params, date: step(1) })} aria-label="Næste" className={button}>
             ›
           </Link>
-          <h2 className="ml-1 text-lg font-bold">{title}</h2>
+          <h2 className="ml-1 text-xl font-bold">{title}</h2>
         </div>
-        <nav aria-label="Visning" className="flex rounded-[10px] border border-line2 bg-surface p-0.5">
+        <nav aria-label="Visning" className="flex gap-1 rounded-full bg-soft p-1">
           {VIEWS.map((v) => (
             <Link
               key={v.view}
               href={calendarHref({ ...params, view: v.view })}
               aria-current={v.view === view ? "page" : undefined}
-              className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold ${
-                v.view === view ? "bg-accent-bg text-accent-ink" : "text-muted"
+              className={`rounded-full px-4 py-1.5 text-sm font-semibold ${
+                v.view === view ? "bg-surface font-bold text-ink shadow-card" : "text-muted hover:text-ink"
               }`}
             >
               {v.label}
