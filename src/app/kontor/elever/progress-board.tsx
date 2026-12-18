@@ -10,7 +10,7 @@ import { progress, type BoardPlan, type CourseInfo, type StudentInfo, type EuTot
 
 // Forløbstavle: én række pr. elev med elevens egne overskrifter over boksene (Michael 26. nov. 2026): lektionerne
 // 1–9 (lektionsplanen) eller modulerne (B), "Kørt"/"Afsluttet", og faktaboksen KTA, Mørke, Teori, Køre (grå/gul/grøn).
-// Har eleven EU, står EU på en linje under. Grøn = kørt/afsluttet/bestået, orange = modul i gang, gul = booket.
+// Har eleven EU, står EU på en linje under. Grøn = kørt/afsluttet/bestået, blågrøn (accent) = modul i gang, gul = booket.
 const SHORT = { kta: "KTA", dark: "Mørke", theory_test: "Teori", driving_test: "Køre" } as const;
 // Samme felt som faktaboksen: ✓ (grøn), "…" (gul, modul i gang) eller "–" (grå).
 const box = "inline-block min-w-[28px] rounded-md border px-1.5 py-0.5 text-center text-[12px] font-semibold whitespace-nowrap";

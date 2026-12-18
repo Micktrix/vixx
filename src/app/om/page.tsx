@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const primary = "inline-flex h-12 items-center rounded-full border border-accent bg-accent px-5 text-[15px] font-bold text-on-accent";
-const secondary = "inline-flex h-12 items-center rounded-[14px] border border-line2 bg-surface px-5 text-[15px] font-bold";
+const secondary = "inline-flex h-12 items-center rounded-full border border-line2 bg-surface px-5 text-[15px] font-bold";
 
 export default function LandingPage() {
   return (
@@ -36,7 +36,7 @@ export default function LandingPage() {
           <a href="#kontakt" className="hidden text-muted hover:text-ink sm:inline">
             Kontakt
           </a>
-          <a href={APP_URL} className="inline-flex h-10 items-center rounded-xl border border-line2 bg-surface px-4">
+          <a href={APP_URL} className="inline-flex h-10 items-center rounded-full border border-line2 bg-surface px-4">
             Log ind
           </a>
         </span>
@@ -44,10 +44,10 @@ export default function LandingPage() {
 
       <header className="mx-auto grid w-full max-w-[1120px] items-center gap-10 px-5 pt-8 pb-16 md:grid-cols-[1.1fr_1fr]">
         <div className="flex flex-col gap-5">
-          <p className="w-fit rounded-full border border-accent-line bg-accent-bg px-3 py-1 text-sm font-semibold text-accent-ink">
+          <p className="w-fit rounded-full bg-accent-bg px-3.5 py-1.5 text-sm font-semibold text-accent-ink">
             Til køreskoler
           </p>
-          <h1 className="text-[40px] leading-[1.1] font-bold sm:text-[52px]">Planlægning og timeregistrering, samlet ét sted</h1>
+          <h1 className="text-[40px] leading-[1.05] font-bold tracking-[-0.02em] sm:text-[56px]">Planlægning og timeregistrering, samlet ét sted</h1>
           <p className="max-w-[520px] text-lg text-muted">
             Kontoret planlægger, lærerne registrerer fra telefonen, eleverne følger deres forløb, og lønnen er klar til Dataløn. Slut med
             papirsedler og regneark.
@@ -64,7 +64,7 @@ export default function LandingPage() {
         <PhoneMock />
       </header>
 
-      <section className="border-y border-line bg-surface">
+      <section className="bg-surface">
         <div className="mx-auto grid w-full max-w-[1120px] gap-6 px-5 py-14 md:grid-cols-3">
           <Role
             icon={icons.chart}
@@ -120,7 +120,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="eleven" className="scroll-mt-6 border-y border-line bg-surface">
+      <section id="eleven" className="scroll-mt-6 bg-surface">
         <div className="mx-auto grid w-full max-w-[1120px] items-center gap-10 px-5 py-16 md:grid-cols-2">
           <div className="flex flex-col gap-4">
             <h2 className="text-[32px] font-bold">Modulplanen, uden papir</h2>
@@ -135,7 +135,7 @@ export default function LandingPage() {
               <Check>En afslutning kan aldrig slettes</Check>
             </ul>
           </div>
-          <div className="grid grid-cols-6 gap-1.5 rounded-[20px] border border-line bg-bg p-5" aria-hidden="true">
+          <div className="grid grid-cols-6 gap-1.5 rounded-[24px] bg-bg p-5" aria-hidden="true">
             {["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"].map((n, i) => (
               <span
                 key={n}
@@ -146,7 +146,7 @@ export default function LandingPage() {
                 {n}
               </span>
             ))}
-            <p className="col-span-6 mt-2 text-[13px] text-muted">Grøn: gennemført · Orange: venter på elevens bekræftelse · Grå: mangler</p>
+            <p className="col-span-6 mt-2 text-[13px] text-muted">Grøn: gennemført · Blågrøn: venter på elevens bekræftelse · Hvid: mangler</p>
           </div>
         </div>
       </section>
@@ -162,7 +162,7 @@ export default function LandingPage() {
       </section>
 
       <section id="kontakt" className="scroll-mt-6 px-5 pb-16">
-        <div className="mx-auto flex w-full max-w-[1120px] flex-col items-start gap-4 rounded-[24px] border border-accent-line bg-accent-bg p-8 sm:p-10">
+        <div className="mx-auto flex w-full max-w-[1120px] flex-col items-start gap-4 rounded-[28px] bg-accent-bg p-8 sm:p-10">
           <h2 className="text-[30px] font-bold">Vil du se Vixx i brug?</h2>
           <p className="max-w-[560px] text-lg">Skriv til os, så viser vi, hvordan Vixx kan bruges på jeres køreskole.</p>
           <a href={DEMO_MAIL} className={primary}>
@@ -191,7 +191,7 @@ export default function LandingPage() {
 function Role({ icon, title, text }: { icon: ReactNode; title: string; text: string }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="flex size-11 items-center justify-center rounded-xl bg-accent-bg text-accent-ink">{icon}</span>
+      <span className="flex size-12 items-center justify-center rounded-2xl bg-accent-bg text-accent-ink">{icon}</span>
       <h3 className="text-xl font-bold">{title}</h3>
       <p className="text-muted">{text}</p>
     </div>
@@ -219,22 +219,23 @@ function Check({ children }: { children: ReactNode }) {
 // En stiliseret telefon med lærerens dag, som i appen. Kun en tegning.
 function PhoneMock() {
   const lessons = [
-    { time: "08:00–09:30", what: "Amu C", status: "Godkendt", tone: "text-ok" },
-    { time: "10:00–11:30", what: "C privat", status: "Afventer", tone: "text-muted" },
-    { time: "12:00–13:30", what: "Amu-teori", status: "Planlagt", tone: "text-accent-ink" },
+    { time: "08:00–09:30", what: "Amu C", status: "Godkendt", tone: "bg-ok-bg text-ok" },
+    { time: "10:00–11:30", what: "C privat", status: "Afventer", tone: "bg-pend-bg text-pend" },
+    { time: "12:00–13:30", what: "Amu-teori", status: "Planlagt", tone: "bg-accent-bg text-accent-ink" },
   ];
   return (
-    <div className="mx-auto w-full max-w-[340px] rounded-[36px] border border-line bg-bg p-5 shadow-[0_20px_50px_-30px_rgba(38,36,34,0.35)]" aria-hidden="true">
+    <div className="mx-auto w-full max-w-[340px] rounded-[36px] bg-bg p-5 shadow-[0_0_0_1px_var(--color-line),0_30px_60px_-30px_rgb(30_36_34/0.35)]" aria-hidden="true">
       <p className="text-[13px] text-muted">Hej Lars</p>
-      <p className="mb-4 text-2xl font-bold">Torsdag 12. november</p>
+      <p className="mb-4 font-display text-[26px] leading-tight font-bold tracking-[-0.01em]">Torsdag 12. november</p>
       <div className="flex flex-col gap-2.5">
         {lessons.map((l) => (
-          <div key={l.time} className="flex items-center justify-between rounded-[16px] bg-surface shadow-card px-4 py-3">
-            <span>
-              <b className="block">{l.time}</b>
-              <span className="text-[13px] text-muted">{l.what}</span>
+          <div key={l.time} className="flex items-center gap-3 rounded-[18px] bg-surface px-4 py-3 shadow-card">
+            <span className="flex w-[48px] flex-col leading-tight tabular-nums">
+              <b>{l.time.split("–")[0]}</b>
+              <span className="text-[13px] text-muted">{l.time.split("–")[1]}</span>
             </span>
-            <span className={`text-sm font-semibold ${l.tone}`}>{l.status}</span>
+            <b className="flex-1">{l.what}</b>
+            <span className={`rounded-full px-2.5 py-1 text-[12px] font-bold ${l.tone}`}>{l.status}</span>
           </div>
         ))}
         <span className="mt-1 flex h-11 items-center justify-center rounded-full bg-accent text-[15px] font-bold text-on-accent">Til løn</span>

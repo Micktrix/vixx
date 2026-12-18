@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-// Logoet (uret på orange baggrund) som PNG i en given størrelse. Maskable: motivet holdes inden for midten.
+// Logoet (uret på fjordgrøn baggrund) som PNG i en given størrelse. Maskable: motivet holdes inden for midten.
 export function appIcon(size: number) {
   return new ImageResponse(
     (
