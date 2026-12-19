@@ -127,7 +127,7 @@ export function PracticeRunner({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={q.imageUrl} alt="" className="w-full rounded-[14px] object-contain" />
           )}
-          <h2 className="text-lg font-bold">{q.text}</h2>
+          <h2 className="text-lg font-bold sm:text-xl">{q.text}</h2>
           <div role="radiogroup" className="flex flex-col gap-2">
             {q.answers.map((answer, i) => (
               <button

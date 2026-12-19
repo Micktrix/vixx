@@ -28,10 +28,12 @@ export function StudentNav({
   links = APP,
   current,
   show = DEFAULT,
+  variant = "bottom",
 }: {
   links?: Partial<Record<StudentTab, string>>;
   current?: StudentTab;
   show?: StudentTab[];
+  variant?: "bottom" | "top"; // "top": vandret menu i topbjælken på en computer (Kurser)
 }) {
   const pathname = usePathname();
   const isCurrent = (key: StudentTab) =>
@@ -39,7 +41,11 @@ export function StudentNav({
   return (
     <nav
       aria-label="Elevmenu"
-      className="box-content flex h-[70px] shrink-0 items-center justify-around border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
+      className={
+        variant === "top"
+          ? "flex items-center gap-2"
+          : "box-content flex h-[70px] shrink-0 items-center justify-around border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
+      }
     >
       {tabs
         .filter((t) => show.includes(t.key) && links[t.key])
@@ -48,7 +54,7 @@ export function StudentNav({
             key={t.key}
             href={links[t.key]!}
             aria-current={isCurrent(t.key) ? "page" : undefined}
-            className={`flex min-w-[64px] flex-col items-center gap-1 text-xs ${isCurrent(t.key) ? "font-bold text-accent-ink" : "font-semibold text-muted"}`}
+            className={`${variant === "top" ? "flex items-center gap-2 rounded-full px-4 py-2 text-sm" : "flex min-w-[64px] flex-col items-center gap-1 text-xs"} ${isCurrent(t.key) ? `font-bold text-accent-ink ${variant === "top" ? "bg-accent-bg" : ""}` : "font-semibold text-muted"}`}
           >
             {t.icon}
             {t.label}

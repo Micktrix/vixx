@@ -42,16 +42,16 @@ export function ChapterReader({
           <span key={i} className={`h-1.5 flex-1 rounded-full ${i <= index ? "bg-accent" : "bg-line"}`} />
         ))}
       </div>
-      <div className="flex flex-col gap-3 rounded-[20px] bg-surface p-[18px] shadow-card">
+      <div className="flex flex-col gap-3 rounded-[20px] bg-surface p-[18px] shadow-card sm:p-7">
         <p className="text-[13px] font-semibold text-muted">
           Side {index + 1} af {total}
         </p>
-        <h2 className="text-xl font-bold">{page.heading}</h2>
+        <h2 className="text-xl font-bold sm:text-2xl">{page.heading}</h2>
         {page.imageUrl && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={page.imageUrl} alt="" className="w-full rounded-[14px] object-cover" />
         )}
-        <div className="flex flex-col gap-3 text-[16px] leading-relaxed">
+        <div className="flex flex-col gap-3 text-[16px] leading-relaxed sm:text-[18px]">
           {page.body
             .split(/\n\s*\n/)
             .filter((p) => p.trim())

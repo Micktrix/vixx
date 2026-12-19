@@ -4,12 +4,13 @@ import { ActionForm, CheckChip } from "@/core/ui/form";
 import { Pill } from "@/core/ui/pill";
 import { buttonClass, inputClass } from "@/core/ui/styles";
 import { KURSISTER } from "@/modules/kurser/paths";
-import { saveTraineeRuns } from "@/modules/kurser/training-actions";
+import { addExistingParticipant, saveTraineeRuns } from "@/modules/kurser/training-actions";
 import { loadCategories, loadRuns, loadTrainees } from "@/modules/kurser/training-data";
 import { box, Field, PageHeader } from "@/modules/kurser/ui/parts";
 import { QuickAdd } from "@/modules/kurser/ui/quick-add";
 
-// Kursister: søg, opret hurtigt (navn og telefon) og sæt flueben ved de hold, de skal være på.
+// Kursister: opret hurtigt (navn og telefon) og sæt dem på et hold. Listen viser kun dem uden hold;
+// søgningen finder alle (og kan flytte dem mellem hold).
 export async function TraineeList({ q = "" }: { q?: string }) {
   const { membership } = await requireRole(["admin", "office"]);
   const [trainees, runs, categories] = await Promise.all([loadTrainees(membership.schoolId), loadRuns(membership.schoolId), loadCategories(membership.schoolId)]);
@@ -19,10 +20,12 @@ export async function TraineeList({ q = "" }: { q?: string }) {
   open.sort((a, b) => (order.get(a.categoryId) ?? 0) - (order.get(b.categoryId) ?? 0) || a.startsOn.localeCompare(b.startsOn));
   const query = q.trim().toLowerCase();
   const digits = query.replace(/\D/g, "");
-  // Uden søgning: kursisterne (på et hold eller uden kørekortforløb). Med søgning: alle skolens elever.
+  // Uden søgning: kun kursister, der mangler et hold (ikke på et hold i gang; kørekortelever er ikke med).
+  // Med søgning: alle skolens elever, også dem på et hold.
+  const openIds = new Set(open.map((r) => r.id));
   const list = query
     ? trainees.filter((t) => t.name.toLowerCase().includes(query) || (digits.length >= 3 && t.phone.includes(digits)))
-    : trainees.filter((t) => t.runIds.length || !t.driving);
+    : trainees.filter((t) => !t.driving && t.active && !t.runIds.some((id) => openIds.has(id)));
 
   return (
     <div className="flex max-w-[860px] flex-col gap-4">
@@ -30,7 +33,7 @@ export async function TraineeList({ q = "" }: { q?: string }) {
       <section className={box}>
         <h2 className="text-lg font-bold">Opret kursist</h2>
         <QuickAdd />
-        <p className="text-[13px] text-muted">Nye kursister logger ind med telefonnummeret som både brugernavn og første kode. Sæt dem på et hold nedenfor.</p>
+        <p className="text-[13px] text-muted">Nye kursister logger ind med telefonnummeret som både brugernavn og første kode. Vælg et hold ud for kursisten nedenfor.</p>
       </section>
 
       <section className={box}>
@@ -42,10 +45,45 @@ export async function TraineeList({ q = "" }: { q?: string }) {
             Søg
           </button>
         </form>
-        <h2 className="text-lg font-bold">{query ? `Søgeresultat (${list.length})` : `Kursister (${list.length})`}</h2>
-        {!list.length && <p className="text-sm text-muted">{query ? "Ingen passer til søgningen." : "Ingen kursister endnu."}</p>}
+        <h2 className="text-lg font-bold">{query ? `Søgeresultat (${list.length})` : `Uden hold (${list.length})`}</h2>
+        {!list.length && <p className="text-sm text-muted">{query ? "Ingen passer til søgningen." : "Alle kursister er på et hold. Søg for at finde en kursist på et hold."}</p>}
         <ul className="flex flex-col">
-          {list.map((t) => (
+          {list.map((t) =>
+            !query ? (
+              // Uden hold: vælg et hold, der er i gang, direkte på rækken. Kursisten forsvinder så fra listen.
+              <li key={t.studentId} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line py-3 last:border-b-0" data-testid="trainee-row">
+                <div className="min-w-[200px] flex-1">
+                  <b>{t.name}</b> <span className="text-sm text-muted">{formatPhone(t.phone)}</span>
+                </div>
+                {open.length ? (
+                  <ActionForm action={addExistingParticipant} submitLabel="Sæt på hold" pendingLabel="…" primary={false} className="flex flex-wrap items-center gap-2">
+                    <input type="hidden" name="studentId" value={t.studentId} />
+                    <div className="w-[240px]">
+                      <select name="runId" required defaultValue="" aria-label={`Hold til ${t.name}`} className={inputClass}>
+                        <option value="" disabled>
+                          Vælg hold …
+                        </option>
+                        {categories
+                          .filter((c) => open.some((r) => r.categoryId === c.id))
+                          .map((c) => (
+                            <optgroup key={c.id} label={c.name}>
+                              {open
+                                .filter((r) => r.categoryId === c.id)
+                                .map((r) => (
+                                  <option key={r.id} value={r.id}>
+                                    {r.name}
+                                  </option>
+                                ))}
+                            </optgroup>
+                          ))}
+                      </select>
+                    </div>
+                  </ActionForm>
+                ) : (
+                  <span className="text-sm text-muted">Ingen hold i gang. Opret et hold under Kurser.</span>
+                )}
+              </li>
+            ) : (
             <li key={t.studentId} className="border-b border-line py-3 last:border-b-0" data-testid="trainee-row">
               <details>
                 <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 [&::-webkit-details-marker]:hidden">
@@ -74,7 +112,8 @@ export async function TraineeList({ q = "" }: { q?: string }) {
                 )}
               </details>
             </li>
-          ))}
+            ),
+          )}
         </ul>
       </section>
     </div>

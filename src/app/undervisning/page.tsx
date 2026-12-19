@@ -1,12 +1,14 @@
 import { redirect } from "next/navigation";
-import { requireArea, MODULES } from "@/core/areas";
+import { requireArea } from "@/core/areas";
 
-const HOME = { vidensbank: "/undervisning/materialer", quiz: "/undervisning/quiz", kurser: "/undervisning/kurser" } as const;
+// I samme rækkefølge som menuen: Kurser først.
+const HOME = { kurser: "/undervisning/kurser", vidensbank: "/undervisning/materialer", quiz: "/undervisning/quiz" } as const;
+const ORDER = ["kurser", "vidensbank", "quiz"] as const;
 
 // Undervisning har ingen forside endnu: man lander i det første modul, der er slået til.
 export default async function TeachingHome() {
   const { access } = await requireArea("undervisning");
-  const first = MODULES.find((m) => access.modules[m]);
+  const first = ORDER.find((m) => access.modules[m]);
   if (first) redirect(HOME[first]);
   return (
     <>
