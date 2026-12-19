@@ -80,17 +80,25 @@ export async function loadContent(categoryId: string) {
   };
 }
 
-export type ChapterPage = { id: string; position: number; heading: string; body: string; imagePath: string | null; imageUrl: string | null };
+export type ChapterPage = {
+  id: string;
+  position: number;
+  heading: string;
+  body: string;
+  imagePath: string | null;
+  imageUrl: string | null;
+  videoId: string | null;
+};
 
 export async function loadChapter(id: string) {
   const supabase = await createClient();
   const { data } = await supabase
     .from("training_chapters")
-    .select("id, title, category_id, training_chapter_pages(id, position, heading, body, image_path, created_at)")
+    .select("id, title, category_id, training_chapter_pages(id, position, heading, body, image_path, video_id, created_at)")
     .eq("id", id)
     .maybeSingle();
   if (!data) return null;
-  type Row = { id: string; position: number; heading: string; body: string; image_path: string | null; created_at: string };
+  type Row = { id: string; position: number; heading: string; body: string; image_path: string | null; video_id: string | null; created_at: string };
   const rows = ((data.training_chapter_pages ?? []) as Row[]).sort((a, b) => a.position - b.position || a.created_at.localeCompare(b.created_at));
   const urls = await imageUrls(rows.map((p) => p.image_path));
   const pages = rows.map(
@@ -101,6 +109,7 @@ export async function loadChapter(id: string) {
       body: p.body,
       imagePath: p.image_path,
       imageUrl: p.image_path ? (urls.get(p.image_path) ?? null) : null,
+      videoId: p.video_id,
     }),
   );
   return { id: data.id, title: data.title, categoryId: data.category_id as string, pages };

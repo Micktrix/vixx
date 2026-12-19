@@ -10,6 +10,7 @@ import { parseDateInput } from "@/core/dates";
 import { normalizePhone } from "@/core/phone";
 import { createAdminClient } from "@/core/supabase/admin";
 import { createClient } from "@/core/supabase/server";
+import { parseYouTubeId } from "@/modules/kurser/youtube";
 import { BASE, KURSISTER } from "@/modules/kurser/paths";
 
 // Undervisning → Kurser: kategorier, kapitler, øveprøver, hold og deltagere. Databasen afgør adgangen (RLS og
@@ -175,8 +176,10 @@ export async function savePage(_prev: ActionState, formData: FormData): Promise<
   if (!heading) return { error: "Skriv en overskrift." };
   if (body.length > 5000) return { error: "Teksten er for lang (højst 5.000 tegn). Del den på flere sider." };
   const imagePath = text(formData, "imagePath") || null;
+  const video = parseYouTubeId(text(formData, "video"));
+  if (video === "invalid") return { error: "Videoen skal være et link til YouTube, fx https://www.youtube.com/watch?v=… eller https://youtu.be/…" };
   const { data: before } = id ? await supabase.from("training_chapter_pages").select("image_path").eq("id", id).maybeSingle() : { data: null };
-  const values = { heading, body, image_path: imagePath };
+  const values = { heading, body, image_path: imagePath, video_id: video };
   const { error } = id
     ? await supabase.from("training_chapter_pages").update(values).eq("id", id).eq("chapter_id", chapterId)
     : await supabase.from("training_chapter_pages").insert({ ...values, school_id: schoolId, chapter_id: chapterId, position: num(formData, "position") ?? 0 });

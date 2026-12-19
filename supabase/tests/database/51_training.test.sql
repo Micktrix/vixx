@@ -4,7 +4,7 @@
 -- personale; en kategori med hold kan ikke slettes; anonymisering efter 3 år.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(36);
+select plan(39);
 
 insert into public.schools (id, name) values ('00000000-0000-4000-b000-000000000001', 'Anden Køreskole');
 insert into auth.users (id, aud, role, phone)
@@ -102,6 +102,14 @@ select throws_ok($$insert into public.categories (school_id, name) values ('0000
   '42501', null, 'Læreren kan ikke oprette kategorier');
 select throws_ok(format('select public.training_unlock(%L, gen_random_uuid(), true)', (select run from ids)),
   '23514', 'Øveprøven hører ikke til holdets kursus.', 'Kun kursets egne øveprøver kan låses op');
+
+select throws_ok(format($$update public.training_chapter_pages set video_id = 'https://youtu.be/x' where chapter_id = %L$$, (select chap from ids)),
+  '23514', null, 'Kun et YouTube-id kan gemmes som video');
+select lives_ok(format($$update public.training_chapter_pages set video_id = 'dQw4w9WgXcQ' where chapter_id = %L$$, (select chap from ids)),
+  'Læreren sætter en YouTube-video på kapitlets sider');
+select pg_temp.login('00000000-0000-4000-a100-000000000031');
+select is(public.student_training_chapter((select run from ids), (select chap from ids)) -> 'pages' -> 0 ->> 'video_id', 'dQw4w9WgXcQ',
+  'Eleven får videoen med siden');
 
 select pg_temp.login('00000000-0000-4000-a100-000000000001');
 select throws_ok(format('delete from public.categories where id = %L', (select taxi from ids)),

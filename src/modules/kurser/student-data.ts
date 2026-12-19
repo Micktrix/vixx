@@ -75,6 +75,7 @@ export type ChapterPageView = {
   heading: string;
   body: string;
   imageUrl: string | null;
+  videoId: string | null;
 };
 
 export async function loadStudentChapter(runId: string, chapterId: string): Promise<{ title: string; pages: ChapterPageView[] } | null> {
@@ -88,6 +89,7 @@ export async function loadStudentChapter(runId: string, chapterId: string): Prom
       heading: string;
       body: string;
       image_path: string | null;
+      video_id?: string | null;
     }[];
   };
   const urls = await signImages(chapter.pages.map((p) => p.image_path));
@@ -98,6 +100,7 @@ export async function loadStudentChapter(runId: string, chapterId: string): Prom
       heading: p.heading,
       body: p.body,
       imageUrl: p.image_path ? (urls.get(p.image_path) ?? null) : null,
+      videoId: p.video_id ?? null,
     })),
   };
 }

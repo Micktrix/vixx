@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { ChapterPageView } from "@/modules/kurser/student-data";
 import { markChapterRead } from "@/modules/kurser/student-actions";
+import { youTubeEmbed } from "@/modules/kurser/youtube";
 
 const button = "rounded-full px-5 py-2.5 text-[15px] font-bold";
 
@@ -61,6 +62,19 @@ export function ChapterReader({
               </p>
             ))}
         </div>
+        {page.videoId && (
+          <div className="aspect-video w-full overflow-hidden rounded-[14px] bg-soft" data-testid="page-video">
+            <iframe
+              src={youTubeEmbed(page.videoId)}
+              title={`Video: ${page.heading}`}
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+              className="size-full"
+            />
+          </div>
+        )}
       </div>
       <nav className="flex items-center justify-between gap-3">
         {index > 0 ? (
