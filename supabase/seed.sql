@@ -306,57 +306,38 @@ insert into public.student_instructors (school_id, student_id, instructor_id)
 values ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-ad00-000000000031', '00000000-0000-4000-a200-000000000011');
 
 -- ---------------------------------------------------------------------------
--- Kursusmodul (Prompt B, trin 1): Taxi-kursus med et dokument og to øveprøver. Emil er med, Freja er ikke.
--- Id'er: mappe/materiale/quiz …f100-…, skabelon/forløb …f200-…
+-- Kurser (Prompt B, forenklet 19. dec.): kategorien Taxi har et kapitel og to øveprøver; holdet "Taxi uge 51"
+-- har Emil med (Freja er ikke med). Id'er …f200-…
 -- ---------------------------------------------------------------------------
-insert into public.material_folders (id, school_id, name)
-values ('00000000-0000-4000-f100-000000000001', '00000000-0000-4000-a000-000000000001', 'Taxi');
-insert into public.materials (id, school_id, owner_id, owner_name, folder_id, title, kind, url, ready)
-values ('00000000-0000-4000-f100-000000000011', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-a100-000000000011',
-        'Lars Jensen', '00000000-0000-4000-f100-000000000001', 'Teori: Færdselsregler for taxi', 'link',
-        'https://www.retsinformation.dk/', true);
-insert into public.quizzes (id, school_id, owner_id, owner_name, shared, title) values
-  ('00000000-0000-4000-f100-000000000021', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-a100-000000000011',
-   'Lars Jensen', true, 'Taxi øveprøve 1'),
-  ('00000000-0000-4000-f100-000000000022', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-a100-000000000011',
-   'Lars Jensen', true, 'Taxi øveprøve 2');
-insert into public.quiz_questions (id, school_id, quiz_id, position, text, answers, correct) values
-  ('00000000-0000-4000-f100-000000000031', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f100-000000000021', 1,
-   'Hvornår må taxameteret startes?', array['Når kunden sætter sig ind', 'Når turen er bestilt', 'Når bilen holder ved adressen'], 0),
-  ('00000000-0000-4000-f100-000000000032', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f100-000000000021', 2,
-   'Skal kunden altid tilbydes en kvittering?', array['Ja', 'Nej', 'Kun ved kortbetaling'], 0),
-  ('00000000-0000-4000-f100-000000000033', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f100-000000000022', 1,
-   'Må en taxi holde i et busstoppested for at sætte en kunde af?', array['Ja, kortvarigt', 'Nej, aldrig'], 0);
-
-insert into public.training_templates (id, school_id, name, category_id, description, days)
-select '00000000-0000-4000-f200-000000000001', '00000000-0000-4000-a000-000000000001', 'Taxi – grundkursus', c.id,
-       'Tre dage med teori og øveprøver før den endelige prøve.', 3
-from public.categories c where c.school_id = '00000000-0000-4000-a000-000000000001' and c.name = 'Taxi';
--- Kapitlet "Lastsikring" er skrevet i Vixx (to sider) og ligger først i kurset.
-insert into public.training_chapters (id, school_id, title, category_id, created_by)
-select '00000000-0000-4000-f200-000000000021', '00000000-0000-4000-a000-000000000001', 'Lastsikring', c.id,
-       '00000000-0000-4000-a100-000000000011'
+insert into public.training_chapters (id, school_id, category_id, position, title)
+select '00000000-0000-4000-f200-000000000021', c.school_id, c.id, 1, 'Lastsikring'
 from public.categories c where c.school_id = '00000000-0000-4000-a000-000000000001' and c.name = 'Taxi';
 insert into public.training_chapter_pages (school_id, chapter_id, position, heading, body) values
   ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000021', 1, 'Grundregler for bagage',
    E'Tung bagage placeres nederst og så tæt på bagsædet som muligt.\n\nLøse genstande må ikke kunne flytte sig ved en hård opbremsning.'),
   ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000021', 2, 'Kørestole og hjælpemidler',
    E'Kørestole fastgøres med de fire seler i bilens skinner.\n\nPassageren bruger altid sin egen sikkerhedssele.');
-insert into public.training_template_items (school_id, template_id, kind, chapter_id, position, day)
-values ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000001', 'chapter',
-        '00000000-0000-4000-f200-000000000021', 0, 1);
-insert into public.training_template_items (school_id, template_id, kind, material_id, quiz_id, position, day) values
-  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000001', 'document', '00000000-0000-4000-f100-000000000011', null, 1, 1),
-  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000001', 'practice', null, '00000000-0000-4000-f100-000000000021', 2, 1),
-  ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000001', 'practice', null, '00000000-0000-4000-f100-000000000022', 3, 2);
+insert into public.training_tests (id, school_id, category_id, position, title)
+select v.id::uuid, c.school_id, c.id, v.pos, v.title
+from public.categories c,
+     (values ('00000000-0000-4000-f200-000000000031', 1, 'Øveprøve 1'), ('00000000-0000-4000-f200-000000000032', 2, 'Øveprøve 2')) v (id, pos, title)
+where c.school_id = '00000000-0000-4000-a000-000000000001' and c.name = 'Taxi';
+insert into public.training_questions (id, school_id, test_id, position, text, answers, correct) values
+  ('00000000-0000-4000-f200-000000000041', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000031', 1,
+   'Hvornår må taxameteret startes?', array['Når kunden sætter sig ind', 'Når turen er bestilt', 'Når bilen holder ved adressen'], 0),
+  ('00000000-0000-4000-f200-000000000042', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000031', 2,
+   'Skal kunden altid tilbydes en kvittering?', array['Ja', 'Nej', 'Kun ved kortbetaling'], 0),
+  ('00000000-0000-4000-f200-000000000043', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000032', 1,
+   'Må en taxi holde i et busstoppested for at sætte en kunde af?', array['Ja, kortvarigt', 'Nej, aldrig'], 0);
 
-insert into public.training_runs (id, school_id, template_id, name, starts_on, ends_on, created_by)
-values ('00000000-0000-4000-f200-000000000011', '00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000001',
-        'Taxi uge 51', current_date, current_date + 2, '00000000-0000-4000-a100-000000000011');
+insert into public.training_runs (id, school_id, category_id, name, starts_on, ends_on, created_by)
+select '00000000-0000-4000-f200-000000000011', c.school_id, c.id, 'Taxi uge 51', current_date, current_date + 2,
+       '00000000-0000-4000-a100-000000000011'
+from public.categories c where c.school_id = '00000000-0000-4000-a000-000000000001' and c.name = 'Taxi';
 insert into public.training_participants (school_id, run_id, student_id, added_by)
 values ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000011', '00000000-0000-4000-ad00-000000000031',
         '00000000-0000-4000-a100-000000000011');
 -- Lars har låst øveprøve 1 op for holdet.
-update public.training_run_items
-set unlocked_at = now(), unlocked_by = '00000000-0000-4000-a100-000000000011', unlocked_by_name = 'Lars Jensen'
-where run_id = '00000000-0000-4000-f200-000000000011' and quiz_id = '00000000-0000-4000-f100-000000000021';
+insert into public.training_unlocks (school_id, run_id, test_id, unlocked_by, unlocked_by_name)
+values ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000011', '00000000-0000-4000-f200-000000000031',
+        '00000000-0000-4000-a100-000000000011', 'Lars Jensen');

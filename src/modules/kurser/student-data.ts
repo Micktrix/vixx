@@ -5,15 +5,12 @@ import { createClient } from "@/core/supabase/server";
 // Elevens side af kurserne. Eleven læser kun via student_training*-funktionerne (databasen afgør adgangen);
 // billeder i det lukkede fillager signeres her, efter at databasen har sagt ja.
 
-export type StudentItem = {
+export type StudentChapter = { id: string; title: string; pages: number; opened: boolean; read: boolean };
+export type StudentTest = {
   id: string;
-  kind: "chapter" | "document" | "practice";
   title: string;
-  day: number | null;
-  pages: number | null;
+  questions: number;
   open: boolean;
-  opened: boolean;
-  read: boolean;
   attempts: number;
   best_score: number | null;
   max_score: number | null;
@@ -21,25 +18,17 @@ export type StudentItem = {
 export type StudentCourse = {
   id: string;
   name: string;
+  category: string;
   starts_on: string;
   ends_on: string;
-  items: StudentItem[];
+  chapters: StudentChapter[];
+  tests: StudentTest[];
 };
 
 export async function loadStudentCourses(schoolId: string): Promise<StudentCourse[]> {
   const supabase = await createClient();
-  const { data } = await supabase.rpc("student_trainings", {
-    p_school: schoolId,
-  });
+  const { data } = await supabase.rpc("student_trainings", { p_school: schoolId });
   return Array.isArray(data) ? (data as StudentCourse[]) : [];
-}
-
-export function findItem(courses: StudentCourse[], itemId: string) {
-  for (const course of courses) {
-    const item = course.items.find((i) => i.id === itemId);
-    if (item) return { course, item };
-  }
-  return null;
 }
 
 export async function signImages(paths: (string | null | undefined)[]): Promise<Map<string, string>> {
@@ -56,11 +45,9 @@ export type ChapterPageView = {
   imageUrl: string | null;
 };
 
-export async function loadStudentChapter(itemId: string): Promise<{ title: string; pages: ChapterPageView[] } | null> {
+export async function loadStudentChapter(runId: string, chapterId: string): Promise<{ title: string; pages: ChapterPageView[] } | null> {
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("student_training_chapter", {
-    p_item: itemId,
-  });
+  const { data, error } = await supabase.rpc("student_training_chapter", { p_run: runId, p_chapter: chapterId });
   if (error || !data) return null;
   const chapter = data as {
     title: string;

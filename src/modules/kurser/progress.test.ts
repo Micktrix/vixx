@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseParticipantLines, questionErrors, studentProgress } from "./progress";
+import { questionErrors, studentProgress } from "./progress";
 
 const items = [
   { id: "c1", kind: "chapter" as const, refId: "ch1", title: "Lastsikring" },
@@ -61,21 +61,5 @@ describe("questionErrors", () => {
   it("kan vise én elevs fejl", () => {
     const errors = questionErrors(items[2], questions, attempts, answers, "s2");
     expect(errors.find((e) => e.questionId === "x")).toMatchObject({ wrong: 1, answered: 1 });
-  });
-});
-
-describe("parseParticipantLines", () => {
-  it("læser navn og telefon med komma, semikolon eller mellemrum", () => {
-    const { rows, errors } = parseParticipantLines("Jens Hansen, 20 45 67 89\nMette Lund;31234567\n\nAli Khan 40112233");
-    expect(errors).toEqual([]);
-    expect(rows).toEqual([
-      { name: "Jens Hansen", phone: "20456789" },
-      { name: "Mette Lund", phone: "31234567" },
-      { name: "Ali Khan", phone: "40112233" },
-    ]);
-  });
-
-  it("giver en fejl for en linje uden telefon", () => {
-    expect(parseParticipantLines("Kun Navn").errors).toHaveLength(1);
   });
 });

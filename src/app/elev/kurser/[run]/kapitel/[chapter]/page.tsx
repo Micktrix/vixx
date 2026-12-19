@@ -1,20 +1,17 @@
 import { notFound } from "next/navigation";
 import { requireRole } from "@/core/auth/session";
-import { findItem, loadStudentChapter, loadStudentCourses } from "@/modules/kurser/student-data";
+import { loadStudentChapter, loadStudentCourses } from "@/modules/kurser/student-data";
 import { ChapterReader } from "@/modules/kurser/ui/chapter-reader";
 import { Screen } from "@/app/laerer/screen";
 
 // Et kapitel side for side (?side=2). Sidste side markerer kapitlet som læst.
-export default async function StudentChapterPage({ params, searchParams }: PageProps<"/elev/kurser/kapitel/[item]">) {
+export default async function StudentChapterPage({ params, searchParams }: PageProps<"/elev/kurser/[run]/kapitel/[chapter]">) {
   const { membership } = await requireRole(["student"]);
-  const [{ item }, sp] = await Promise.all([params, searchParams]);
-  const found = findItem(await loadStudentCourses(membership.schoolId), item);
-  const chapter = found ? await loadStudentChapter(item) : null;
-  if (!found || !chapter) notFound();
-  const back = {
-    href: `/elev/kurser/${found.course.id}`,
-    label: found.course.name,
-  };
+  const [{ run, chapter: chapterId }, sp] = await Promise.all([params, searchParams]);
+  const course = (await loadStudentCourses(membership.schoolId)).find((c) => c.id === run);
+  const chapter = course ? await loadStudentChapter(run, chapterId) : null;
+  if (!course || !chapter) notFound();
+  const back = { href: `/elev/kurser/${course.id}`, label: course.name };
   if (!chapter.pages.length) {
     return (
       <Screen title={chapter.title} sub="Kapitel" back={back}>
@@ -26,11 +23,12 @@ export default async function StudentChapterPage({ params, searchParams }: PageP
   return (
     <Screen title={chapter.title} sub="Kapitel" back={back}>
       <ChapterReader
-        itemId={item}
+        runId={run}
+        itemId={chapterId}
         page={chapter.pages[index]}
         index={index}
         total={chapter.pages.length}
-        pageBase={`/elev/kurser/kapitel/${item}`}
+        pageBase={`/elev/kurser/${run}/kapitel/${chapterId}`}
         doneHref={back.href}
       />
     </Screen>

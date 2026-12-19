@@ -44,12 +44,10 @@ function friendly(error: { code?: string; message: string }) {
   return ["42501", "23514"].includes(error.code ?? "") ? error.message : "Det lykkedes ikke. Prøv igen.";
 }
 
-export async function startPractice(itemId: string): Promise<{ error: string } | { attemptId: string; questions: PracticeQuestion[] }> {
+export async function startPractice(runId: string, testId: string): Promise<{ error: string } | { attemptId: string; questions: PracticeQuestion[] }> {
   await requireRole(["student"]);
   const supabase = await createClient();
-  const { data, error } = await supabase.rpc("student_practice_start", {
-    p_item: itemId,
-  });
+  const { data, error } = await supabase.rpc("student_practice_start", { p_run: runId, p_test: testId });
   if (error || !data) return { error: error ? friendly(error) : "Øveprøven kunne ikke startes." };
   const started = data as { attempt_id: string; questions: RawQuestion[] };
   return {
@@ -91,9 +89,9 @@ export async function finishPractice(
 }
 
 // Eleven har nået sidste side af kapitlet.
-export async function markChapterRead(itemId: string): Promise<void> {
+export async function markChapterRead(runId: string, chapterId: string): Promise<void> {
   await requireRole(["student"]);
   const supabase = await createClient();
-  await supabase.rpc("student_training_chapter_read", { p_item: itemId });
+  await supabase.rpc("student_training_chapter_read", { p_run: runId, p_chapter: chapterId });
   revalidatePath("/elev/kurser", "layout");
 }

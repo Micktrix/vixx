@@ -1,7 +1,7 @@
-// Fremskridt og fejl på et kursusforløb. Rene funktioner (testes i progress.test.ts).
+// Fremskridt og fejl på et hold. Rene funktioner (testes i progress.test.ts).
 // Tallene måler kun eleverne, aldrig underviseren.
 
-type Item = { id: string; kind: "chapter" | "document" | "practice"; refId: string; title: string };
+type Item = { id: string; kind: "chapter" | "practice"; refId: string; title: string };
 type Attempt = { itemId: string; studentId: string | null; score: number | null; maxScore: number | null; finishedAt: string | null; id: string };
 type View = { itemId: string; studentId: string; firstOpenedAt: string; readAt: string | null };
 type Answer = { attemptId: string; questionId: string | null; correct: boolean };
@@ -17,7 +17,7 @@ export type StudentProgress = {
   averageBest: number | null; // procent af bedste forsøg på de prøver, eleven har taget
   lastActive: string | null;
   results: PracticeResult[];
-  read: Set<string>; // kapitler læst / dokumenter åbnet
+  read: Set<string>; // kapitler læst
   opened: Set<string>;
 };
 
@@ -87,20 +87,4 @@ export function questionErrors(
       return { questionId: q.id, text: q.text, wrong: results.filter((c) => !c).length, answered: results.length };
     })
     .sort((a, b) => b.wrong - a.wrong || b.wrong / (b.answered || 1) - a.wrong / (a.answered || 1));
-}
-
-// "Navn, telefon" pr. linje → liste. Tomme linjer springes over; linjer uden telefon giver en fejl.
-export function parseParticipantLines(input: string): { rows: { name: string; phone: string }[]; errors: string[] } {
-  const rows: { name: string; phone: string }[] = [];
-  const errors: string[] = [];
-  input
-    .split(/\r?\n/)
-    .map((l) => l.trim())
-    .filter(Boolean)
-    .forEach((line, i) => {
-      const m = line.match(/^(.*?)[,;\t]\s*([+\d][\d\s-]*)$/) ?? line.match(/^(.*\D)\s+([+\d][\d\s-]{6,})$/);
-      if (!m || !m[1].trim()) errors.push(`Linje ${i + 1}: skriv navn og telefon, fx "Jens Hansen, 20456789".`);
-      else rows.push({ name: m[1].trim().replace(/[,;]$/, "").trim(), phone: m[2].replace(/[\s-]/g, "") });
-    });
-  return { rows, errors };
 }

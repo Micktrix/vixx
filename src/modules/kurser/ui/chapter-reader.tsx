@@ -9,6 +9,7 @@ const button = "rounded-full px-5 py-2.5 text-[15px] font-bold";
 
 // Kapitlet side for side. Når eleven når sidste side, står kapitlet som læst.
 export function ChapterReader({
+  runId,
   itemId,
   page,
   index,
@@ -16,6 +17,7 @@ export function ChapterReader({
   pageBase,
   doneHref,
 }: {
+  runId: string;
   itemId: string;
   page: ChapterPageView;
   index: number; // 0-baseret
@@ -29,9 +31,9 @@ export function ChapterReader({
   useEffect(() => {
     if (last && !marked.current) {
       marked.current = true;
-      void markChapterRead(itemId);
+      void markChapterRead(runId, itemId);
     }
-  }, [last, itemId]);
+  }, [last, runId, itemId]);
 
   return (
     <article className="flex flex-col gap-4">

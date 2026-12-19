@@ -26,6 +26,7 @@ type State =
 
 // Selvtest: eleven tager øveprøven alene i eget tempo, kan tage den flere gange og ser score og de rigtige svar bagefter.
 export function PracticeRunner({
+  runId,
   itemId,
   title,
   best,
@@ -33,6 +34,7 @@ export function PracticeRunner({
   attempts,
   backHref,
 }: {
+  runId: string;
   itemId: string;
   title: string;
   best: number | null;
@@ -47,7 +49,7 @@ export function PracticeRunner({
   async function start() {
     setBusy(true);
     setError("");
-    const res = await startPractice(itemId);
+    const res = await startPractice(runId, itemId);
     setBusy(false);
     if ("error" in res) setError(res.error);
     else

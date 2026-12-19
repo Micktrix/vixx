@@ -1,5 +1,5 @@
-import { RunList } from "@/modules/kurser/ui/runs";
+import { CategoryGrid } from "@/modules/kurser/ui/categories";
 
 export default function CoursesPage() {
-  return <RunList />;
+  return <CategoryGrid />;
 }

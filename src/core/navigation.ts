@@ -47,6 +47,7 @@ const undervisning: NavSection[] = [
   { href: "/undervisning/materialer", label: "Materialer", icon: "list", module: "vidensbank" },
   { href: "/undervisning/quiz", label: "Quiz", icon: "check", module: "quiz" },
   { href: "/undervisning/kurser", label: "Kurser", icon: "calendar", module: "kurser" },
+  { href: "/undervisning/kursister", label: "Kursister", icon: "user", module: "kurser" },
 ];
 
 export const navSections: Record<Area, NavSection[]> = { drift, undervisning };
