@@ -60,9 +60,9 @@ export async function requireModule(module: ModuleName) {
   return { user, membership, access };
 }
 
-// Hvor kontoret lander efter login: det område, man sidst brugte, hvis man stadig har adgang.
+// Hvor kontoret lander efter login.
 export async function officeHome(membership: Membership, userId: string): Promise<string> {
+  // Man lander altid i Drift, hvor der er mest at gøre (Michael, 19. dec. 2026). Undervisning kun uden adgang til Drift.
   const access = await loadAccess(membership.schoolId, userId);
-  if (access.areas[access.lastArea]) return AREA_HOME[access.lastArea];
   return access.areas.drift ? AREA_HOME.drift : AREA_HOME.undervisning;
 }

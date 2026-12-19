@@ -5,7 +5,7 @@ import { ActionForm, CheckChip } from "@/core/ui/form";
 import { Pill } from "@/core/ui/pill";
 import { buttonClass, inputClass } from "@/core/ui/styles";
 import { BASE, KURSISTER } from "@/modules/kurser/paths";
-import { saveTraineeRuns } from "@/modules/kurser/training-actions";
+import { deleteTrainee, saveTraineeRuns, updateTrainee } from "@/modules/kurser/training-actions";
 import { loadCategories, loadRuns, loadTrainees, type RunSummary } from "@/modules/kurser/training-data";
 import { box, Field, PageHeader, span, STATUS } from "@/modules/kurser/ui/parts";
 import { QuickAdd } from "@/modules/kurser/ui/quick-add";
@@ -115,6 +115,30 @@ export async function TraineeList({ q = "" }: { q?: string }) {
                 ) : (
                   <p className="mt-2 text-sm text-muted">Der er ingen hold i gang. Opret et hold under Kurser.</p>
                 )}
+                <div className="mt-4 flex flex-col gap-3 border-t border-line pt-3">
+                  <ActionForm action={updateTrainee} submitLabel="Gem navn og telefon" pendingLabel="…" primary={false} className="flex flex-wrap items-end gap-2">
+                    <input type="hidden" name="studentId" value={t.studentId} />
+                    <Field label="Navn" className="min-w-[200px] flex-1">
+                      <input name="name" defaultValue={t.name} required className={inputClass} />
+                    </Field>
+                    <Field label="Telefon" className="w-[180px]">
+                      <input name="phone" type="tel" defaultValue={formatPhone(t.phone)} required className={inputClass} />
+                    </Field>
+                  </ActionForm>
+                  {!t.driving && (
+                    <ActionForm
+                      action={deleteTrainee}
+                      submitLabel="Slet kursist"
+                      pendingLabel="Sletter …"
+                      primary={false}
+                      confirmText={`Slet ${t.name} helt fra Vixx? Det kan ikke fortrydes. Har kursisten været i gang, kan den ikke slettes.`}
+                      className="flex flex-col gap-1"
+                    >
+                      <input type="hidden" name="studentId" value={t.studentId} />
+                      <p className="text-[13px] text-muted">Til fejl, fx en tastefejl. Kun kursister, der ikke har været i gang, kan slettes.</p>
+                    </ActionForm>
+                  )}
+                </div>
               </details>
             </li>
             ),

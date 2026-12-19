@@ -491,3 +491,78 @@ export async function saveTraineeRuns(_prev: ActionState, formData: FormData): P
   refresh();
   return { message: "Holdene er gemt." };
 }
+
+// En kursist, der kun findes som elev på denne skole. Rettelser af login og sletning af login må kun ske da,
+// så vi aldrig rører en person, der også er medarbejder eller elev på en anden skole.
+async function ownTrainee(schoolId: string, studentId: string) {
+  const admin = createAdminClient();
+  const { data: student } = await admin.from("students").select("id, user_id, course_id, profiles(phone, full_name)").eq("id", studentId).eq("school_id", schoolId).maybeSingle();
+  if (!student) return null;
+  const profile = student.profiles as unknown as { phone: string; full_name: string } | null;
+  const [{ count: otherStudents }, { count: memberships }] = await Promise.all([
+    admin.from("students").select("id", { count: "exact", head: true }).eq("user_id", student.user_id).neq("id", studentId),
+    admin.from("school_members").select("user_id", { count: "exact", head: true }).eq("user_id", student.user_id),
+  ]);
+  return {
+    userId: student.user_id as string,
+    phone: profile?.phone ?? "",
+    name: profile?.full_name ?? "",
+    driving: !!student.course_id,
+    onlyHere: !otherStudents && !memberships,
+  };
+}
+
+// Ret navn og telefonnummer (fx en tastefejl). Telefonnummeret er brugernavnet, så login følger med,
+// og koden nulstilles til det nye nummer.
+export async function updateTrainee(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const { schoolId, supabase } = await staff();
+  const name = text(formData, "name");
+  const phone = normalizePhone(text(formData, "phone"));
+  if (!name) return { error: "Skriv navnet." };
+  if (!phone) return { error: "Telefonnummeret er ikke gyldigt." };
+  const trainee = await ownTrainee(schoolId, text(formData, "studentId"));
+  if (!trainee) return { error: "Kursisten findes ikke." };
+  const phoneChanged = trainee.phone !== phone;
+  if (!trainee.onlyHere && (phoneChanged || name !== trainee.name)) {
+    return { error: "Personen findes også andre steder i Vixx og kan ikke rettes her. Kontakt Vixx." };
+  }
+  const admin = createAdminClient();
+  if (phoneChanged) {
+    const { data: taken } = await admin.from("profiles").select("id").eq("phone", phone).maybeSingle();
+    if (taken) return { error: "Telefonnummeret er allerede i brug." };
+    const { error } = await admin.auth.admin.updateUserById(trainee.userId, { ...authFieldsForPhone(phone), password: firstPassword(phone) });
+    if (error) return { error: "Telefonnummeret kunne ikke ændres. Prøv igen." };
+  }
+  const { error } = await supabase.from("profiles").update(phoneChanged ? { full_name: name, phone, must_change_password: true } : { full_name: name }).eq("id", trainee.userId);
+  if (error) {
+    if (phoneChanged) await admin.auth.admin.updateUserById(trainee.userId, authFieldsForPhone(trainee.phone));
+    return { error: "Oplysningerne kunne ikke gemmes. Prøv igen." };
+  }
+  if (phoneChanged) await admin.rpc("revoke_user_sessions", { p_user: trainee.userId });
+  refresh();
+  return { message: phoneChanged ? "Gemt. Kursisten logger nu ind med det nye telefonnummer som både brugernavn og første kode." : "Gemt." };
+}
+
+// Slet en kursist, der er oprettet ved en fejl. Kun når kursisten ikke har været i gang
+// (ingen læste kapitler, ingen prøver) og ikke er kørekortelev. Ellers tages kursisten af holdet i stedet.
+export async function deleteTrainee(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  const { schoolId, supabase } = await staff();
+  const studentId = text(formData, "studentId");
+  const trainee = await ownTrainee(schoolId, studentId);
+  if (!trainee) return { error: "Kursisten findes ikke." };
+  if (trainee.driving) return { error: "Kørekortelever kan ikke slettes her." };
+  const admin = createAdminClient();
+  const [{ count: views }, { count: attempts }] = await Promise.all([
+    admin.from("training_chapter_views").select("student_id", { count: "exact", head: true }).eq("student_id", studentId),
+    admin.from("practice_attempts").select("id", { count: "exact", head: true }).eq("student_id", studentId),
+  ]);
+  if (views || attempts) return { error: "Kursisten har været i gang og kan ikke slettes. Tag den af holdet i stedet." };
+  // Som den indloggede bruger, så RLS og ændringsloggen gælder.
+  const { error: runError } = await supabase.from("training_participants").delete().eq("student_id", studentId).eq("school_id", schoolId);
+  if (runError) return { error: "Kursisten kunne ikke slettes. Prøv igen." };
+  const { error } = await supabase.from("students").delete().eq("id", studentId).eq("school_id", schoolId);
+  if (error) return { error: "Kursisten kunne ikke slettes. Prøv igen." };
+  if (trainee.onlyHere) await admin.auth.admin.deleteUser(trainee.userId);
+  refresh();
+  return { message: `${trainee.name} er slettet.` };
+}

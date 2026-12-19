@@ -117,7 +117,7 @@ export async function homeFor(membership: Membership): Promise<string> {
   return isPhone((await headers()).get("user-agent") ?? "") ? "/laerer" : await officePath(membership);
 }
 
-// Computerens app: det område (Drift/Undervisning), man sidst brugte. Importeres ved brug for at undgå en løkke.
+// Computerens app: Drift (Undervisning, hvis man ikke har adgang til Drift). Importeres ved brug for at undgå en løkke.
 async function officePath(membership: Membership): Promise<string> {
   const user = await getCurrentUser();
   if (!user) return "/kontor";
