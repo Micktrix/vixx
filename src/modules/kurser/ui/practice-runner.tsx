@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { finishPractice, startPractice, type PracticeQuestion, type ReviewQuestion } from "@/modules/kurser/student-actions";
+import { ReadAloud } from "@/modules/kurser/ui/read-aloud";
 
 const LETTERS = ["A", "B", "C", "D"];
 const button = "rounded-full px-5 py-2.5 text-[15px] font-bold disabled:opacity-60";
@@ -45,6 +46,7 @@ export function PracticeRunner({
   const [state, setState] = useState<State>({ step: "intro" });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [reading, setReading] = useState<number | null>(null); // 0 = spørgsmålet, 1.. = svarene
 
   async function start() {
     setBusy(true);
@@ -120,14 +122,17 @@ export function PracticeRunner({
           ))}
         </div>
         <div className={card}>
-          <p className="text-[13px] font-semibold text-muted">
-            Spørgsmål {state.index + 1} af {state.questions.length}
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[13px] font-semibold text-muted">
+              Spørgsmål {state.index + 1} af {state.questions.length}
+            </p>
+            <ReadAloud key={q.id} parts={[q.text, ...q.answers.map((a, i) => `${LETTERS[i]}: ${a}`)]} onPart={setReading} />
+          </div>
           {q.imageUrl && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={q.imageUrl} alt="" className="w-full rounded-[14px] object-contain" />
           )}
-          <h2 className="text-lg font-bold sm:text-xl">{q.text}</h2>
+          <h2 className={`text-lg font-bold sm:text-xl ${reading === 0 ? "rounded-[8px] bg-warn-bg ring-4 ring-warn-bg" : ""}`}>{q.text}</h2>
           <div role="radiogroup" className="flex flex-col gap-2">
             {q.answers.map((answer, i) => (
               <button
@@ -136,7 +141,7 @@ export function PracticeRunner({
                 role="radio"
                 aria-checked={chosen === i}
                 onClick={() => choose(i)}
-                className={`flex items-center gap-3 rounded-[14px] border-2 px-3 py-3 text-left text-[15px] ${chosen === i ? "border-accent bg-accent-bg font-semibold" : "border-line bg-surface"}`}
+                className={`flex items-center gap-3 rounded-[14px] border-2 px-3 py-3 text-left text-[15px] ${chosen === i ? "border-accent bg-accent-bg font-semibold" : reading === i + 1 ? "border-warn-line bg-warn-bg" : "border-line bg-surface"}`}
               >
                 <span
                   className={`grid size-8 shrink-0 place-items-center rounded-full text-sm font-bold ${chosen === i ? "bg-accent text-on-accent" : "bg-bg text-muted"}`}

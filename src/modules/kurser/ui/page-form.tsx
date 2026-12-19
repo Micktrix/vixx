@@ -39,8 +39,9 @@ export function PageForm({ categoryId, chapterId, position, initial }: { categor
         YouTube-video (valgfrit)
         <input
           name="video"
-          type="url"
+          type="text"
           inputMode="url"
+          autoComplete="off"
           defaultValue={initial?.videoId ? youTubeLink(initial.videoId) : ""}
           placeholder="Indsæt linket, fx https://www.youtube.com/watch?v=…"
           className={inputClass}
