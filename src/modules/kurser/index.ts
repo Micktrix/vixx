@@ -1,2 +1,2 @@
-// Kursusmodulet (Prompt B) bygges her. Se README "Moduler": bruger kun src/core og sig selv.
-export {};
+// Kursusmodulet (Prompt B). Se README "Moduler": bruger kun src/core og sig selv.
+export { BASE } from "./paths";

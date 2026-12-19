@@ -69,6 +69,16 @@ export default async function SignoffPage({ params, searchParams }: PageProps<"/
     course_modules: PlanModule[];
     school_lessons: SchoolLesson[];
   } | null;
+  // Kursister (kun kurser i Undervisning) har intet kørekortforløb at scanne i.
+  if (!course && !eu) {
+    return (
+      <Screen title={name} sub="Scan en elev" back={close}>
+        <p className="rounded-[16px] bg-surface px-4 py-3 shadow-card">
+          {name} er kun på kurser og har intet kørekortforløb at scanne i.
+        </p>
+      </Screen>
+    );
+  }
   // Besked efter gem, fx "✓ 2 kørselslektioner er bekræftet i modul 2."
   const n = Number(sp.n);
   const signed =

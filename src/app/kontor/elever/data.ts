@@ -60,7 +60,8 @@ export async function loadStudents(schoolId: string) {
         "id, user_id, team_id, course_id, service_id, address, manual_gear, eu_course_id, course_start_on, created_at, plan_template_id, active, finished_on, finish_reason, finish_note, profiles(full_name, phone), student_appointments(id, kind, on_date, at_time, address, status, created_at), eu_signoffs(kind, eu_topic_id, lessons), lesson_signoffs(school_lesson_id, lesson_date, instructor_name), module_signoffs(course_module_id, kind, lesson_count, dark, manual_gear, lesson_date, instructor_name, skipped_items), repetition_lessons(id, lesson_date, lesson_count, instructor_name), module_completions(id, course_module_id, module_number, completed_on, started_on, instructor_id, instructor_name, transferred, self_study, comment, theory_lessons, extra_theory, extra_driving, annulled_at, annul_reason)",
       )
       .eq("school_id", schoolId)
-      .eq("is_demo", false), // admins demo-elev vises ikke i kontorets lister
+      .eq("is_demo", false) // admins demo-elev vises ikke i kontorets lister
+      .not("course_id", "is", null), // kursister (kun kurser) hører til Undervisning, ikke Drift
     supabase
       .from("courses")
       .select("id, name, category_code, kind, active, theory_at_scan, min_days, course_modules(id, number, name, min_theory, min_driving, min_dark, topics), school_lessons(id, number, title, kind, units, items, control, note)")

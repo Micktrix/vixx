@@ -10,7 +10,8 @@ export async function loadStudentOptions(schoolId: string, instructorId?: string
     .from("students")
     .select("id, profiles(full_name), student_instructors(instructor_id)")
     .eq("school_id", schoolId)
-    .eq("active", true);
+    .eq("active", true)
+    .not("course_id", "is", null); // kursister (kun kurser i Undervisning) vælges ikke på kørelektioner
   return (data ?? [])
     .map((s) => ({
       id: s.id,
