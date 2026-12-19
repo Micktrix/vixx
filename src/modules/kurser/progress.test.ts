@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { questionErrors, studentProgress } from "./progress";
+import { ownProgress, questionErrors, studentProgress } from "./progress";
 
 const items = [
   { id: "c1", kind: "chapter" as const, refId: "ch1", title: "Lastsikring" },
@@ -61,5 +61,33 @@ describe("questionErrors", () => {
   it("kan vise én elevs fejl", () => {
     const errors = questionErrors(items[2], questions, attempts, answers, "s2");
     expect(errors.find((e) => e.questionId === "x")).toMatchObject({ wrong: 1, answered: 1 });
+  });
+});
+
+describe("ownProgress", () => {
+  const ch = (id: string, opened: boolean, read: boolean) => ({ id, title: id, opened, read });
+  const t = (id: string, open: boolean, attempts: number) => ({ id, title: id, open, attempts });
+
+  it("foreslår første ulæste kapitel før prøverne", () => {
+    const p = ownProgress({ chapters: [ch("a", true, true), ch("b", true, false)], tests: [t("p", true, 0)] });
+    expect(p.next).toEqual({ kind: "chapter", id: "b", title: "b", started: true });
+    expect(p.percent).toBe(33);
+  });
+
+  it("foreslår første åbne prøve, der ikke er taget, når alt er læst", () => {
+    const p = ownProgress({ chapters: [ch("a", true, true)], tests: [t("p1", true, 1), t("p2", false, 0), t("p3", true, 0)] });
+    expect(p.next).toEqual({ kind: "test", id: "p3", title: "p3" });
+  });
+
+  it("venter på underviseren, når kun låste prøver er tilbage", () => {
+    const p = ownProgress({ chapters: [ch("a", true, true)], tests: [t("p1", true, 2), t("p2", false, 0)] });
+    expect(p.next).toBeNull();
+    expect(p.waiting).toBe(true);
+    expect(p.percent).toBe(67);
+  });
+
+  it("er færdig, når alt er læst og taget", () => {
+    const p = ownProgress({ chapters: [ch("a", true, true)], tests: [t("p1", true, 1)] });
+    expect(p).toMatchObject({ next: null, waiting: false, percent: 100 });
   });
 });

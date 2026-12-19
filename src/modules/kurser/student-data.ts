@@ -25,10 +25,42 @@ export type StudentCourse = {
   tests: StudentTest[];
 };
 
+// Kapitler uden sider vises ikke for eleven (de er stadig under opbygning).
 export async function loadStudentCourses(schoolId: string): Promise<StudentCourse[]> {
   const supabase = await createClient();
   const { data } = await supabase.rpc("student_trainings", { p_school: schoolId });
-  return Array.isArray(data) ? (data as StudentCourse[]) : [];
+  if (!Array.isArray(data)) return [];
+  return (data as StudentCourse[]).map((c) => ({ ...c, chapters: c.chapters.filter((ch) => ch.pages > 0) }));
+}
+
+export type StudentChapterWithImage = StudentChapter & { imageUrl: string | null };
+export type StudentCourseWithImages = Omit<StudentCourse, "chapters"> & { imageUrl: string | null; chapters: StudentChapterWithImage[] };
+
+// Som loadStudentCourses, plus kategoriens billede (banneret) og første billede i hvert kapitel. Databasen har
+// allerede afgjort, hvilke hold og kapitler eleven må se; her hentes kun billederne til netop dem.
+export async function loadStudentCoursesWithImages(schoolId: string): Promise<StudentCourseWithImages[]> {
+  const courses = await loadStudentCourses(schoolId);
+  if (!courses.length) return [];
+  const admin = createAdminClient();
+  const chapterIds = courses.flatMap((c) => c.chapters.map((ch) => ch.id));
+  const [{ data: runs }, { data: pages }] = await Promise.all([
+    admin.from("training_runs").select("id, categories(image_path)").in("id", courses.map((c) => c.id)),
+    chapterIds.length
+      ? admin.from("training_chapter_pages").select("chapter_id, image_path").in("chapter_id", chapterIds).not("image_path", "is", null).order("position")
+      : Promise.resolve({ data: [] as { chapter_id: string; image_path: string | null }[] }),
+  ]);
+  const runImage = new Map(
+    (runs ?? []).map((r): [string, string | null] => [r.id, (r.categories as unknown as { image_path: string | null } | null)?.image_path ?? null]),
+  );
+  const chapterImage = new Map<string, string>();
+  for (const p of pages ?? []) if (p.image_path && !chapterImage.has(p.chapter_id)) chapterImage.set(p.chapter_id, p.image_path);
+  const urls = await signImages([...runImage.values(), ...chapterImage.values()]);
+  const url = (path: string | null | undefined) => (path ? (urls.get(path) ?? null) : null);
+  return courses.map((c) => ({
+    ...c,
+    imageUrl: url(runImage.get(c.id)),
+    chapters: c.chapters.map((ch) => ({ ...ch, imageUrl: url(chapterImage.get(ch.id)) })),
+  }));
 }
 
 export async function signImages(paths: (string | null | undefined)[]): Promise<Map<string, string>> {

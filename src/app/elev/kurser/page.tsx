@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import { requireRole } from "@/core/auth/session";
 import { createClient } from "@/core/supabase/server";
-import { loadStudentCourses } from "@/modules/kurser/student-data";
+import { loadStudentCoursesWithImages } from "@/modules/kurser/student-data";
 import { StudentCourseList } from "@/modules/kurser/ui/student-courses";
-import { Screen } from "@/app/laerer/screen";
+import { CourseScreen } from "@/modules/kurser/ui/student-screen";
 
 // Elevens app → Mine kurser: de kurser, eleven er med på, og som ikke er meldt færdige.
 export default async function StudentCoursesPage() {
@@ -14,10 +14,10 @@ export default async function StudentCoursesPage() {
     p_module: "kurser",
   });
   if (!enabled) notFound();
-  const courses = await loadStudentCourses(membership.schoolId);
+  const courses = await loadStudentCoursesWithImages(membership.schoolId);
   return (
-    <Screen title="Mine kurser" sub={membership.schoolName}>
+    <CourseScreen title="Mine kurser" sub={membership.schoolName}>
       <StudentCourseList courses={courses} base="/elev/kurser" />
-    </Screen>
+    </CourseScreen>
   );
 }

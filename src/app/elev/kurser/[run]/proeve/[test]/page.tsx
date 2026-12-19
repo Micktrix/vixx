@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { requireRole } from "@/core/auth/session";
 import { loadStudentCourses } from "@/modules/kurser/student-data";
 import { PracticeRunner } from "@/modules/kurser/ui/practice-runner";
-import { Screen } from "@/app/laerer/screen";
+import { CourseScreen } from "@/modules/kurser/ui/student-screen";
 
 // En øveprøve (selvtest). Låste prøver vises ikke; databasen afviser dem også.
 export default async function StudentPracticePage({ params }: PageProps<"/elev/kurser/[run]/proeve/[test]">) {
@@ -13,7 +13,7 @@ export default async function StudentPracticePage({ params }: PageProps<"/elev/k
   if (!course || !test || !test.open) notFound();
   const backHref = `/elev/kurser/${course.id}`;
   return (
-    <Screen title="Øveprøve" sub={course.name} back={{ href: backHref, label: course.name }}>
+    <CourseScreen title={test.title} sub={`Øveprøve · ${course.name}`} back={{ href: backHref, label: `Tilbage til ${course.name}` }}>
       <PracticeRunner
         runId={run}
         itemId={testId}
@@ -23,6 +23,6 @@ export default async function StudentPracticePage({ params }: PageProps<"/elev/k
         attempts={test.attempts}
         backHref={backHref}
       />
-    </Screen>
+    </CourseScreen>
   );
 }

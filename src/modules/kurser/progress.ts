@@ -88,3 +88,30 @@ export function questionErrors(
     })
     .sort((a, b) => b.wrong - a.wrong || b.wrong / (b.answered || 1) - a.wrong / (a.answered || 1));
 }
+
+// Elevens egen side: hvor langt eleven er (læste kapitler + prøver taget) og det næste, eleven skal lave.
+type OwnChapter = { id: string; title: string; opened: boolean; read: boolean };
+type OwnTest = { id: string; title: string; open: boolean; attempts: number };
+export type NextStep = { kind: "chapter"; id: string; title: string; started: boolean } | { kind: "test"; id: string; title: string };
+export type OwnProgress = {
+  percent: number;
+  chaptersRead: number;
+  testsTaken: number;
+  next: NextStep | null;
+  waiting: boolean; // alt åbent er klaret, men der er låste prøver tilbage
+};
+
+export function ownProgress(course: { chapters: OwnChapter[]; tests: OwnTest[] }): OwnProgress {
+  const chaptersRead = course.chapters.filter((c) => c.read).length;
+  const testsTaken = course.tests.filter((t) => t.attempts > 0).length;
+  const total = course.chapters.length + course.tests.length;
+  const percent = total ? Math.round(((chaptersRead + testsTaken) * 100) / total) : 0;
+  const chapter = course.chapters.find((c) => !c.read);
+  const test = course.tests.find((t) => t.open && t.attempts === 0);
+  const next: NextStep | null = chapter
+    ? { kind: "chapter", id: chapter.id, title: chapter.title, started: chapter.opened }
+    : test
+      ? { kind: "test", id: test.id, title: test.title }
+      : null;
+  return { percent, chaptersRead, testsTaken, next, waiting: !next && course.tests.some((t) => !t.open) };
+}
