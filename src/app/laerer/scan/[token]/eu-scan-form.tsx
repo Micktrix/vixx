@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ResultBox, useFormAction } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { euOfText, hoursText, type EuProgress } from "@/lib/eu";
+import { ResultBox, useFormAction } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { euOfText, hoursText, type EuProgress } from "@/modules/drift/eu";
 import { recordEuScan } from "./actions";
 
 const check = "size-[20px] shrink-0 accent-accent";

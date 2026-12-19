@@ -2,11 +2,11 @@
 
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { LOGO_BUCKET, LOGO_MAX_BYTES, LOGO_TYPES } from "@/lib/school-logo";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { LOGO_BUCKET, LOGO_MAX_BYTES, LOGO_TYPES } from "@/core/school-logo";
+import { createAdminClient } from "@/core/supabase/admin";
+import { createClient } from "@/core/supabase/server";
 
 // Skolens logo. Kun admin. Filen lægges op i to trin som materialerne: serveren laver et tidsbegrænset
 // upload-link, browseren lægger filen op, og serveren gemmer stien på skolen og sletter det gamle logo.

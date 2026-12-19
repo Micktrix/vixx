@@ -1,9 +1,9 @@
 "use client";
 
 import { useActionState } from "react";
-import { ErrorText, Field, PrimaryButton } from "@/components/auth-shell";
-import { changePassword } from "@/lib/auth/actions";
-import { MIN_PASSWORD_LENGTH } from "@/lib/auth/login-identity";
+import { ErrorText, Field, PrimaryButton } from "@/core/ui/auth-shell";
+import { changePassword } from "@/core/auth/actions";
+import { MIN_PASSWORD_LENGTH } from "@/core/auth/login-identity";
 
 export function NewPasswordForm() {
   const [state, action, pending] = useActionState(changePassword, undefined);

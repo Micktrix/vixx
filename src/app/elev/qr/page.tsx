@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 import { StudentQr } from "../student-qr";
 
 export default async function StudentQrPage() {

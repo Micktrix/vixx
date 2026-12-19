@@ -1,5 +1,5 @@
-import { requireRole } from "@/lib/auth/session";
-import { archiveEuPlan, loadEuPlan, renderEuPlan } from "@/lib/eu-plan";
+import { requireRole } from "@/core/auth/session";
+import { archiveEuPlan, loadEuPlan, renderEuPlan } from "@/modules/drift/eu-plan";
 
 // Elevens EU-lektionsplan som PDF til print: /api/eu-plan/<elev-id> (trin E9a). Kun skolens lærere, kontor og admin;
 // eleven kan ikke hente den. RLS afgør, om brugeren kan se eleven.

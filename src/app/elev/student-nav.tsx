@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { icons } from "@/components/icons";
+import { icons } from "@/core/ui/icons";
 
 export type StudentTab = "kalender" | "forloeb" | "qr" | "mere";
 

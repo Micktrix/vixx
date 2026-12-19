@@ -1,6 +1,6 @@
-import { PartSwitch } from "@/components/part-switch";
-import { isStaff, requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import { PartSwitch } from "@/core/ui/part-switch";
+import { isStaff, requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 import { BottomNav } from "./bottom-nav";
 
 // Mobil-først. På en stor skærm vises appen som en telefon midt på siden, som i prototypen.

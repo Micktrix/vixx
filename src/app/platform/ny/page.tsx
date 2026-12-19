@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ActionForm, TextField } from "@/components/form";
-import { requirePlatformOwner } from "@/lib/auth/session";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { requirePlatformOwner } from "@/core/auth/session";
 import { createSchool } from "../actions";
 
 export const metadata = { title: "Ny skole · Vixx" };

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Pill } from "@/components/pill";
-import { requireRole } from "@/lib/auth/session";
-import { formatPhone } from "@/lib/phone";
-import { createClient } from "@/lib/supabase/server";
+import { Pill } from "@/core/ui/pill";
+import { requireRole } from "@/core/auth/session";
+import { formatPhone } from "@/core/phone";
+import { createClient } from "@/core/supabase/server";
 import { PERSON_SELECT, toPerson, type Person, type PersonRow } from "./people";
 
 const roleOrder = (p: Person) => (p.role === "admin" ? 0 : p.role === "office" ? 1 : 2);

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ActionForm } from "@/components/form";
-import { formatLongDate, formatShortDay, todayDk } from "@/lib/dates";
-import { formatSpan, storedSpan } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm } from "@/core/ui/form";
+import { formatLongDate, formatShortDay, todayDk } from "@/core/dates";
+import { formatSpan, storedSpan } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { Screen } from "../laerer/screen";
 import { cancelRequest, requestSlot } from "./actions";
 

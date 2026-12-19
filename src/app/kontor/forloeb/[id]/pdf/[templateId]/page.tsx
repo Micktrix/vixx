@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PDFDocument } from "pdf-lib";
-import { Box } from "@/components/box";
-import { ActionForm } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { requireRole } from "@/lib/auth/session";
-import { missingFields, placeFields, type FieldMap } from "@/lib/modulplan/field-map";
-import { readTemplatePdf, type PlanTemplate } from "@/lib/modulplan/load";
-import { createClient } from "@/lib/supabase/server";
+import { Box } from "@/core/ui/box";
+import { ActionForm } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { requireRole } from "@/core/auth/session";
+import { missingFields, placeFields, type FieldMap } from "@/modules/drift/modulplan/field-map";
+import { readTemplatePdf, type PlanTemplate } from "@/modules/drift/modulplan/load";
+import { createClient } from "@/core/supabase/server";
 import { activateTemplate, deleteTemplateDraft, saveFieldMap } from "../../../template-actions";
 
 const MODULE_FIELDS = [

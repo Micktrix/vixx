@@ -7,9 +7,17 @@ test("kontoret ser kun sine menupunkter og sendes væk fra admins sider", async 
   await loginOk(page, OFFICE, PASSWORD);
   await expect(page).toHaveURL("/kontor");
   const menu = page.getByRole("navigation", { name: "Kontormenu" });
-  for (const label of ["Kalender", "Elever/hold", "Lokaler", "Køretøjer", "Beskeder", "Materialer", "Quiz"]) {
+  for (const label of ["Kalender", "Elever/hold", "Lokaler", "Køretøjer", "Beskeder"]) {
     await expect(menu.getByRole("link", { name: label, exact: true })).toBeVisible();
   }
+  // Materialer og quiz ligger i arbejdsområdet Undervisning (19. dec. 2026).
+  await menu.getByRole("navigation", { name: "Skift område" }).getByRole("link", { name: "Undervisning" }).click();
+  const teaching = page.getByRole("navigation", { name: "Undervisningsmenu" });
+  for (const label of ["Materialer", "Quiz", "Kurser"]) {
+    await expect(teaching.getByRole("link", { name: label, exact: true })).toBeVisible();
+  }
+  await teaching.getByRole("navigation", { name: "Skift område" }).getByRole("link", { name: "Drift" }).click();
+  await expect(page).toHaveURL("/kontor");
   for (const label of ["Godkendelser", "Lønoverblik", "Storskærm"]) {
     await expect(menu.getByRole("link", { name: label })).toHaveCount(0);
   }

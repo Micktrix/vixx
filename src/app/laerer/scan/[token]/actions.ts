@@ -2,9 +2,9 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 
 // Lærerens scanning af eleven: bekræft lektioner i et modul (og afslut det) og registrér repetition. Det gælder kun
 // elevens forløb; timen til lønnen registrerer læreren i kalenderen (lektioner og timer er adskilt, 18. nov. 2026).

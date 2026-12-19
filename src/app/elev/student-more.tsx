@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { CalendarBox } from "@/components/calendar-box";
-import { signOut } from "@/lib/auth/actions";
-import { formatPhone } from "@/lib/phone";
-import { siteOrigin } from "@/lib/site-url";
-import { createClient } from "@/lib/supabase/server";
+import { CalendarBox } from "@/modules/drift/ui/calendar-box";
+import { signOut } from "@/core/auth/actions";
+import { formatPhone } from "@/core/phone";
+import { siteOrigin } from "@/core/site-url";
+import { createClient } from "@/core/supabase/server";
 import { Screen } from "../laerer/screen";
 import { newStudentCalendarLink } from "./actions";
 

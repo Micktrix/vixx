@@ -1,9 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 
 // Besked fra kontoret til alle lærere eller én lærer. Vises i lærer-appen under Beskeder.
 export async function sendMessage(_prev: ActionState, formData: FormData): Promise<ActionState> {

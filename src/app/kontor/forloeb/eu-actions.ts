@@ -2,11 +2,11 @@
 
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { TEMPLATE_BUCKET } from "@/lib/modulplan/load";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { TEMPLATE_BUCKET } from "@/modules/drift/modulplan/load";
+import { createAdminClient } from "@/core/supabase/admin";
+import { createClient } from "@/core/supabase/server";
 
 // EU-forløbene (trin E9b): admin retter emner og køretimer og lægger skolens nye blanket op, når forløbet er låst op.
 // Databasen håndhæver admin og "låst op" (RLS og guard_course_locked).

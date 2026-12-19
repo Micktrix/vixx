@@ -1,11 +1,11 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { ResultBox, useFormAction } from "@/components/form";
-import { QuarterTime } from "@/components/quarter-time";
-import { inputClass } from "@/components/styles";
-import { formatDate, formatLongDate } from "@/lib/dates";
-import { planSlotIsFree, TIME_SLOTS, type LessonPlan, type Span } from "@/lib/schedule";
+import { ResultBox, useFormAction } from "@/core/ui/form";
+import { QuarterTime } from "@/modules/drift/ui/quarter-time";
+import { inputClass } from "@/core/ui/styles";
+import { formatDate, formatLongDate } from "@/core/dates";
+import { planSlotIsFree, TIME_SLOTS, type LessonPlan, type Span } from "@/modules/drift/schedule";
 import { addAppointment, boardDay, cancelBoardPlan, deleteAppointment, planFromBoard, setAppointmentStatus } from "./actions";
 
 // Planlæg fra holdtavlen (trin E11, Michael 27. nov. 2026): tryk på en manglende lektion, EU-køretime eller prøve,

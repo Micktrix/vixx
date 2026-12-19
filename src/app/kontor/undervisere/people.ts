@@ -1,7 +1,7 @@
 import "server-only";
-import { roleLabels } from "@/lib/auth/roles";
-import type { Role } from "@/lib/auth/session";
-import { formatDate, todayDk } from "@/lib/dates";
+import { roleLabels } from "@/core/auth/roles";
+import type { Role } from "@/core/auth/session";
+import { formatDate, todayDk } from "@/core/dates";
 
 // Rækker fra school_members med profil og lærerkort, som kontoret ser dem.
 export const PERSON_SELECT =

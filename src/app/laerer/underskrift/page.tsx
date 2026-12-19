@@ -1,6 +1,6 @@
-import { SignatureSection } from "@/components/signature-pad";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import { SignatureSection } from "@/modules/drift/ui/signature-pad";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 import { Screen } from "../screen";
 import { saveSignature } from "./actions";
 

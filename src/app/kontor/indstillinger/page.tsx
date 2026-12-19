@@ -1,16 +1,16 @@
-import { Box } from "@/components/box";
-import { ActionForm, TextField } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { requireRole } from "@/lib/auth/session";
-import { formatDate } from "@/lib/dates";
-import { formatPhone } from "@/lib/phone";
-import { toPlan } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
-import { loadResources, type Resource } from "@/lib/booking-data";
+import { Box } from "@/core/ui/box";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { requireRole } from "@/core/auth/session";
+import { formatDate } from "@/core/dates";
+import { formatPhone } from "@/core/phone";
+import { toPlan } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
+import { loadResources, type Resource } from "@/modules/drift/booking-data";
 import { AddResourceForm } from "./add-resource-form";
 import { BackupForm } from "./backup-form";
 import { LogoForm } from "./logo-form";
-import { schoolLogoUrl } from "@/lib/school-logo";
+import { schoolLogoUrl } from "@/core/school-logo";
 import { PlanEditor } from "./plan-editor";
 import { deleteResource, updateResource, updateSchool } from "./actions";
 

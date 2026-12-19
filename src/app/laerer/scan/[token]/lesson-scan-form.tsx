@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ResultBox, useFormAction } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { isCheckable, lengthText, lessonLabel, lessonLines, modulesToComplete, type LessonSignoff, type SchoolLesson } from "@/lib/lesson-plan";
-import type { ModuleProgress } from "@/lib/module-progress";
+import { ResultBox, useFormAction } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { isCheckable, lengthText, lessonLabel, lessonLines, modulesToComplete, type LessonSignoff, type SchoolLesson } from "@/modules/drift/lesson-plan";
+import type { ModuleProgress } from "@/modules/drift/module-progress";
 import { recordLessonScan } from "./actions";
 
 const check = "size-[20px] shrink-0 accent-accent";

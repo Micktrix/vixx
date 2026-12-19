@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { AuthShell } from "@/components/auth-shell";
-import { signOut } from "@/lib/auth/actions";
-import { getCurrentUser } from "@/lib/auth/session";
+import { AuthShell } from "@/core/ui/auth-shell";
+import { signOut } from "@/core/auth/actions";
+import { getCurrentUser } from "@/core/auth/session";
 
 export default async function NoSchoolPage() {
   const user = await getCurrentUser();

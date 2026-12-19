@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 import { StudentHome } from "./student-home";
 
 export default async function StudentHomePage() {

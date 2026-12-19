@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckChip, Fieldset, ResultBox, TextField, useFormAction } from "@/components/form";
-import { primaryButtonClass } from "@/components/styles";
+import { CheckChip, Fieldset, ResultBox, TextField, useFormAction } from "@/core/ui/form";
+import { primaryButtonClass } from "@/core/ui/styles";
 import { addResource } from "./actions";
 
 // Nyt lokale eller køretøj.

@@ -2,11 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { parseDateInput } from "@/lib/dates";
-import { TIME_SLOTS, toMinutes } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { parseDateInput } from "@/core/dates";
+import { TIME_SLOTS, toMinutes } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 
 // Læreren booker et ledigt lokale eller køretøj til sig selv. Databasen afviser dobbeltbooking,
 // booking bagud og ændringer af andres eller lektioners bookinger.

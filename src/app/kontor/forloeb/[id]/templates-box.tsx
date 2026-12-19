@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { Box } from "@/components/box";
-import { Pill } from "@/components/pill";
-import { formatDate } from "@/lib/dates";
-import { createClient } from "@/lib/supabase/server";
+import { Box } from "@/core/ui/box";
+import { Pill } from "@/core/ui/pill";
+import { formatDate } from "@/core/dates";
+import { createClient } from "@/core/supabase/server";
 import { TemplateUpload } from "./template-upload";
 
 // Modulplanens PDF-versioner for et modulforløb (trin E8, del 6c-1). Alle kan se, hvilke versioner der er;

@@ -1,11 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { parseDateInput } from "@/lib/dates";
-import { periodFor } from "@/lib/pay-period";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { parseDateInput } from "@/core/dates";
+import { periodFor } from "@/modules/drift/pay-period";
+import { createClient } from "@/core/supabase/server";
 
 // Kontoret og admin kan låse en lønperiode. Kun admin kan låse op (håndhæves også i databasen).
 async function setLocked(formData: FormData, locked: boolean): Promise<ActionState> {

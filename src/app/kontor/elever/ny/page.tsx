@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ActionForm, TextField } from "@/components/form";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 import { createStudent } from "../actions";
 import { loadStudents } from "../data";
 import { StudentFields } from "../student-fields";

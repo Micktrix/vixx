@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { LogoMark } from "@/components/logo-mark";
-import { Pill } from "@/components/pill";
-import { signOut } from "@/lib/auth/actions";
-import { requirePlatformOwner } from "@/lib/auth/session";
-import { formatDate } from "@/lib/dates";
-import { createClient } from "@/lib/supabase/server";
+import { LogoMark } from "@/core/ui/logo-mark";
+import { Pill } from "@/core/ui/pill";
+import { signOut } from "@/core/auth/actions";
+import { requirePlatformOwner } from "@/core/auth/session";
+import { formatDate } from "@/core/dates";
+import { createClient } from "@/core/supabase/server";
 import { joinSchool, openSchool } from "./actions";
 
 export const metadata = { title: "Platform · Vixx" };

@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Box } from "@/components/box";
-import { ActionForm, CheckChip, Fieldset, TextField } from "@/components/form";
-import { Pill } from "@/components/pill";
-import { requireRole } from "@/lib/auth/session";
-import { formatPhone } from "@/lib/phone";
-import { createClient } from "@/lib/supabase/server";
+import { Box } from "@/core/ui/box";
+import { ActionForm, CheckChip, Fieldset, TextField } from "@/core/ui/form";
+import { Pill } from "@/core/ui/pill";
+import { requireRole } from "@/core/auth/session";
+import { formatPhone } from "@/core/phone";
+import { createClient } from "@/core/supabase/server";
 import { resetPassword, setMemberActive, setRoles, signOutEverywhere, updatePerson } from "../actions";
 import { PERSON_SELECT, toPerson, type PersonRow } from "../people";
 import { InstructorSections } from "./instructor-sections";

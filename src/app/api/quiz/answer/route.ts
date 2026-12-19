@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/core/supabase/server";
 
 // Deltageren svarer på det åbne spørgsmål.
 export async function POST(request: Request) {

@@ -1,8 +1,8 @@
 "use client";
 
 import { useActionState } from "react";
-import { ErrorText, Field, PrimaryButton } from "@/components/auth-shell";
-import { signIn } from "@/lib/auth/actions";
+import { ErrorText, Field, PrimaryButton } from "@/core/ui/auth-shell";
+import { signIn } from "@/core/auth/actions";
 
 export function LoginForm() {
   const [state, action, pending] = useActionState(signIn, undefined);

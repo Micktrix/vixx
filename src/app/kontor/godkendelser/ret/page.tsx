@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { TextField } from "@/components/form";
-import { requireRole } from "@/lib/auth/session";
-import { formatLongDate } from "@/lib/dates";
-import { storedSpan, toPlan } from "@/lib/schedule";
-import { loadStudentOptions } from "@/lib/student-options";
-import { createClient } from "@/lib/supabase/server";
+import { TextField } from "@/core/ui/form";
+import { requireRole } from "@/core/auth/session";
+import { formatLongDate } from "@/core/dates";
+import { storedSpan, toPlan } from "@/modules/drift/schedule";
+import { loadStudentOptions } from "@/modules/drift/student-options";
+import { createClient } from "@/core/supabase/server";
 import { TeacherLessonForm } from "../../../laerer/lesson-form";
 import { officeSaveRegistration } from "../actions";
 

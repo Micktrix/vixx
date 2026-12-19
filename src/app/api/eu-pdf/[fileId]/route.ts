@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { requireRole } from "@/lib/auth/session";
-import { TEMPLATE_BUCKET } from "@/lib/modulplan/load";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole } from "@/core/auth/session";
+import { TEMPLATE_BUCKET } from "@/modules/drift/modulplan/load";
+import { createAdminClient } from "@/core/supabase/admin";
+import { createClient } from "@/core/supabase/server";
 
 // Hent en lagt op EU-blanket (trin E9b): skolens medarbejdere får et tidsbegrænset link. RLS afgør adgangen.
 export async function GET(_request: Request, { params }: { params: Promise<{ fileId: string }> }) {

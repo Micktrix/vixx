@@ -1,9 +1,9 @@
 import "server-only";
 import { notFound } from "next/navigation";
-import { requireRole } from "@/lib/auth/session";
-import { absenceSpan, storedSpan, toMinutes, toPlan, type Span } from "@/lib/schedule";
-import { loadStudentNames, studentsLabel } from "@/lib/student-options";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole } from "@/core/auth/session";
+import { absenceSpan, storedSpan, toMinutes, toPlan, type Span } from "@/modules/drift/schedule";
+import { loadStudentNames, studentsLabel } from "@/modules/drift/student-options";
+import { createClient } from "@/core/supabase/server";
 
 // Den indloggede lærer på den aktive skole, med skolens indstillinger.
 export async function getTeacher() {

@@ -2,11 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { parseDateInput } from "@/lib/dates";
-import { TIME_SLOTS } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { parseDateInput } from "@/core/dates";
+import { TIME_SLOTS } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { calendarHref } from "../calendar/params";
 
 const REASONS = ["sick", "off", "other"] as const;

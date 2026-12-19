@@ -1,5 +1,5 @@
-import { imageUrl } from "@/lib/quiz-data";
-import { createClient } from "@/lib/supabase/server";
+import { imageUrl } from "@/modules/quiz/quiz-data";
+import { createClient } from "@/core/supabase/server";
 
 // Deltagerens skærm spørger her hvert sekund: status, spørgsmålet og egne point.
 export async function POST(request: Request) {

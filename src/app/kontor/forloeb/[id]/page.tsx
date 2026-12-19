@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ActionForm } from "@/components/form";
-import { Pill } from "@/components/pill";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm } from "@/core/ui/form";
+import { Pill } from "@/core/ui/pill";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 import { setCourseLocked, updateCourse } from "../actions";
 import { ModuleList, NewModuleForm, type ModuleRow } from "./modules";
 import { TemplatesBox } from "./templates-box";

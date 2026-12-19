@@ -2,11 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { parseDateInput, todayDk } from "@/lib/dates";
-import { TIME_SLOTS } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { parseDateInput, todayDk } from "@/core/dates";
+import { TIME_SLOTS } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 
 // Registrering (kørt lektion) og egen planlægning fra lærer-appen.
 // Databasen sikrer: kun egne data, ikke frem i tiden (registrering), ingen overlap, låst periode.

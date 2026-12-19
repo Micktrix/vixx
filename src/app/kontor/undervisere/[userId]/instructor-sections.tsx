@@ -1,11 +1,11 @@
-import { Box } from "@/components/box";
-import { ActionForm, TextField } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { todayDk } from "@/lib/dates";
-import { CONTACT_FIELDS, EMPLOYMENT_FIELDS, KIN_FIELDS, type FieldDef } from "@/lib/instructor-fields";
-import { formatKroner } from "@/lib/money";
-import { priceOn } from "@/lib/prices";
-import { createClient } from "@/lib/supabase/server";
+import { Box } from "@/core/ui/box";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { todayDk } from "@/core/dates";
+import { CONTACT_FIELDS, EMPLOYMENT_FIELDS, KIN_FIELDS, type FieldDef } from "@/modules/drift/instructor-fields";
+import { formatKroner } from "@/core/money";
+import { priceOn } from "@/modules/drift/prices";
+import { createClient } from "@/core/supabase/server";
 import {
   setAvailability,
   updateInstructorDetails,

@@ -1,10 +1,10 @@
 import { notFound, redirect } from "next/navigation";
-import { ActionForm, TextField } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { loadBookings, loadResources } from "@/lib/booking-data";
-import { formatLongDate, parseDateInput, todayDk } from "@/lib/dates";
-import { formatSpan, fromMinutes, TIME_SLOTS, toMinutes } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { loadBookings, loadResources } from "@/modules/drift/booking-data";
+import { formatLongDate, parseDateInput, todayDk } from "@/core/dates";
+import { formatSpan, fromMinutes, TIME_SLOTS, toMinutes } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { Screen } from "../../screen";
 import { getTeacher } from "../../teacher-data";
 import { deleteOwnBooking, saveOwnBooking } from "../actions";

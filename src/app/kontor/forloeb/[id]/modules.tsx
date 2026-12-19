@@ -1,6 +1,6 @@
-import { ActionForm, TextField } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { Box } from "@/components/box";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { Box } from "@/core/ui/box";
 import { addModule, deleteModule, updateModule } from "../actions";
 
 export type ModuleRow = {

@@ -1,13 +1,13 @@
 "use client";
 
 import { useMemo, useState, useTransition } from "react";
-import { ResultBox, TextField, useFormAction } from "@/components/form";
-import { StudentPicker } from "@/components/student-picker";
-import { ServiceOptions, type ServiceOption } from "@/components/service-options";
-import { inputClass, primaryButtonClass } from "@/components/styles";
-import type { ResourceInfo } from "@/lib/resources";
-import type { StudentOption } from "@/lib/student-options";
-import { availability, formatDuration, fromMinutes, overlaps, planSlotIsFree, planSpan, suggestPlanStart, type DayInfo, type LessonPlan, type Span } from "@/lib/schedule";
+import { ResultBox, TextField, useFormAction } from "@/core/ui/form";
+import { StudentPicker } from "@/modules/drift/ui/student-picker";
+import { ServiceOptions, type ServiceOption } from "@/modules/drift/ui/service-options";
+import { inputClass, primaryButtonClass } from "@/core/ui/styles";
+import type { ResourceInfo } from "@/modules/drift/resources";
+import type { StudentOption } from "@/modules/drift/student-options";
+import { availability, formatDuration, fromMinutes, overlaps, planSlotIsFree, planSpan, suggestPlanStart, type DayInfo, type LessonPlan, type Span } from "@/modules/drift/schedule";
 import { getDay, getResourceBusy, saveLesson } from "./actions";
 
 export type FormInstructor = { id: string; name: string; onRequest: boolean };

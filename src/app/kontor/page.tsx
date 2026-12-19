@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireRole } from "@/lib/auth/session";
+import { requireRole } from "@/core/auth/session";
 import {
   addDays,
   addMonths,
@@ -10,7 +10,7 @@ import {
   todayDk,
   weekNumber,
   weekStart,
-} from "@/lib/dates";
+} from "@/core/dates";
 import { DayView } from "./calendar/day-view";
 import { InstructorFilter } from "./calendar/instructor-filter";
 import { MonthView } from "./calendar/month-view";

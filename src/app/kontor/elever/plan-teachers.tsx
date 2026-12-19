@@ -1,5 +1,5 @@
-import { Box } from "@/components/box";
-import { ActionForm, CheckChip } from "@/components/form";
+import { Box } from "@/core/ui/box";
+import { ActionForm, CheckChip } from "@/core/ui/form";
 import { savePlanTeachers } from "./actions";
 
 // "Undervisende kørelærere" på holdet (alle holdets elever) eller på en elev uden hold. Kontoret vælger dem; de

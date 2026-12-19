@@ -1,7 +1,7 @@
-import { todayDk } from "@/lib/dates";
-import { lengthText, lessonLabel } from "@/lib/lesson-plan";
-import type { LessonPlan } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { todayDk } from "@/core/dates";
+import { lengthText, lessonLabel } from "@/modules/drift/lesson-plan";
+import type { LessonPlan } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { PlanCell, PlannerProvider } from "./board-planner";
 import { loadBoardPlans, loadEuHours, loadStudents } from "./data";
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Pill } from "@/components/pill";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import { Pill } from "@/core/ui/pill";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 
 type CourseRow = {
   id: string;

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
-import { FACT_TONE } from "@/components/facts-strip";
-import { appointmentText, euTestKinds, factText, facts, isTest, KIND_LABEL, type Fact } from "@/lib/appointments";
-import { formatDate } from "@/lib/dates";
-import { lessonLabel } from "@/lib/lesson-plan";
-import { moduleProgress, progressText } from "@/lib/module-progress";
+import { FACT_TONE } from "@/modules/drift/ui/facts-strip";
+import { appointmentText, euTestKinds, factText, facts, isTest, KIND_LABEL, type Fact } from "@/modules/drift/appointments";
+import { formatDate } from "@/core/dates";
+import { lessonLabel } from "@/modules/drift/lesson-plan";
+import { moduleProgress, progressText } from "@/modules/drift/module-progress";
 import { PlanCell, type Booked, type PlanTarget } from "./board-planner";
 import { progress, type BoardPlan, type CourseInfo, type StudentInfo, type EuTotals } from "./data";
 

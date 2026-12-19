@@ -1,14 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { moduleProgress, type ModuleCompletion, type ModuleCount, type PlanModule } from "@/lib/module-progress";
-import { createClient } from "@/lib/supabase/server";
+import { moduleProgress, type ModuleCompletion, type ModuleCount, type PlanModule } from "@/modules/drift/module-progress";
+import { createClient } from "@/core/supabase/server";
 import { Screen } from "../laerer/screen";
 import { StudentModules } from "./student-modules";
-import { LessonPlanList } from "@/components/lesson-plan-list";
-import type { LessonSignoff, SchoolLesson } from "@/lib/lesson-plan";
-import { FactsStrip } from "@/components/facts-strip";
-import { euTestKinds, type Appointment } from "@/lib/appointments";
-import { EU_SIGNOFF_FIELDS, EU_TOPIC_FIELDS, euOfText, euProgress, type EuSignoff, type EuTopic } from "@/lib/eu";
+import { LessonPlanList } from "@/modules/drift/ui/lesson-plan-list";
+import type { LessonSignoff, SchoolLesson } from "@/modules/drift/lesson-plan";
+import { FactsStrip } from "@/modules/drift/ui/facts-strip";
+import { euTestKinds, type Appointment } from "@/modules/drift/appointments";
+import { EU_SIGNOFF_FIELDS, EU_TOPIC_FIELDS, euOfText, euProgress, type EuSignoff, type EuTopic } from "@/modules/drift/eu";
 import { ToConfirmBox, type ToConfirm } from "./to-confirm";
 
 // Elevens forside: QR-koden, som læreren scanner, og modulplanen med lektioner talt op mod minimum, opstart og

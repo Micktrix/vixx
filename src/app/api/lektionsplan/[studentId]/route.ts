@@ -1,5 +1,5 @@
-import { requireRole } from "@/lib/auth/session";
-import { archiveLessonPlan, loadLessonPlan, renderLessonPlan } from "@/lib/lesson-plan-pdf";
+import { requireRole } from "@/core/auth/session";
+import { archiveLessonPlan, loadLessonPlan, renderLessonPlan } from "@/modules/drift/lesson-plan-pdf";
 
 // Elevens lektionsplan som PDF til print: /api/lektionsplan/<elev-id> (trin E10). Kun skolens lærere, kontor og admin;
 // RLS afgør, om brugeren kan se eleven.

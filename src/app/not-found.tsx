@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ErrorCard } from "@/components/error-card";
+import { ErrorCard } from "@/core/ui/error-card";
 
 export default function NotFound() {
   return (

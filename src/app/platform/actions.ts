@@ -3,13 +3,13 @@
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import type { ActionState } from "@/lib/action-state";
-import { authFieldsForPhone, firstPassword } from "@/lib/auth/login-identity";
-import { requirePlatformOwner, SCHOOL_COOKIE } from "@/lib/auth/session";
-import { normalizePhone } from "@/lib/phone";
-import { DEFAULT_PLAN, fromMinutes } from "@/lib/schedule";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { authFieldsForPhone, firstPassword } from "@/core/auth/login-identity";
+import { requirePlatformOwner, SCHOOL_COOKIE } from "@/core/auth/session";
+import { normalizePhone } from "@/core/phone";
+import { DEFAULT_PLAN, fromMinutes } from "@/modules/drift/schedule";
+import { createAdminClient } from "@/core/supabase/admin";
+import { createClient } from "@/core/supabase/server";
 
 // Platform-ejeren opretter skoler og deres første admin. Skolen og medlemskabet oprettes som den
 // indloggede bruger (RLS tillader det kun for platform-ejeren), så det står i ændringsloggen.

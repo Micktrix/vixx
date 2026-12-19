@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { icons } from "@/components/icons";
-import { LogoMark } from "@/components/logo-mark";
+import { icons } from "@/core/ui/icons";
+import { LogoMark } from "@/core/ui/logo-mark";
 
 // Den offentlige forside på vixx.dk (src/proxy.ts viser den på "/" for vixx.dk og www.vixx.dk).
 // Appen ligger på sit eget domæne (drift).

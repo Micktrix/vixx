@@ -1,6 +1,6 @@
-import { ActionForm } from "@/components/form";
-import { requireRole } from "@/lib/auth/session";
-import { todayDk } from "@/lib/dates";
+import { ActionForm } from "@/core/ui/form";
+import { requireRole } from "@/core/auth/session";
+import { todayDk } from "@/core/dates";
 import { createService } from "../actions";
 import { BackHeader } from "../back-header";
 import { PriceFields } from "../price-fields";

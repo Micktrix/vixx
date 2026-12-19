@@ -1,5 +1,5 @@
-import { studentCalendar } from "@/lib/student-calendar";
-import { teacherCalendar } from "@/lib/teacher-calendar";
+import { studentCalendar } from "@/modules/drift/student-calendar";
+import { teacherCalendar } from "@/modules/drift/teacher-calendar";
 
 // Kalenderfil til telefonens kalender: /kalender/<hemmeligt link>.ics, for en lærer eller en elev. Kræver ikke
 // login; linket er nøglen.

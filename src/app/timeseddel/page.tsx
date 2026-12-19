@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { requireRole } from "@/lib/auth/session";
-import { addDays, formatDate, formatShortDay, parseDateInput, todayDk, weekNumber, weekStart } from "@/lib/dates";
-import { nextPeriod, periodFor, previousPeriod } from "@/lib/pay-period";
-import { formatSpan, storedSpan } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole } from "@/core/auth/session";
+import { addDays, formatDate, formatShortDay, parseDateInput, todayDk, weekNumber, weekStart } from "@/core/dates";
+import { nextPeriod, periodFor, previousPeriod } from "@/modules/drift/pay-period";
+import { formatSpan, storedSpan } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { PrintButton } from "./print-button";
 
 const navButton = "inline-flex h-10 items-center rounded-full border border-line2 bg-surface px-3 text-sm font-semibold";

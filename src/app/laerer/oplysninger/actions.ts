@@ -1,11 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { CONTACT_FIELDS, KIN_FIELDS, readFields } from "@/lib/instructor-fields";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { CONTACT_FIELDS, KIN_FIELDS, readFields } from "@/modules/drift/instructor-fields";
+import { createAdminClient } from "@/core/supabase/admin";
+import { createClient } from "@/core/supabase/server";
 
 // Læreren retter egne kontakt- og pårørendeoplysninger. Databasen (guard-trigger) afviser alle andre felter.
 export async function updateOwnDetails(_prev: ActionState, formData: FormData): Promise<ActionState> {

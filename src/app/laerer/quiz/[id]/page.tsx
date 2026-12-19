@@ -1,7 +1,9 @@
-import { QuizEditor } from "@/components/quiz-pages";
+import { requireModule } from "@/core/areas";
+import { QuizEditor } from "@/modules/quiz/ui/quiz-pages";
 import { Screen } from "../../screen";
 
 export default async function TeacherQuizEditPage({ params }: PageProps<"/laerer/quiz/[id]">) {
+  await requireModule("quiz");
   const { id } = await params;
   return (
     <Screen

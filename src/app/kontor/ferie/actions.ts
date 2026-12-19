@@ -1,9 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 
 // Godkend eller afvis en ferieanmodning. Databasen afviser godkendelse, hvis der ligger lektioner i perioden.
 export async function decideHoliday(_prev: ActionState, formData: FormData): Promise<ActionState> {

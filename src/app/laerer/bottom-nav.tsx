@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type React from "react";
 import { usePathname } from "next/navigation";
-import { icons } from "@/components/icons";
+import { icons } from "@/core/ui/icons";
 
 const tabs: { href: string; label: string; icon: React.ReactNode; also?: string }[] = [
   { href: "/laerer", label: "Kalender", icon: icons.calendar },

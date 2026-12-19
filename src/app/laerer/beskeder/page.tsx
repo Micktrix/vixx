@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { ActionForm } from "@/components/form";
-import { icons } from "@/components/icons";
-import { formatDate } from "@/lib/dates";
+import { ActionForm } from "@/core/ui/form";
+import { icons } from "@/core/ui/icons";
+import { formatDate } from "@/core/dates";
 import { markMessagesRead } from "../self-service-actions";
-import { signOut } from "@/lib/auth/actions";
-import { requireRole } from "@/lib/auth/session";
-import { formatPhone } from "@/lib/phone";
-import { createClient } from "@/lib/supabase/server";
+import { signOut } from "@/core/auth/actions";
+import { loadAccess } from "@/core/areas";
+import { requireRole } from "@/core/auth/session";
+import { formatPhone } from "@/core/phone";
+import { createClient } from "@/core/supabase/server";
 import { Screen } from "../screen";
 
 const linkButton =
@@ -16,6 +17,8 @@ const tile = "flex min-h-[52px] items-center rounded-[16px] bg-surface shadow-ca
 
 export default async function InstructorMessagesPage() {
   const { user, membership } = await requireRole(["instructor"]);
+  const access = await loadAccess(membership.schoolId, user.id);
+  const teaching = (m: "vidensbank" | "quiz") => access.areas.undervisning && access.modules[m];
   const supabase = await createClient();
   const { data: own } = await supabase
     .from("instructors")
@@ -71,12 +74,16 @@ export default async function InstructorMessagesPage() {
         <Link href="/laerer/underskrift" className={tile}>
           Min underskrift
         </Link>
-        <Link href="/laerer/materialer" className={`${tile} hidden min-[860px]:flex`}>
-          Materialer
-        </Link>
-        <Link href="/laerer/quiz" className={`${tile} hidden min-[860px]:flex`}>
-          Quiz
-        </Link>
+        {teaching("vidensbank") && (
+          <Link href="/laerer/materialer" className={`${tile} hidden min-[860px]:flex`}>
+            Materialer
+          </Link>
+        )}
+        {teaching("quiz") && (
+          <Link href="/laerer/quiz" className={`${tile} hidden min-[860px]:flex`}>
+            Quiz
+          </Link>
+        )}
       </nav>
       {/* Beskederne foldet sammen, så de ikke fylder siden (Michael 16. dec. 2026); antallet af ulæste står i overskriften. */}
       <details className="group rounded-[16px] bg-surface shadow-card" data-testid="messages">

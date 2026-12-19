@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
-import { requireRole } from "@/lib/auth/session";
-import { siteOrigin } from "@/lib/site-url";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole } from "@/core/auth/session";
+import { siteOrigin } from "@/core/site-url";
+import { createClient } from "@/core/supabase/server";
 import { HostScreen } from "./host-screen";
 
 // Quizzen på storskærmen i teorilokalet. Kun værten (læreren, der startede runden) kan åbne den.

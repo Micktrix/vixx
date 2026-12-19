@@ -1,4 +1,4 @@
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/core/supabase/server";
 
 // Deltager tilmelder sig en quiz med koden og et kaldenavn (også uden login). Svarer med deltagerens nøgle.
 export async function POST(request: Request) {

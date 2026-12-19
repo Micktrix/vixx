@@ -1,8 +1,8 @@
 import { notFound, redirect } from "next/navigation";
-import { ActionForm } from "@/components/form";
-import { formatLongDate, parseDateInput, todayDk } from "@/lib/dates";
-import { formatSpan } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm } from "@/core/ui/form";
+import { formatLongDate, parseDateInput, todayDk } from "@/core/dates";
+import { formatSpan } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { deleteRegistration, saveRegistration } from "../lesson-actions";
 import { TeacherLessonForm } from "../lesson-form";
 import { Screen } from "../screen";

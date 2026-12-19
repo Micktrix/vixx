@@ -17,6 +17,7 @@ Reference for skærme og flow: `docs/prototype.html` (åbn i browser). Prototype
 - **Vercel** til hosting (EU-region). Domæne: `vixx.dk`.
 - **PWA**: appen kan lægges på telefonens hjemmeskærm. (Push kommer i en senere fase.)
 - Ét kodebase til både kontor og lærer. Mobil-først for lærerdelen, desktop-først for kontordelen.
+- **Moduler** (Prompt A, 19. dec. 2026): koden er delt i `src/core` (fælles kerne) og `src/modules/` (drift, vidensbank, quiz, kurser). Et modul bruger kun core og sig selv (ESLint håndhæver det). Computerens app har to arbejdsområder med hver sin menu: **Drift** (`/kontor`) og **Undervisning** (`/undervisning`: materialer, quiz, kurser). Moduler slås til/fra pr. skole (`school_modules`), adgang pr. område pr. rolle (`area_access`, admin altid begge). Elevernes indgang er `elev.vixx.dk`. Detaljer i README "Moduler".
 
 ## Miljøer
 | Miljø | Hvor | Database | Data |
@@ -33,7 +34,7 @@ Reference for skærme og flow: `docs/prototype.html` (åbn i browser). Prototype
 ## Sprog og stil
 - **Al tekst i brugerfladen er på dansk.** Kort, venlig og konkret. Datoer som "Torsdag 29. oktober". Tid som "08:00–10:15". Beløb som "1.820 kr.".
 - Kode, tabeller og variabelnavne på **engelsk**.
-- Lys, rolig, nordisk farvepalet (nyt design 18. dec. 2026, erstatter prototypens orange): kølig lys baggrund (#F3F5F2), hvide flader, én fjordgrøn accentfarve (#1F6F78) med hvid tekst, dæmpede statusfarver. Overskrifter i Bricolage Grotesque, brødtekst i DM Sans. Ingen sorte knapper, ingen navy, ingen mørk tilstand foreløbig. Forslaget: https://claude.ai/artifact/J1ofvJ6jVDkkWKELRw2HWr
+- Lys, rolig, nordisk farvepalet (nyt design 18. dec. 2026, erstatter prototypens orange): kølig lys baggrund (#F3F5F2), hvide flader, én fjordgrøn accentfarve (#1F6F78) med hvid tekst, dæmpede statusfarver. Arbejdsområdet Undervisning har sin egen dæmpede blågrå accent (#4F6D8F, 19. dec. 2026). Overskrifter i Bricolage Grotesque, brødtekst i DM Sans. Ingen sorte knapper, ingen navy, ingen mørk tilstand foreløbig. Forslaget: https://claude.ai/artifact/J1ofvJ6jVDkkWKELRw2HWr
 
 ## Multi-tenant og sikkerhed (vigtigst)
 - Alle forretningstabeller har `school_id`. **RLS er slået til på alle tabeller**, og en bruger kan kun se data fra sin egen skole.

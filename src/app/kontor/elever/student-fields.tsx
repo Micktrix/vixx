@@ -1,4 +1,4 @@
-import { inputClass } from "@/components/styles";
+import { inputClass } from "@/core/ui/styles";
 import { isEuKind, type CourseInfo, type TeamInfo } from "./data";
 
 type Option = { id: string; name: string };

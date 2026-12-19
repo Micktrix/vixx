@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { inputClass } from "@/components/styles";
+import { inputClass } from "@/core/ui/styles";
 
 // Filter på lærer. Skifter side med det samme, så kalenderen hentes for den valgte lærer.
 export function InstructorFilter({

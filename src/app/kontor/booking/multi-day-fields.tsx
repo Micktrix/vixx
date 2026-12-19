@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { TextField } from "@/components/form";
+import { TextField } from "@/core/ui/form";
 
 // "Flere dage": samme tidsrum hver dag fra datoen til og med slutdatoen.
 export function MultiDayFields({ date }: { date: string }) {

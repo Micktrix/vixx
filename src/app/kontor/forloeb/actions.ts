@@ -1,9 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 
 // De faste forløb og deres moduler. Kun admin retter (RLS håndhæver det også); alt logges i ændringsloggen.
 // Forløbene er låst; modulerne og modulplanens PDF kan kun rettes, når admin har låst op (databasen tjekker det).

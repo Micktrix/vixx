@@ -1,14 +1,14 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { authFieldsForPhone, firstPassword } from "@/lib/auth/login-identity";
-import { roleSetFromChoices } from "@/lib/auth/roles";
-import { requireRole, type Membership } from "@/lib/auth/session";
-import { parseDateInput } from "@/lib/dates";
-import { normalizePhone } from "@/lib/phone";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { authFieldsForPhone, firstPassword } from "@/core/auth/login-identity";
+import { roleSetFromChoices } from "@/core/auth/roles";
+import { requireRole, type Membership } from "@/core/auth/session";
+import { parseDateInput } from "@/core/dates";
+import { normalizePhone } from "@/core/phone";
+import { createAdminClient } from "@/core/supabase/admin";
+import { createClient } from "@/core/supabase/server";
 
 const PAGE = "/kontor/undervisere";
 const personHref = (userId: string) => `${PAGE}/${userId}`;

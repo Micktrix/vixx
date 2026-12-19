@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { ResultBox, useFormAction } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { formatDate } from "@/lib/dates";
-import { completionText, isDarkTopic, lessonsWord, progressText, type ModuleProgress } from "@/lib/module-progress";
+import { ResultBox, useFormAction } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { formatDate } from "@/core/dates";
+import { completionText, isDarkTopic, lessonsWord, progressText, type ModuleProgress } from "@/modules/drift/module-progress";
 import { recordScan } from "./actions";
 
 const box = "flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-4";

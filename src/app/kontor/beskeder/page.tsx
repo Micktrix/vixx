@@ -1,9 +1,9 @@
-import { ActionForm } from "@/components/form";
-import { Pill } from "@/components/pill";
-import { inputClass } from "@/components/styles";
-import { requireRole } from "@/lib/auth/session";
-import { formatDate, todayDk } from "@/lib/dates";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm } from "@/core/ui/form";
+import { Pill } from "@/core/ui/pill";
+import { inputClass } from "@/core/ui/styles";
+import { requireRole } from "@/core/auth/session";
+import { formatDate, todayDk } from "@/core/dates";
+import { createClient } from "@/core/supabase/server";
 import { loadSchedule } from "../schedule-data";
 import { sendMessage } from "./actions";
 

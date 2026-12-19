@@ -2,11 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { parseDateInput, todayDk } from "@/lib/dates";
-import { TIME_SLOTS, toMinutes } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { parseDateInput, todayDk } from "@/core/dates";
+import { TIME_SLOTS, toMinutes } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 
 async function ownInstructor() {
   const { user, membership } = await requireRole(["instructor"]);

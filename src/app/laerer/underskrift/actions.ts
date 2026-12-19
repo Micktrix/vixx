@@ -1,10 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
-import { isValidStrokes } from "@/lib/signature";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
+import { isValidStrokes } from "@/modules/drift/signature";
 
 // Læreren gemmer sin egen underskrift. Kun læreren selv kan se og rette den (RLS).
 export async function saveSignature(strokes: string): Promise<ActionState> {

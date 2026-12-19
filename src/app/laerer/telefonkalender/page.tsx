@@ -1,7 +1,7 @@
-import { CalendarBox } from "@/components/calendar-box";
-import { requireRole } from "@/lib/auth/session";
-import { siteOrigin } from "@/lib/site-url";
-import { createClient } from "@/lib/supabase/server";
+import { CalendarBox } from "@/modules/drift/ui/calendar-box";
+import { requireRole } from "@/core/auth/session";
+import { siteOrigin } from "@/core/site-url";
+import { createClient } from "@/core/supabase/server";
 import { newCalendarLink } from "../oplysninger/actions";
 import { Screen } from "../screen";
 

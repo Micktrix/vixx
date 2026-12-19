@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireRole } from "@/lib/auth/session";
-import { toPlan } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole } from "@/core/auth/session";
+import { toPlan } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { StudentMissing, loadActiveTeachers } from "../../student-missing";
 
 // Computeren: planlæg én elev direkte med en underviser (fra "Elever der skal køres", Michael 16. dec. 2026): det,

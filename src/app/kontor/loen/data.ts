@@ -1,7 +1,7 @@
 import "server-only";
-import type { PayPeriod } from "@/lib/pay-period";
-import type { PayrollInstructor, PayrollRegistration } from "@/lib/payroll";
-import { createClient } from "@/lib/supabase/server";
+import type { PayPeriod } from "@/modules/drift/pay-period";
+import type { PayrollInstructor, PayrollRegistration } from "@/modules/drift/payroll";
+import { createClient } from "@/core/supabase/server";
 
 type Row = {
   instructor_id: string;

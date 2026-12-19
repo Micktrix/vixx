@@ -19,7 +19,7 @@ test("admin opretter en mappe, en lærer deler en fil og har et privat link, og 
     // Lars lægger et privat link op og deler en fil i mappen.
     const lars = await browser.newPage();
     await loginOk(lars, INSTRUCTOR, PASSWORD);
-    await lars.goto("/laerer");
+    await lars.goto("/laerer/beskeder"); // genvejene ligger under "Mere" (16. dec. 2026)
     await lars.getByRole("link", { name: "Materialer" }).click();
     await lars.getByRole("link", { name: "Læg materiale op" }).click();
     const add = lars.getByTestId("material-add");

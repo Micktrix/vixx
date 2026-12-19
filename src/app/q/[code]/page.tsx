@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth/session";
+import { getCurrentUser } from "@/core/auth/session";
 import { PlayerScreen } from "./player-screen";
 
 // Deltagerens side: kaldenavn og derefter spørgsmålene. Kræver intet login.

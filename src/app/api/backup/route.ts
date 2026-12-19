@@ -1,4 +1,4 @@
-import { sendAllBackups } from "@/lib/backup-send";
+import { sendAllBackups } from "@/modules/drift/backup-send";
 
 // Natlig backup af timer (Vercel Cron, se vercel.json). Vercel sender CRON_SECRET som Bearer-token;
 // uden den gyldige nøgle sker der intet.

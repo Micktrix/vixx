@@ -1,12 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { parseDateInput } from "@/lib/dates";
-import { CONTACT_FIELDS, EMPLOYMENT_FIELDS, KIN_FIELDS, readFields } from "@/lib/instructor-fields";
-import { parseKroner } from "@/lib/money";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { parseDateInput } from "@/core/dates";
+import { CONTACT_FIELDS, EMPLOYMENT_FIELDS, KIN_FIELDS, readFields } from "@/modules/drift/instructor-fields";
+import { parseKroner } from "@/core/money";
+import { createClient } from "@/core/supabase/server";
 
 // Alle handlinger kører som den indloggede bruger, så RLS og ændringsloggen gælder.
 // RLS sikrer skolen; vi filtrerer også på den aktive skole, så man ikke ændrer en anden skoles lærer.

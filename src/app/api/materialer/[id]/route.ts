@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { getCurrentUser } from "@/lib/auth/session";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/core/auth/session";
+import { createAdminClient } from "@/core/supabase/admin";
+import { createClient } from "@/core/supabase/server";
 
 // Åbn eller hent et materiale: /api/materialer/<id>. Databasen afgør, om brugeren må se det (RLS); så
 // sendes man videre til linket eller til et downloadlink, der kun virker i et minut.

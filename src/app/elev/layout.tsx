@@ -1,4 +1,4 @@
-import { requireRole } from "@/lib/auth/session";
+import { requireRole } from "@/core/auth/session";
 import { StudentNav } from "./student-nav";
 
 // Elevens app. Mobil-først; på en stor skærm vises den som en telefon midt på siden, som lærer-appen.

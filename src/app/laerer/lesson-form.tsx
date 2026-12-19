@@ -1,14 +1,14 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ResultBox, useFormAction } from "@/components/form";
-import { StudentPicker } from "@/components/student-picker";
-import { ServiceOptions, type ServiceOption } from "@/components/service-options";
-import { inputClass } from "@/components/styles";
-import type { FormAction } from "@/lib/action-state";
-import type { ResourceInfo } from "@/lib/resources";
-import type { StudentOption } from "@/lib/student-options";
-import { fromMinutes, overlaps, planSlotIsFree, planSpan, suggestPlanStart, type LessonPlan, type Span } from "@/lib/schedule";
+import { ResultBox, useFormAction } from "@/core/ui/form";
+import { StudentPicker } from "@/modules/drift/ui/student-picker";
+import { ServiceOptions, type ServiceOption } from "@/modules/drift/ui/service-options";
+import { inputClass } from "@/core/ui/styles";
+import type { FormAction } from "@/core/action-state";
+import type { ResourceInfo } from "@/modules/drift/resources";
+import type { StudentOption } from "@/modules/drift/student-options";
+import { fromMinutes, overlaps, planSlotIsFree, planSpan, suggestPlanStart, type LessonPlan, type Span } from "@/modules/drift/schedule";
 
 type Service = ServiceOption;
 type Resource = ResourceInfo;

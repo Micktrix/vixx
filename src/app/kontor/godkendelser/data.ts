@@ -1,8 +1,8 @@
 import "server-only";
-import { flagFor, type Flag } from "@/lib/approval";
-import { storedSpan, type Span } from "@/lib/schedule";
-import { loadStudentNames, studentsLabel } from "@/lib/student-options";
-import { createClient } from "@/lib/supabase/server";
+import { flagFor, type Flag } from "@/modules/drift/approval";
+import { storedSpan, type Span } from "@/modules/drift/schedule";
+import { loadStudentNames, studentsLabel } from "@/modules/drift/student-options";
+import { createClient } from "@/core/supabase/server";
 
 export type Status = "pending" | "approved" | "rejected";
 

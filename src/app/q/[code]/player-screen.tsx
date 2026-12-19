@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { inputClass, primaryButtonClass } from "@/components/styles";
+import { inputClass, primaryButtonClass } from "@/core/ui/styles";
 
 type PlayerState = {
   nickname: string;

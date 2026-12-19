@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ResultBox, useFormAction } from "@/components/form";
-import { buttonClass, inputClass, primaryButtonClass } from "@/components/styles";
+import { ResultBox, useFormAction } from "@/core/ui/form";
+import { buttonClass, inputClass, primaryButtonClass } from "@/core/ui/styles";
 import { saveBackupEmail, sendBackupNow } from "./actions";
 
 // Backup-adressen er låst, indtil man trykker "Lås op", så den ikke ændres ved et uheld.

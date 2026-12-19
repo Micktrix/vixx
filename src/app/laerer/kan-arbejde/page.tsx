@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import { ActionForm, CheckChip } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { addDays, formatMonth, parseDateInput, todayDk, weekdayIndex } from "@/lib/dates";
-import { TIME_SLOTS } from "@/lib/schedule";
+import { ActionForm, CheckChip } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { addDays, formatMonth, parseDateInput, todayDk, weekdayIndex } from "@/core/dates";
+import { TIME_SLOTS } from "@/modules/drift/schedule";
 import { saveCanWork } from "../self-service-actions";
 import { Screen } from "../screen";
 import { getTeacher } from "../teacher-data";

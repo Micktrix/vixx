@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { formatDate, todayDk } from "@/lib/dates";
+import { formatDate, todayDk } from "@/core/dates";
 import {
   lessonsWord,
   moduleProgress,
@@ -9,18 +9,18 @@ import {
   type ModuleCompletion,
   type ModuleCount,
   type PlanModule,
-} from "@/lib/module-progress";
+} from "@/modules/drift/module-progress";
 import { RepetitionForm } from "./repetition-form";
 import { ScanForm } from "./scan-form";
-import { createClient } from "@/lib/supabase/server";
-import { FactsStrip } from "@/components/facts-strip";
-import { EU_SIGNOFF_FIELDS, EU_TOPIC_FIELDS, euProgress, type EuSignoff, type EuTopic } from "@/lib/eu";
+import { createClient } from "@/core/supabase/server";
+import { FactsStrip } from "@/modules/drift/ui/facts-strip";
+import { EU_SIGNOFF_FIELDS, EU_TOPIC_FIELDS, euProgress, type EuSignoff, type EuTopic } from "@/modules/drift/eu";
 import { EuScanForm } from "./eu-scan-form";
 import { LessonScanForm } from "./lesson-scan-form";
-import { lessonProgress, type LessonSignoff, type SchoolLesson } from "@/lib/lesson-plan";
+import { lessonProgress, type LessonSignoff, type SchoolLesson } from "@/modules/drift/lesson-plan";
 import { ScrollToTop } from "./scroll-to-top";
-import { ModuleDetails } from "@/components/module-details";
-import { euTestKinds, type Appointment } from "@/lib/appointments";
+import { ModuleDetails } from "@/modules/drift/ui/module-details";
+import { euTestKinds, type Appointment } from "@/modules/drift/appointments";
 import { Screen } from "../../screen";
 import { getTeacher } from "../../teacher-data";
 

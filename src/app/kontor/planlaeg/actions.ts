@@ -2,12 +2,12 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { parseDateInput, todayDk } from "@/lib/dates";
-import { TIME_SLOTS, type DayInfo, type Span } from "@/lib/schedule";
-import { busyByResource, loadBookings } from "@/lib/booking-data";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { parseDateInput, todayDk } from "@/core/dates";
+import { TIME_SLOTS, type DayInfo, type Span } from "@/modules/drift/schedule";
+import { busyByResource, loadBookings } from "@/modules/drift/booking-data";
+import { createClient } from "@/core/supabase/server";
 import { calendarHref } from "../calendar/params";
 import { dayInfo, loadSchedule } from "../schedule-data";
 

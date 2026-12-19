@@ -9,7 +9,7 @@ test("læreren laver en quiz og kører den på storskærmen; en gæst deltager m
   const title = `Vigepligt ${Date.now() % 100000}`;
   try {
     await loginOk(page, INSTRUCTOR, PASSWORD);
-    await page.goto("/laerer");
+    await page.goto("/laerer/beskeder"); // genvejene ligger under "Mere" (16. dec. 2026)
     await page.getByRole("link", { name: "Quiz", exact: true }).click();
     await page.getByLabel("Titel").fill(title);
     await page.getByLabel("Del med de andre lærere").check();

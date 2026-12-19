@@ -2,11 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { formatDate, parseDateInput } from "@/lib/dates";
-import { formatKroner, parseKroner } from "@/lib/money";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { formatDate, parseDateInput } from "@/core/dates";
+import { formatKroner, parseKroner } from "@/core/money";
+import { createClient } from "@/core/supabase/server";
 
 // Kun admin ændrer ydelser og satser (RLS håndhæver det også).
 // Alt kører som den indloggede bruger, så ændringsloggen viser hvem.

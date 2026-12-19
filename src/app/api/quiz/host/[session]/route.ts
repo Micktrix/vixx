@@ -1,6 +1,6 @@
-import { getCurrentUser } from "@/lib/auth/session";
-import { imageUrl } from "@/lib/quiz-data";
-import { createClient } from "@/lib/supabase/server";
+import { getCurrentUser } from "@/core/auth/session";
+import { imageUrl } from "@/modules/quiz/quiz-data";
+import { createClient } from "@/core/supabase/server";
 
 // Storskærmen (værten) spørger her hvert sekund og sender sine handlinger hertil. Kun værten ser runden (RLS).
 export async function GET(_request: Request, { params }: { params: Promise<{ session: string }> }) {

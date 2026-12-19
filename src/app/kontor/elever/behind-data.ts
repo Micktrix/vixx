@@ -1,6 +1,6 @@
 import "server-only";
-import { todayDk } from "@/lib/dates";
-import { createClient } from "@/lib/supabase/server";
+import { todayDk } from "@/core/dates";
+import { createClient } from "@/core/supabase/server";
 import { loadStudents, type CourseInfo, type StudentInfo } from "./data";
 
 // "Elever der skal køres" (trin E15, Michael 16. dec. 2026): elever, der er bagud i forhold til deres hold, på tværs af

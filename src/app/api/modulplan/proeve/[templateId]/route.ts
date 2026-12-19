@@ -1,6 +1,6 @@
-import { requireRole } from "@/lib/auth/session";
-import { buildTestPrint, type PlanTemplate } from "@/lib/modulplan/load";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole } from "@/core/auth/session";
+import { buildTestPrint, type PlanTemplate } from "@/modules/drift/modulplan/load";
+import { createClient } from "@/core/supabase/server";
 
 // Prøvetryk af en version af modulplanen med testdata: /api/modulplan/proeve/<version-id>. Kun admin. Gemmes ikke.
 export async function GET(_request: Request, { params }: { params: Promise<{ templateId: string }> }) {

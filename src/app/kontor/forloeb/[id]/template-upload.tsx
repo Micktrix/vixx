@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { inputClass } from "@/components/styles";
+import { inputClass } from "@/core/ui/styles";
 import { finishTemplateUpload, prepareTemplateUpload } from "../template-actions";
 
 // Læg en ny version af Færdselsstyrelsens udfyldbare modulplan op. Filen sendes direkte til lageret; derefter

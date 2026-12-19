@@ -1,8 +1,8 @@
-import { Box } from "@/components/box";
-import { formatDate, todayDk } from "@/lib/dates";
+import { Box } from "@/core/ui/box";
+import { formatDate, todayDk } from "@/core/dates";
 import { EuSignForm } from "./eu-sign-form";
-import { EU_SIGNOFF_FIELDS, EU_TOPIC_FIELDS, euOfText, euProgress, hoursText, type EuSignoff, type EuTopic } from "@/lib/eu";
-import { createClient } from "@/lib/supabase/server";
+import { EU_SIGNOFF_FIELDS, EU_TOPIC_FIELDS, euOfText, euProgress, hoursText, type EuSignoff, type EuTopic } from "@/modules/drift/eu";
+import { createClient } from "@/core/supabase/server";
 
 // EU-forløbet på elevens side (trin E9a): hvad er bekræftet (dato og lærer), hvad mangler, og print af EU-planen.
 export async function EuBox({ studentId, courseId, canSign }: { studentId: string; courseId: string; canSign: boolean }) {

@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { loadBookings, loadResources } from "@/lib/booking-data";
-import { formatDate, isWeekend, parseDateInput, todayDk, weekdayIndex } from "@/lib/dates";
-import { daysIn, nextPeriod, periodFor, previousPeriod } from "@/lib/pay-period";
-import { formatSpan, toMinutes } from "@/lib/schedule";
+import { loadBookings, loadResources } from "@/modules/drift/booking-data";
+import { formatDate, isWeekend, parseDateInput, todayDk, weekdayIndex } from "@/core/dates";
+import { daysIn, nextPeriod, periodFor, previousPeriod } from "@/modules/drift/pay-period";
+import { formatSpan, toMinutes } from "@/modules/drift/schedule";
 import { DayPanel } from "./day-panel";
 import { Screen } from "./screen";
-import { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/core/supabase/server";
 import { getTeacher, isLocked, loadTeacherPeriod, type TeacherPeriod } from "./teacher-data";
 
 const WEEKDAYS = ["Ma", "Ti", "On", "To", "Fr", "Lø", "Sø"];

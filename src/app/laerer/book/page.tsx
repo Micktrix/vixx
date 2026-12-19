@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { loadBookings, loadResources, type Booking } from "@/lib/booking-data";
-import { addDays, formatDate, formatLongDate, parseDateInput, todayDk } from "@/lib/dates";
-import { formatSpan } from "@/lib/schedule";
+import { loadBookings, loadResources, type Booking } from "@/modules/drift/booking-data";
+import { addDays, formatDate, formatLongDate, parseDateInput, todayDk } from "@/core/dates";
+import { formatSpan } from "@/modules/drift/schedule";
 import { Screen } from "../screen";
 import { getTeacher } from "../teacher-data";
 

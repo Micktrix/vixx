@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Pill } from "@/components/pill";
-import { formatSpan, fromMinutes, type Span } from "@/lib/schedule";
+import { Pill } from "@/core/ui/pill";
+import { formatSpan, fromMinutes, type Span } from "@/modules/drift/schedule";
 import { dayInfo, REASON_LABEL, type Schedule } from "../schedule-data";
 import { absenceHref, planHref } from "./params";
 

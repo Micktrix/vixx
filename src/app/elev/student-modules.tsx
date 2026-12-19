@@ -1,6 +1,6 @@
-import { formatDate } from "@/lib/dates";
-import { LessonStatus } from "@/components/lesson-status";
-import { completionText, progressText, suggestedModule, type ModuleProgress } from "@/lib/module-progress";
+import { formatDate } from "@/core/dates";
+import { LessonStatus } from "@/modules/drift/ui/lesson-status";
+import { completionText, progressText, suggestedModule, type ModuleProgress } from "@/modules/drift/module-progress";
 
 // Elevens modulplan (trin E8): hvert modul med lektioner talt op mod minimum, opstartsdato og emner.
 export function StudentModules({

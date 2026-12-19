@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Pill } from "@/components/pill";
-import { addDays, formatShortDay, isWeekend } from "@/lib/dates";
-import { formatSpan, fromMinutes } from "@/lib/schedule";
+import { Pill } from "@/core/ui/pill";
+import { addDays, formatShortDay, isWeekend } from "@/core/dates";
+import { formatSpan, fromMinutes } from "@/modules/drift/schedule";
 import { dayInfo, REASON_LABEL, type Schedule } from "../schedule-data";
 import { calendarHref, planHref } from "./params";
 

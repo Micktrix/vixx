@@ -1,4 +1,4 @@
-import { parseDateInput, todayDk } from "@/lib/dates";
+import { parseDateInput, todayDk } from "@/core/dates";
 
 export type View = "dag" | "uge" | "maaned";
 

@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { Pill } from "@/components/pill";
-import { inputClass, primaryButtonClass } from "@/components/styles";
-import { requireRole } from "@/lib/auth/session";
-import { formatLongDate, parseDateInput, todayDk } from "@/lib/dates";
-import { availability, formatSpan, planSpan, toPlan } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { Pill } from "@/core/ui/pill";
+import { inputClass, primaryButtonClass } from "@/core/ui/styles";
+import { requireRole } from "@/core/auth/session";
+import { formatLongDate, parseDateInput, todayDk } from "@/core/dates";
+import { availability, formatSpan, planSpan, toPlan } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { planHref } from "../calendar/params";
 import { dayInfo, loadSchedule } from "../schedule-data";
 

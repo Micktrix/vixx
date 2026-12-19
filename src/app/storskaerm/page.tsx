@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { LogoMark } from "@/components/logo-mark";
-import { requireRole } from "@/lib/auth/session";
-import { loadBookings, loadResources } from "@/lib/booking-data";
-import { formatLongDate, todayDk } from "@/lib/dates";
-import { nowMinutesDk, resourceNow } from "@/lib/now-status";
-import { formatSpan, fromMinutes, type Span } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { LogoMark } from "@/core/ui/logo-mark";
+import { requireRole } from "@/core/auth/session";
+import { loadBookings, loadResources } from "@/modules/drift/booking-data";
+import { formatLongDate, todayDk } from "@/core/dates";
+import { nowMinutesDk, resourceNow } from "@/modules/drift/now-status";
+import { formatSpan, fromMinutes, type Span } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { dayInfo, loadSchedule, REASON_LABEL } from "../kontor/schedule-data";
 import { LiveClock, NowLine } from "./live";
 

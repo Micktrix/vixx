@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { AuthShell } from "@/components/auth-shell";
-import { chooseSchool, signOut } from "@/lib/auth/actions";
-import { getCurrentUser } from "@/lib/auth/session";
+import { AuthShell } from "@/core/ui/auth-shell";
+import { chooseSchool, signOut } from "@/core/auth/actions";
+import { getCurrentUser } from "@/core/auth/session";
 
 const roleLabel = { admin: "Admin", office: "Kontor", instructor: "Lærer", student: "Elev" } as const;
 

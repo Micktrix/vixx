@@ -1,10 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { parseDateInput } from "@/lib/dates";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { parseDateInput } from "@/core/dates";
+import { createClient } from "@/core/supabase/server";
 
 // Lærerens åbne tider og svar på elevernes anmodninger. Databasen sikrer, at læreren kun åbner tider for sig
 // selv, ikke i fortiden eller når man er optaget, og kun svarer på anmodninger til egne tider.

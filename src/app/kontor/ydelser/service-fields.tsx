@@ -1,4 +1,4 @@
-import { TextField } from "@/components/form";
+import { TextField } from "@/core/ui/form";
 
 type Service = { name: string; payroll_code: string | null };
 

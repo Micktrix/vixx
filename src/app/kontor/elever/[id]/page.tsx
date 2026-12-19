@@ -1,15 +1,15 @@
 import Link from "next/link";
-import { LessonStatus } from "@/components/lesson-status";
-import { completionText, moduleProgress, progressText, suggestedModule, teachingDays, type ModuleProgress } from "@/lib/module-progress";
+import { LessonStatus } from "@/modules/drift/ui/lesson-status";
+import { completionText, moduleProgress, progressText, suggestedModule, teachingDays, type ModuleProgress } from "@/modules/drift/module-progress";
 import { notFound } from "next/navigation";
-import { Box } from "@/components/box";
-import { ActionForm, CheckChip, TextField } from "@/components/form";
-import { Pill } from "@/components/pill";
-import { requireRole } from "@/lib/auth/session";
-import { inputClass } from "@/components/styles";
-import { formatDate, todayDk } from "@/lib/dates";
-import { formatPhone } from "@/lib/phone";
-import { createClient } from "@/lib/supabase/server";
+import { Box } from "@/core/ui/box";
+import { ActionForm, CheckChip, TextField } from "@/core/ui/form";
+import { Pill } from "@/core/ui/pill";
+import { requireRole } from "@/core/auth/session";
+import { inputClass } from "@/core/ui/styles";
+import { formatDate, todayDk } from "@/core/dates";
+import { formatPhone } from "@/core/phone";
+import { createClient } from "@/core/supabase/server";
 import {
   annulModuleCompletion,
   moveStudentPlanVersion,
@@ -21,12 +21,12 @@ import {
   updateStudent,
 } from "../actions";
 import { courseStart, FINISH_LABEL, loadStudents, progress } from "../data";
-import { ModuleDetails } from "@/components/module-details";
+import { ModuleDetails } from "@/modules/drift/ui/module-details";
 import { EuBox } from "../eu-box";
-import { LessonPlanList, ModulesWrap } from "@/components/lesson-plan-list";
-import { lessonProgress } from "@/lib/lesson-plan";
+import { LessonPlanList, ModulesWrap } from "@/modules/drift/ui/lesson-plan-list";
+import { lessonProgress } from "@/modules/drift/lesson-plan";
 import { FactsBox } from "../facts-box";
-import { euTestKinds, facts, type Appointment } from "@/lib/appointments";
+import { euTestKinds, facts, type Appointment } from "@/modules/drift/appointments";
 import { ProgressBar } from "../progress-bar";
 import { PlanTeachersBox } from "../plan-teachers";
 import { StudentFields } from "../student-fields";

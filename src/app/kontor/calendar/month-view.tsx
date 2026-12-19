@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { addDays, weekStart as mondayOf } from "@/lib/dates";
+import { addDays, weekStart as mondayOf } from "@/core/dates";
 import type { Schedule } from "../schedule-data";
 import { calendarHref } from "./params";
 

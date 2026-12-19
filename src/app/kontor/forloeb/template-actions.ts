@@ -4,12 +4,12 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { PDFDocument } from "pdf-lib";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { detectFieldMap, missingFields, type FieldMap } from "@/lib/modulplan/field-map";
-import { readTemplatePdf, TEMPLATE_BUCKET } from "@/lib/modulplan/load";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { detectFieldMap, missingFields, type FieldMap } from "@/modules/drift/modulplan/field-map";
+import { readTemplatePdf, TEMPLATE_BUCKET } from "@/modules/drift/modulplan/load";
+import { createAdminClient } from "@/core/supabase/admin";
+import { createClient } from "@/core/supabase/server";
 
 // Modulplanens PDF-versioner (trin E8, del 6c-1). Kun admin (RLS håndhæver det også). Admin lægger en ny version
 // op, Vixx genkender felterne, admin retter feltkortet, ser et prøvetryk og tager versionen i brug.

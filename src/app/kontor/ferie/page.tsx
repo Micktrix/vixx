@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ActionForm } from "@/components/form";
-import { Pill } from "@/components/pill";
-import { requireRole } from "@/lib/auth/session";
-import { formatDate } from "@/lib/dates";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm } from "@/core/ui/form";
+import { Pill } from "@/core/ui/pill";
+import { requireRole } from "@/core/auth/session";
+import { formatDate } from "@/core/dates";
+import { createClient } from "@/core/supabase/server";
 import { calendarHref } from "../calendar/params";
 import { decideHoliday } from "./actions";
 

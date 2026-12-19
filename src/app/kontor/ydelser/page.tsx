@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { Box } from "@/components/box";
-import { Pill } from "@/components/pill";
-import { requireRole } from "@/lib/auth/session";
-import { formatDate, todayDk } from "@/lib/dates";
-import { formatKroner } from "@/lib/money";
-import { nextPriceAfter, priceOn, type PriceRow } from "@/lib/prices";
-import { createClient } from "@/lib/supabase/server";
+import { Box } from "@/core/ui/box";
+import { Pill } from "@/core/ui/pill";
+import { requireRole } from "@/core/auth/session";
+import { formatDate, todayDk } from "@/core/dates";
+import { formatKroner } from "@/core/money";
+import { nextPriceAfter, priceOn, type PriceRow } from "@/modules/drift/prices";
+import { createClient } from "@/core/supabase/server";
 import { moveService, toggleBreak } from "./actions";
-import type { ServiceUsage } from "@/lib/prices";
+import type { ServiceUsage } from "@/modules/drift/prices";
 
 const th = "px-3 py-2.5 font-semibold first:pl-[18px] last:pr-[18px]";
 const td = "px-3 py-3 first:pl-[18px] last:pr-[18px]";

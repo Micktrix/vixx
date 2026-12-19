@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatDate } from "@/lib/dates";
+import { formatDate } from "@/core/dates";
 import type { BehindRow } from "./behind-data";
 
 const num = (n: number) => (Math.round(n * 10) / 10).toLocaleString("da-DK");

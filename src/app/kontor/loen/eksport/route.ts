@@ -1,8 +1,8 @@
-import { requireRole } from "@/lib/auth/session";
-import { parseDateInput, todayDk } from "@/lib/dates";
-import { periodFor } from "@/lib/pay-period";
-import { exportLines, toDatalonCsv } from "@/lib/payroll";
-import { createClient } from "@/lib/supabase/server";
+import { requireRole } from "@/core/auth/session";
+import { parseDateInput, todayDk } from "@/core/dates";
+import { periodFor } from "@/modules/drift/pay-period";
+import { exportLines, toDatalonCsv } from "@/modules/drift/payroll";
+import { createClient } from "@/core/supabase/server";
 import { loadPayroll } from "../data";
 
 // Dataløn-eksport som CSV-fil: godkendte lektioner i perioden, uden gæstelærere.

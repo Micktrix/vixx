@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ActionForm, CheckChip, Fieldset, TextField } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { requireRole } from "@/lib/auth/session";
-import { formatLongDate, parseDateInput, todayDk } from "@/lib/dates";
-import { TIME_SLOTS } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm, CheckChip, Fieldset, TextField } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { requireRole } from "@/core/auth/session";
+import { formatLongDate, parseDateInput, todayDk } from "@/core/dates";
+import { TIME_SLOTS } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { calendarHref } from "../calendar/params";
 import { loadSchedule, REASON_LABEL } from "../schedule-data";
 import { deleteAbsence, saveAbsence } from "./actions";

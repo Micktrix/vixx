@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { buttonClass, inputClass } from "@/components/styles";
-import { fromMinutes, TIME_SLOTS, toMinutes } from "@/lib/schedule";
+import { buttonClass, inputClass } from "@/core/ui/styles";
+import { fromMinutes, TIME_SLOTS, toMinutes } from "@/modules/drift/schedule";
 
 // Lektionsplanen som blokke af lektioner i træk (to blokke i bredden), med en starttid at vælge pr. lektion
 // og pausen mellem blokkene.

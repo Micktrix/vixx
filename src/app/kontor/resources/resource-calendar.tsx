@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { requireRole } from "@/lib/auth/session";
-import { KIND_LABEL, loadBookings, loadResources, type Booking, type ResourceKind } from "@/lib/booking-data";
-import { addDays, formatLongDate, formatShortDay, isWeekend, parseDateInput, todayDk, weekNumber, weekStart } from "@/lib/dates";
-import { formatDuration, formatSpan, fromMinutes } from "@/lib/schedule";
+import { requireRole } from "@/core/auth/session";
+import { KIND_LABEL, loadBookings, loadResources, type Booking, type ResourceKind } from "@/modules/drift/booking-data";
+import { addDays, formatLongDate, formatShortDay, isWeekend, parseDateInput, todayDk, weekNumber, weekStart } from "@/core/dates";
+import { formatDuration, formatSpan, fromMinutes } from "@/modules/drift/schedule";
 
 const button = "inline-flex h-10 items-center rounded-full border border-line2 bg-surface px-3 text-sm font-semibold";
 const HOURS = { from: 7 * 60, to: 21 * 60 };

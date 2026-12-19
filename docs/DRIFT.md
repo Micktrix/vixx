@@ -71,7 +71,7 @@ Hver nat kl. ca. 02–03 (Vercel Cron, `vercel.json` → `/api/backup`) sendes e
 
 - Lønoverblik → vælg periode → tjek "afventer" er 0 → **Eksport til Dataløn (CSV)** → importér i Dataløn → **Lås periode**.
 - Kun admin kan låse op. Det står i ændringsloggen.
-- Eksportens kolonner ligger i `src/lib/payroll.ts` (`DATALON_COLUMNS`) og tilpasses skolens importfil.
+- Eksportens kolonner ligger i `src/modules/drift/payroll.ts` (`DATALON_COLUMNS`) og tilpasses skolens importfil.
 
 ## Lokal udvikling
 

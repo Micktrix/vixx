@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import { AuthShell } from "@/components/auth-shell";
-import { signOut } from "@/lib/auth/actions";
-import { MIN_PASSWORD_LENGTH } from "@/lib/auth/login-identity";
-import { getCurrentUser } from "@/lib/auth/session";
+import { AuthShell } from "@/core/ui/auth-shell";
+import { signOut } from "@/core/auth/actions";
+import { MIN_PASSWORD_LENGTH } from "@/core/auth/login-identity";
+import { getCurrentUser } from "@/core/auth/session";
 import { NewPasswordForm } from "./new-password-form";
 
 export default async function NewPasswordPage() {

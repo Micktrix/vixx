@@ -2,11 +2,11 @@
 
 import { randomInt, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { authFieldsForPhone } from "@/lib/auth/login-identity";
-import { requireRole } from "@/lib/auth/session";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { authFieldsForPhone } from "@/core/auth/login-identity";
+import { requireRole } from "@/core/auth/session";
+import { createAdminClient } from "@/core/supabase/admin";
+import { createClient } from "@/core/supabase/server";
 
 // Skolens demo-elev: en fiktiv elev ("Demo Elev"), som admin bruger til at vise elevens skærm. Ingen logger
 // ind som demo-eleven; admin bekræfter på elevens vegne. Den vises ikke i elevlister og kommer aldrig på lønnen.

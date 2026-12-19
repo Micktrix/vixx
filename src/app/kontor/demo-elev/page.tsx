@@ -1,8 +1,8 @@
-import { ActionForm, CheckChip } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { requireRole } from "@/lib/auth/session";
-import { todayDk } from "@/lib/dates";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm, CheckChip } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { requireRole } from "@/core/auth/session";
+import { todayDk } from "@/core/dates";
+import { createClient } from "@/core/supabase/server";
 import { StudentCalendar } from "../../elev/student-calendar";
 import { StudentHome } from "../../elev/student-home";
 import { StudentMore } from "../../elev/student-more";

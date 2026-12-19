@@ -1,8 +1,8 @@
 import "server-only";
-import { todayDk } from "@/lib/dates";
-import { absenceSpan, storedSpan, toMinutes, type DayInfo, type Span } from "@/lib/schedule";
-import { loadStudentNames, studentsLabel } from "@/lib/student-options";
-import { createClient } from "@/lib/supabase/server";
+import { todayDk } from "@/core/dates";
+import { absenceSpan, storedSpan, toMinutes, type DayInfo, type Span } from "@/modules/drift/schedule";
+import { loadStudentNames, studentsLabel } from "@/modules/drift/student-options";
+import { createClient } from "@/core/supabase/server";
 
 // Alt hvad kontorets kalender, planlægning og "Find ledig underviser" skal bruge for en periode.
 

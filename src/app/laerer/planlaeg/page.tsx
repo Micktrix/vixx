@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { inputClass } from "@/components/styles";
+import { inputClass } from "@/core/ui/styles";
 import { StudentMissing } from "../../kontor/elever/student-missing";
-import { busyByResource, loadBookings, loadResources } from "@/lib/booking-data";
-import { addDays, formatLongDate, parseDateInput, todayDk } from "@/lib/dates";
-import { loadStudentOptions } from "@/lib/student-options";
-import { createClient } from "@/lib/supabase/server";
+import { busyByResource, loadBookings, loadResources } from "@/modules/drift/booking-data";
+import { addDays, formatLongDate, parseDateInput, todayDk } from "@/core/dates";
+import { loadStudentOptions } from "@/modules/drift/student-options";
+import { createClient } from "@/core/supabase/server";
 import { saveOwnLesson } from "../lesson-actions";
 import { TeacherLessonForm } from "../lesson-form";
 import { Screen } from "../screen";

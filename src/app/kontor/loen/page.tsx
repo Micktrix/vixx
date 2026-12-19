@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { ActionForm } from "@/components/form";
-import { Pill } from "@/components/pill";
-import { requireRole } from "@/lib/auth/session";
-import { formatDate, parseDateInput, todayDk } from "@/lib/dates";
-import { formatKroner } from "@/lib/money";
-import { nextPeriod, periodFor, previousPeriod } from "@/lib/pay-period";
-import { exportLines, summarize, toDatalonCsv } from "@/lib/payroll";
-import { formatDuration } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm } from "@/core/ui/form";
+import { Pill } from "@/core/ui/pill";
+import { requireRole } from "@/core/auth/session";
+import { formatDate, parseDateInput, todayDk } from "@/core/dates";
+import { formatKroner } from "@/core/money";
+import { nextPeriod, periodFor, previousPeriod } from "@/modules/drift/pay-period";
+import { exportLines, summarize, toDatalonCsv } from "@/modules/drift/payroll";
+import { formatDuration } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { lockPeriod, unlockPeriod } from "./actions";
 import { loadPayroll } from "./data";
 

@@ -1,8 +1,8 @@
-import { FACT_TONE } from "@/components/facts-strip";
-import { ActionForm, TextField } from "@/components/form";
-import { QuarterTime } from "@/components/quarter-time";
-import { appointmentText, factText, isTest, KIND_LABEL, type Fact } from "@/lib/appointments";
-import { formatDate } from "@/lib/dates";
+import { FACT_TONE } from "@/modules/drift/ui/facts-strip";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { QuarterTime } from "@/modules/drift/ui/quarter-time";
+import { appointmentText, factText, isTest, KIND_LABEL, type Fact } from "@/modules/drift/appointments";
+import { formatDate } from "@/core/dates";
 import { addAppointment, deleteAppointment, markFactDone, setAppointmentStatus } from "./actions";
 
 // Faktaboksen på eleven (21. nov. 2026): KTA, Mørke, Teoriprøve og Køreprøve i farver, med aftalerne.

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireRole } from "@/lib/auth/session";
+import { requireRole } from "@/core/auth/session";
 import { CreateMemberForm } from "../create-member-form";
 
 export default async function NewMemberPage({ searchParams }: PageProps<"/kontor/undervisere/ny">) {

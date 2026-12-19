@@ -1,12 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { sendMail, sendSchoolBackup } from "@/lib/backup-send";
-import { normalizePhone } from "@/lib/phone";
-import { parsePlanStarts } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { sendMail, sendSchoolBackup } from "@/modules/drift/backup-send";
+import { normalizePhone } from "@/core/phone";
+import { parsePlanStarts } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 
 // Lokaler og køretøjer: kontoret og admin. Ubrugte kan slettes, brugte kun slås fra.
 function readName(formData: FormData) {

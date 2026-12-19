@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ResultBox, useFormAction } from "@/components/form";
-import { formatDate } from "@/lib/dates";
+import { ResultBox, useFormAction } from "@/core/ui/form";
+import { formatDate } from "@/core/dates";
 import { confirmScans, disputeScan } from "./actions";
 
 export type ToConfirm = { kind: string; id: string; title: string; lesson_date: string; instructor_name: string; lessons: number | null };

@@ -1,9 +1,9 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import type { ActionState } from "@/lib/action-state";
-import { requireRole } from "@/lib/auth/session";
-import { createClient } from "@/lib/supabase/server";
+import type { ActionState } from "@/core/action-state";
+import { requireRole } from "@/core/auth/session";
+import { createClient } from "@/core/supabase/server";
 
 // Lærerens egne handlinger. RLS og databasens regler sikrer, at læreren kun ændrer sit eget,
 // ikke registrerer frem i tiden, ikke overlapper og ikke ændrer i en låst lønperiode.

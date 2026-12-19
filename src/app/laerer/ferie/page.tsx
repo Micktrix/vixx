@@ -1,7 +1,7 @@
-import { ActionForm, TextField } from "@/components/form";
-import { Pill } from "@/components/pill";
-import { formatDate, todayDk } from "@/lib/dates";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { Pill } from "@/core/ui/pill";
+import { formatDate, todayDk } from "@/core/dates";
+import { createClient } from "@/core/supabase/server";
 import { cancelHoliday, requestHoliday } from "../self-service-actions";
 import { Screen } from "../screen";
 import { getTeacher } from "../teacher-data";

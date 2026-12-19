@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
-import { AuthShell } from "@/components/auth-shell";
-import { inputClass, primaryButtonClass } from "@/components/styles";
+import { AuthShell } from "@/core/ui/auth-shell";
+import { inputClass, primaryButtonClass } from "@/core/ui/styles";
 
 // Quiz: skriv koden fra storskærmen (eller scan QR-koden, som fører direkte til /q/<kode>).
 export default function QuizCodePage() {

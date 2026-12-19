@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { ActionForm } from "@/components/form";
-import { Pill } from "@/components/pill";
-import { formatLongDate } from "@/lib/dates";
-import { formatDuration, formatSpan } from "@/lib/schedule";
+import { ActionForm } from "@/core/ui/form";
+import { Pill } from "@/core/ui/pill";
+import { formatLongDate } from "@/core/dates";
+import { formatDuration, formatSpan } from "@/modules/drift/schedule";
 import { REASON_LABEL } from "../kontor/schedule-data";
 import { deleteCanWork, deleteOwnLesson, deletePlannedLesson } from "./actions";
 import { isLocked, STATUS_LABEL, type Teacher, type TeacherPeriod } from "./teacher-data";

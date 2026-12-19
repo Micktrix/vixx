@@ -1,9 +1,9 @@
-import { ActionForm, TextField } from "@/components/form";
-import { ServiceOptions } from "@/components/service-options";
-import { inputClass } from "@/components/styles";
-import { formatShortDay, todayDk } from "@/lib/dates";
-import { formatSpan, storedSpan } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { ServiceOptions } from "@/modules/drift/ui/service-options";
+import { inputClass } from "@/core/ui/styles";
+import { formatShortDay, todayDk } from "@/core/dates";
+import { formatSpan, storedSpan } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { Screen } from "../screen";
 import { allowedServices, getTeacher } from "../teacher-data";
 import { answerRequest, openSlot, removeSlot } from "./actions";

@@ -1,7 +1,7 @@
 "use client";
 
-import { ResultBox, useFormAction } from "@/components/form";
-import { inputClass } from "@/components/styles";
+import { ResultBox, useFormAction } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
 import { registerRepetition } from "./actions";
 
 // Repetitionslektioner efter ikke bestået praktisk prøve. Kun når alle moduler er afsluttet. Dato, lærer og

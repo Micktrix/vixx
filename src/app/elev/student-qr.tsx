@@ -1,5 +1,5 @@
 import QRCode from "qrcode";
-import { siteOrigin } from "@/lib/site-url";
+import { siteOrigin } from "@/core/site-url";
 import { Screen } from "../laerer/screen";
 
 // Elevens QR-kode. Læreren scanner den og kvitterer for lektionen; koden er et link til lærer-appen.

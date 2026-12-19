@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ResultBox, useFormAction } from "@/components/form";
-import { inputClass } from "@/components/styles";
+import { ResultBox, useFormAction } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
 import { signEu } from "./actions";
 
 type Topic = { id: string; code: string; goal: string | null; hours: string };

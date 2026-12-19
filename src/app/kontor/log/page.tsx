@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { inputClass, primaryButtonClass } from "@/components/styles";
-import { describe, type Names } from "@/lib/audit";
-import { requireRole } from "@/lib/auth/session";
-import { formatLongDate, parseDateInput } from "@/lib/dates";
-import { createClient } from "@/lib/supabase/server";
+import { inputClass, primaryButtonClass } from "@/core/ui/styles";
+import { describe, type Names } from "@/core/audit";
+import { requireRole } from "@/core/auth/session";
+import { formatLongDate, parseDateInput } from "@/core/dates";
+import { createClient } from "@/core/supabase/server";
 
 type Entry = {
   id: number;

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { unstable_isUnrecognizedActionError } from "next/navigation";
 import { useEffect } from "react";
-import { ErrorCard } from "@/components/error-card";
+import { ErrorCard } from "@/core/ui/error-card";
 
 const RELOADED = "vixx-reloaded-after-update";
 

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { formatDate, parseDateInput, todayDk } from "@/lib/dates";
-import { formatKroner } from "@/lib/money";
-import { nextPeriod, periodFor, previousPeriod } from "@/lib/pay-period";
-import { formatDuration } from "@/lib/schedule";
-import { createClient } from "@/lib/supabase/server";
+import { formatDate, parseDateInput, todayDk } from "@/core/dates";
+import { formatKroner } from "@/core/money";
+import { nextPeriod, periodFor, previousPeriod } from "@/modules/drift/pay-period";
+import { formatDuration } from "@/modules/drift/schedule";
+import { createClient } from "@/core/supabase/server";
 import { Screen } from "../screen";
 import { getTeacher } from "../teacher-data";
 

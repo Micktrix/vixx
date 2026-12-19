@@ -1,5 +1,5 @@
-import { requireRole } from "@/lib/auth/session";
-import { buildModulePlan } from "@/lib/modulplan/load";
+import { requireRole } from "@/core/auth/session";
+import { buildModulePlan } from "@/modules/drift/modulplan/load";
 
 // Elevens udfyldte modulplan som PDF til print: /api/modulplan/<elev-id>. Kun skolens lærere, kontor og admin
 // (aftalt 19. nov. 2026); eleven kan ikke hente PDF'en. RLS afgør, om brugeren kan se eleven.

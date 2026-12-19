@@ -1,8 +1,8 @@
-import { ActionForm, TextField } from "@/components/form";
-import { requireRole } from "@/lib/auth/session";
-import { CONTACT_FIELDS, KIN_FIELDS, type FieldDef } from "@/lib/instructor-fields";
-import { formatPhone } from "@/lib/phone";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { requireRole } from "@/core/auth/session";
+import { CONTACT_FIELDS, KIN_FIELDS, type FieldDef } from "@/modules/drift/instructor-fields";
+import { formatPhone } from "@/core/phone";
+import { createClient } from "@/core/supabase/server";
 import { Screen } from "../screen";
 import { updateOwnDetails } from "./actions";
 

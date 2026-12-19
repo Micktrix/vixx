@@ -35,6 +35,20 @@
   color-scheme: light;
 }
 
+/* Arbejdsområderne (19. dec. 2026): Drift har fjordgrøn, Undervisning en dæmpet blågrå accent. */
+.area-drift {
+  --color-accent: #1f6f78;
+  --color-accent-ink: #1a6670;
+  --color-accent-bg: #e2eff0;
+  --color-accent-line: #a9cdd0;
+}
+.area-undervisning {
+  --color-accent: #4f6d8f;
+  --color-accent-ink: #445f7d;
+  --color-accent-bg: #e6ecf3;
+  --color-accent-line: #b6c6d8;
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-ink);

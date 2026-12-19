@@ -1,8 +1,8 @@
-import { ActionForm, TextField } from "@/components/form";
-import { inputClass } from "@/components/styles";
-import { formatDate } from "@/lib/dates";
-import { hoursText } from "@/lib/eu";
-import { createClient } from "@/lib/supabase/server";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { inputClass } from "@/core/ui/styles";
+import { formatDate } from "@/core/dates";
+import { hoursText } from "@/modules/drift/eu";
+import { createClient } from "@/core/supabase/server";
 import { deleteEuTopic, saveEuTopic } from "../eu-actions";
 import { EuPdfUpload } from "./eu-pdf-upload";
 

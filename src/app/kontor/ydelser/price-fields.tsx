@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { TextField } from "@/components/form";
+import { TextField } from "@/core/ui/form";
 
 // Sats (kr. pr. lektion) og "gælder fra". En dato bagud er tilladt, men ændrer ikke-godkendte lektioner, så vi advarer.
 export function PriceFields({ today, priceLabel = "Sats pr. lektion (kr.)" }: { today: string; priceLabel?: string }) {

@@ -2,14 +2,14 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import type { ActionState } from "@/lib/action-state";
-import { authFieldsForPhone, firstPassword } from "@/lib/auth/login-identity";
-import { requireRole } from "@/lib/auth/session";
-import { parseDateInput, todayDk } from "@/lib/dates";
-import { normalizePhone } from "@/lib/phone";
-import { createAdminClient } from "@/lib/supabase/admin";
-import { createClient } from "@/lib/supabase/server";
-import type { Span } from "@/lib/schedule";
+import type { ActionState } from "@/core/action-state";
+import { authFieldsForPhone, firstPassword } from "@/core/auth/login-identity";
+import { requireRole } from "@/core/auth/session";
+import { parseDateInput, todayDk } from "@/core/dates";
+import { normalizePhone } from "@/core/phone";
+import { createAdminClient } from "@/core/supabase/admin";
+import { createClient } from "@/core/supabase/server";
+import type { Span } from "@/modules/drift/schedule";
 import { getDay } from "../planlaeg/actions";
 
 // Hold og elever. Kontoret (admin og office) opretter og retter; RLS håndhæver det også.

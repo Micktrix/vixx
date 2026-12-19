@@ -1,18 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ActionForm, TextField } from "@/components/form";
-import { Pill } from "@/components/pill";
-import { inputClass } from "@/components/styles";
-import { requireRole } from "@/lib/auth/session";
-import { formatDate } from "@/lib/dates";
+import { ActionForm, TextField } from "@/core/ui/form";
+import { Pill } from "@/core/ui/pill";
+import { inputClass } from "@/core/ui/styles";
+import { requireRole } from "@/core/auth/session";
+import { formatDate } from "@/core/dates";
 import { saveTeam } from "../../actions";
 import { isEuKind, loadBoardPlans, loadEuHours, loadStudents } from "../../data";
 import { PlannerProvider } from "../../board-planner";
-import { toPlan } from "@/lib/schedule";
+import { toPlan } from "@/modules/drift/schedule";
 import { PlanTeachersBox } from "../../plan-teachers";
 import { ProgressBoard } from "../../progress-board";
-import { createClient } from "@/lib/supabase/server";
-import { todayDk } from "@/lib/dates";
+import { createClient } from "@/core/supabase/server";
+import { todayDk } from "@/core/dates";
 
 // Ét hold: forløbstavle for holdets elever (pr. forløb) og holdets oplysninger.
 export default async function TeamPage({ params }: PageProps<"/kontor/elever/hold/[id]">) {

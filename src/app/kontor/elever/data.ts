@@ -1,9 +1,9 @@
 import "server-only";
-import { moduleProgress, type ModuleCompletion, type ModuleCount, type PlanModule } from "@/lib/module-progress";
-import { todayDk } from "@/lib/dates";
-import type { Appointment } from "@/lib/appointments";
-import { lessonProgress, type LessonSignoff, type SchoolLesson } from "@/lib/lesson-plan";
-import { createClient } from "@/lib/supabase/server";
+import { moduleProgress, type ModuleCompletion, type ModuleCount, type PlanModule } from "@/modules/drift/module-progress";
+import { todayDk } from "@/core/dates";
+import type { Appointment } from "@/modules/drift/appointments";
+import { lessonProgress, type LessonSignoff, type SchoolLesson } from "@/modules/drift/lesson-plan";
+import { createClient } from "@/core/supabase/server";
 
 // Hold, elever og forløb (modulplaner) til kontorets elevsider. Et modul er gennemført, når læreren har
 // afsluttet det.
