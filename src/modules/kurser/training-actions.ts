@@ -481,6 +481,7 @@ export async function saveTraineeRuns(_prev: ActionState, formData: FormData): P
   const studentId = text(formData, "studentId");
   const shown = formData.getAll("shownRun").map(String);
   const chosen = new Set(formData.getAll("runId").map(String));
+  if (formData.get("requireOne") && !chosen.size) return { error: "Sæt flueben ved mindst ét hold." };
   const { data: current } = await supabase.from("training_participants").select("id, run_id").eq("student_id", studentId);
   const have = new Map((current ?? []).map((c) => [c.run_id, c.id]));
   for (const runId of shown) {

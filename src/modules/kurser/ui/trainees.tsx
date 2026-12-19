@@ -5,7 +5,7 @@ import { ActionForm, CheckChip } from "@/core/ui/form";
 import { Pill } from "@/core/ui/pill";
 import { buttonClass, inputClass } from "@/core/ui/styles";
 import { BASE, KURSISTER } from "@/modules/kurser/paths";
-import { addExistingParticipant, saveTraineeRuns } from "@/modules/kurser/training-actions";
+import { saveTraineeRuns } from "@/modules/kurser/training-actions";
 import { loadCategories, loadRuns, loadTrainees, type RunSummary } from "@/modules/kurser/training-data";
 import { box, Field, PageHeader, span, STATUS } from "@/modules/kurser/ui/parts";
 import { QuickAdd } from "@/modules/kurser/ui/quick-add";
@@ -60,39 +60,29 @@ export async function TraineeList({ q = "" }: { q?: string }) {
             Søg
           </button>
         </form>
+        <p className="text-[13px] text-muted">
+          Søg en kursist frem for at sætte den på flere hold eller tage den af et hold. Søgningen finder også dem, der allerede er på et hold.
+        </p>
         <h2 className="text-lg font-bold">{query ? `Søgeresultat (${list.length})` : `Uden hold (${list.length})`}</h2>
         {!list.length && <p className="text-sm text-muted">{query ? "Ingen passer til søgningen." : "Alle kursister er på et hold. Søg for at finde en kursist på et hold."}</p>}
         <ul className="flex flex-col">
           {list.map((t) =>
             !query ? (
-              // Uden hold: vælg et hold, der er i gang, direkte på rækken. Kursisten forsvinder så fra listen.
-              <li key={t.studentId} className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line py-3 last:border-b-0" data-testid="trainee-row">
-                <div className="min-w-[200px] flex-1">
+              // Uden hold: sæt flueben ved ét eller flere hold i gang. Kursisten forsvinder så fra listen.
+              <li key={t.studentId} className="flex flex-col gap-2 border-b border-line py-3 last:border-b-0" data-testid="trainee-row">
+                <div>
                   <b>{t.name}</b> <span className="text-sm text-muted">{formatPhone(t.phone)}</span>
                 </div>
                 {open.length ? (
-                  <ActionForm action={addExistingParticipant} submitLabel="Sæt på hold" pendingLabel="…" primary={false} className="flex flex-wrap items-center gap-2">
+                  <ActionForm action={saveTraineeRuns} submitLabel="Sæt på hold" pendingLabel="…" primary={false} className="flex flex-wrap items-center gap-2">
                     <input type="hidden" name="studentId" value={t.studentId} />
-                    <div className="w-[240px]">
-                      <select name="runId" required defaultValue="" aria-label={`Hold til ${t.name}`} className={inputClass}>
-                        <option value="" disabled>
-                          Vælg hold …
-                        </option>
-                        {categories
-                          .filter((c) => open.some((r) => r.categoryId === c.id))
-                          .map((c) => (
-                            <optgroup key={c.id} label={c.name}>
-                              {open
-                                .filter((r) => r.categoryId === c.id)
-                                .map((r) => (
-                                  <option key={r.id} value={r.id}>
-                                    {r.name}
-                                  </option>
-                                ))}
-                            </optgroup>
-                          ))}
-                      </select>
-                    </div>
+                    <input type="hidden" name="requireOne" value="1" />
+                    {open.map((r) => (
+                      <span key={r.id}>
+                        <input type="hidden" name="shownRun" value={r.id} />
+                        <CheckChip name="runId" value={r.id} label={r.name} />
+                      </span>
+                    ))}
                   </ActionForm>
                 ) : (
                   <span className="text-sm text-muted">Ingen hold i gang. Opret et hold under Kurser.</span>
