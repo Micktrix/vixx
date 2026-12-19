@@ -1,12 +1,13 @@
+import Link from "next/link";
 import { requireRole } from "@/core/auth/session";
 import { formatPhone } from "@/core/phone";
 import { ActionForm, CheckChip } from "@/core/ui/form";
 import { Pill } from "@/core/ui/pill";
 import { buttonClass, inputClass } from "@/core/ui/styles";
-import { KURSISTER } from "@/modules/kurser/paths";
+import { BASE, KURSISTER } from "@/modules/kurser/paths";
 import { addExistingParticipant, saveTraineeRuns } from "@/modules/kurser/training-actions";
-import { loadCategories, loadRuns, loadTrainees } from "@/modules/kurser/training-data";
-import { box, Field, PageHeader } from "@/modules/kurser/ui/parts";
+import { loadCategories, loadRuns, loadTrainees, type RunSummary } from "@/modules/kurser/training-data";
+import { box, Field, PageHeader, span, STATUS } from "@/modules/kurser/ui/parts";
 import { QuickAdd } from "@/modules/kurser/ui/quick-add";
 
 // Kursister: opret hurtigt (navn og telefon) og sæt dem på et hold. Listen viser kun dem uden hold;
@@ -23,6 +24,20 @@ export async function TraineeList({ q = "" }: { q?: string }) {
   // Uden søgning: kun kursister, der mangler et hold (ikke på et hold i gang; kørekortelever er ikke med).
   // Med søgning: alle skolens elever, også dem på et hold.
   const openIds = new Set(open.map((r) => r.id));
+  const finished = runs.filter((r) => r.status === "finished"); // nyeste først (loadRuns sorterer efter start)
+  const categoryName = new Map(categories.map((c) => [c.id, c.name]));
+  const runRow = (r: RunSummary) => (
+    <li key={r.id} className="border-b border-line py-3 last:border-b-0" data-testid="overview-run">
+      <Link href={`${BASE}/hold/${r.id}`} className="flex flex-wrap items-center gap-2">
+        <b className="text-[15px] hover:text-accent-ink hover:underline">{r.name}</b>
+        <Pill tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Pill>
+        <span className="text-[13px] text-muted">{categoryName.get(r.categoryId)}</span>
+        <span className="basis-full text-[13px] text-muted">
+          {span(r.startsOn, r.endsOn)} · {r.participants} {r.participants === 1 ? "deltager" : "deltagere"}
+        </span>
+      </Link>
+    </li>
+  );
   const list = query
     ? trainees.filter((t) => t.name.toLowerCase().includes(query) || (digits.length >= 3 && t.phone.includes(digits)))
     : trainees.filter((t) => !t.driving && t.active && !t.runIds.some((id) => openIds.has(id)));
@@ -116,6 +131,18 @@ export async function TraineeList({ q = "" }: { q?: string }) {
           )}
         </ul>
       </section>
+
+      <section className={box}>
+        <h2 className="text-lg font-bold">Hold i gang ({open.length})</h2>
+        {!open.length && <p className="text-sm text-muted">Ingen hold i gang. Opret et hold under Kurser.</p>}
+        <ul className="flex flex-col">{open.map(runRow)}</ul>
+      </section>
+      {finished.length > 0 && (
+        <details className={box}>
+          <summary className="cursor-pointer text-lg font-bold">Afsluttede hold ({finished.length})</summary>
+          <ul className="flex flex-col">{finished.map(runRow)}</ul>
+        </details>
+      )}
     </div>
   );
 }
