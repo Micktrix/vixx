@@ -13,7 +13,7 @@ import { createDemoStudent, resetDemoStudent } from "./actions";
 import { AutoRefresh } from "./auto-refresh";
 
 const PAGE = "/kontor/demo-elev";
-const links: Record<StudentTab, string> = {
+const links: Partial<Record<StudentTab, string>> = {
   kalender: `${PAGE}?side=kalender`,
   forloeb: PAGE,
   qr: `${PAGE}?side=qr`,

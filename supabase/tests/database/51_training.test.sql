@@ -3,7 +3,7 @@
 -- resultater ses kun af skolens personale; kun delt indhold i skabeloner; anonymisering efter 3 år.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(37);
+select plan(38);
 
 insert into public.schools (id, name) values ('00000000-0000-4000-b000-000000000001', 'Anden Køreskole');
 insert into auth.users (id, aud, role, phone)
@@ -59,6 +59,7 @@ insert into scratch select 'start', public.student_practice_start((select p1 fro
 select ok(not ((select v from scratch where k = 'start') -> 'questions' -> 0 ? 'correct'),
   'Spørgsmålene kommer uden det rigtige svar');
 select is(jsonb_array_length((select v from scratch where k = 'start') -> 'questions'), 2, 'Øveprøve 1 har to spørgsmål');
+select ok((select v from scratch where k = 'start') -> 'questions' -> 0 ? 'answer_images', 'Svarbillederne kommer med');
 insert into scratch select 'finish', public.student_practice_finish(
   ((select v from scratch where k = 'start') ->> 'attempt_id')::uuid,
   jsonb_build_object('00000000-0000-4000-f100-000000000031', 0, '00000000-0000-4000-f100-000000000032', 2));

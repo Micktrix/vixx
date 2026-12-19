@@ -1,6 +1,8 @@
+import { createAdminClient } from "@/core/supabase/admin";
 import { sendAllBackups } from "@/modules/drift/backup-send";
 
-// Natlig backup af timer (Vercel Cron, se vercel.json). Vercel sender CRON_SECRET som Bearer-token;
+// Natlig backup af timer (Vercel Cron, se vercel.json). Samme kørsel anonymiserer kursusresultater 3 år efter
+// færdigmelding (training_anonymize). Vercel sender CRON_SECRET som Bearer-token;
 // uden den gyldige nøgle sker der intet.
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
@@ -8,5 +10,10 @@ export async function GET(request: Request) {
     return new Response("Ingen adgang", { status: 401 });
   }
   const results = await sendAllBackups();
-  return Response.json({ sent: results.filter((r) => !r.error).length, failed: results.filter((r) => r.error).length });
+  const { data: anonymized } = await createAdminClient().rpc("training_anonymize");
+  return Response.json({
+    sent: results.filter((r) => !r.error).length,
+    failed: results.filter((r) => r.error).length,
+    anonymized: anonymized ?? 0,
+  });
 }

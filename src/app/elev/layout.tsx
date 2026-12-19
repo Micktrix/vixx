@@ -1,9 +1,20 @@
 import { requireRole } from "@/core/auth/session";
-import { StudentNav } from "./student-nav";
+import { createClient } from "@/core/supabase/server";
+import { StudentNav, type StudentTab } from "./student-nav";
 
 // Elevens app. Mobil-først; på en stor skærm vises den som en telefon midt på siden, som lærer-appen.
 export default async function StudentLayout({ children }: LayoutProps<"/elev">) {
-  const { membership } = await requireRole(["student"]);
+  const { user, membership } = await requireRole(["student"]);
+  // Faner: kørekortelever har kalender, forløb og QR-kode; Kurser kun for elever på et kursus (Prompt B).
+  const supabase = await createClient();
+  const [{ data: student }, { data: trainings }] = await Promise.all([
+    supabase.from("students").select("course_id").eq("school_id", membership.schoolId).eq("user_id", user.id).maybeSingle(),
+    supabase.rpc("student_trainings", { p_school: membership.schoolId }),
+  ]);
+  const onCourse = Array.isArray(trainings) && trainings.length > 0;
+  const show: StudentTab[] = student?.course_id
+    ? ["kalender", "forloeb", ...(onCourse ? (["kurser"] as const) : []), "qr", "mere"]
+    : ["kurser", "mere"];
   return (
     <div className="flex h-dvh justify-center sm:p-5">
       <div className="flex w-full flex-col overflow-hidden bg-bg sm:max-h-[844px] sm:max-w-[400px] sm:rounded-[36px] sm:border sm:border-line sm:shadow-[0_20px_50px_-30px_rgba(38,36,34,0.35)]">
@@ -14,7 +25,7 @@ export default async function StudentLayout({ children }: LayoutProps<"/elev">) 
           </div>
         )}
         <div className="flex min-h-0 flex-1 flex-col">{children}</div>
-        <StudentNav />
+        <StudentNav show={show} />
       </div>
     </div>
   );

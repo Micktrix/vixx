@@ -1,17 +1,23 @@
 import { notFound } from "next/navigation";
 import { requireRole } from "@/core/auth/session";
 import { createClient } from "@/core/supabase/server";
+import { loadStudentCourses } from "@/modules/kurser/student-data";
+import { StudentCourseList } from "@/modules/kurser/ui/student-courses";
 import { Screen } from "@/app/laerer/screen";
 
-// Elevens app → Mine kurser. Tom indtil kursusmodulet (Prompt B) bygges; fanen i bundmenuen kommer med det.
+// Elevens app → Mine kurser: de kurser, eleven er med på, og som ikke er meldt færdige.
 export default async function StudentCoursesPage() {
   const { membership } = await requireRole(["student"]);
   const supabase = await createClient();
-  const { data: enabled } = await supabase.rpc("module_enabled", { p_school: membership.schoolId, p_module: "kurser" });
+  const { data: enabled } = await supabase.rpc("module_enabled", {
+    p_school: membership.schoolId,
+    p_module: "kurser",
+  });
   if (!enabled) notFound();
+  const courses = await loadStudentCourses(membership.schoolId);
   return (
     <Screen title="Mine kurser" sub={membership.schoolName}>
-      <p className="rounded-[20px] bg-surface p-[18px] text-muted shadow-card">Du er ikke på et kursus lige nu.</p>
+      <StudentCourseList courses={courses} base="/elev/kurser" />
     </Screen>
   );
 }

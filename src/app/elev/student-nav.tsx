@@ -4,18 +4,35 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { icons } from "@/core/ui/icons";
 
-export type StudentTab = "kalender" | "forloeb" | "qr" | "mere";
+export type StudentTab = "kalender" | "forloeb" | "kurser" | "qr" | "mere";
 
-const APP: Record<StudentTab, string> = { kalender: "/elev/kalender", forloeb: "/elev", qr: "/elev/qr", mere: "/elev/mere" };
+const APP: Record<StudentTab, string> = {
+  kalender: "/elev/kalender",
+  forloeb: "/elev",
+  kurser: "/elev/kurser",
+  qr: "/elev/qr",
+  mere: "/elev/mere",
+};
 const tabs: { key: StudentTab; label: string; icon: React.ReactNode }[] = [
   { key: "kalender", label: "Kalender", icon: icons.calendar },
   { key: "forloeb", label: "Forløb", icon: icons.list },
+  { key: "kurser", label: "Kurser", icon: icons.check },
   { key: "qr", label: "QR-kode", icon: icons.scan },
   { key: "mere", label: "Mere", icon: icons.user },
 ];
+const DEFAULT: StudentTab[] = ["kalender", "forloeb", "qr", "mere"];
 
-// Elevens bundmenu. Demo-eleven i kontoret giver sine egne links og den valgte fane.
-export function StudentNav({ links = APP, current }: { links?: Record<StudentTab, string>; current?: StudentTab }) {
+// Elevens bundmenu. Demo-eleven i kontoret giver sine egne links og den valgte fane. `show`: elevens faner
+// (kursister uden kørekortforløb har kun Kurser og Mere; Kurser vises kun for elever på et kursus).
+export function StudentNav({
+  links = APP,
+  current,
+  show = DEFAULT,
+}: {
+  links?: Partial<Record<StudentTab, string>>;
+  current?: StudentTab;
+  show?: StudentTab[];
+}) {
   const pathname = usePathname();
   const isCurrent = (key: StudentTab) =>
     current ? current === key : key === "forloeb" ? pathname === APP.forloeb : pathname.startsWith(APP[key]);
@@ -24,17 +41,19 @@ export function StudentNav({ links = APP, current }: { links?: Record<StudentTab
       aria-label="Elevmenu"
       className="box-content flex h-[70px] shrink-0 items-center justify-around border-t border-line bg-surface pb-[env(safe-area-inset-bottom)]"
     >
-      {tabs.map((t) => (
-        <Link
-          key={t.key}
-          href={links[t.key]}
-          aria-current={isCurrent(t.key) ? "page" : undefined}
-          className={`flex min-w-[64px] flex-col items-center gap-1 text-xs ${isCurrent(t.key) ? "font-bold text-accent-ink" : "font-semibold text-muted"}`}
-        >
-          {t.icon}
-          {t.label}
-        </Link>
-      ))}
+      {tabs
+        .filter((t) => show.includes(t.key) && links[t.key])
+        .map((t) => (
+          <Link
+            key={t.key}
+            href={links[t.key]!}
+            aria-current={isCurrent(t.key) ? "page" : undefined}
+            className={`flex min-w-[64px] flex-col items-center gap-1 text-xs ${isCurrent(t.key) ? "font-bold text-accent-ink" : "font-semibold text-muted"}`}
+          >
+            {t.icon}
+            {t.label}
+          </Link>
+        ))}
     </nav>
   );
 }
