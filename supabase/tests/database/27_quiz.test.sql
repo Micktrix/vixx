@@ -4,6 +4,11 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 select plan(22);
+-- Testen tæller materialer og quizzer fra et tomt udgangspunkt: fjern kursusmodulets seed-indhold (trin B1).
+delete from public.training_runs; delete from public.training_templates;
+delete from public.quizzes where id::text like '00000000-0000-4000-f100-%';
+delete from public.materials where id::text like '00000000-0000-4000-f100-%';
+delete from public.material_folders where id::text like '00000000-0000-4000-f100-%';
 
 create temporary table ids (quiz uuid, session uuid, code text, guest uuid, emil uuid);
 insert into ids values (null, null, null, null, null);
