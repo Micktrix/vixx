@@ -4,7 +4,7 @@ import { requireTheoryEditor } from "@/core/auth/session";
 import { ActionForm } from "@/core/ui/form";
 import { deleteTopic } from "@/modules/teori/bank-actions";
 import { loadTopic } from "@/modules/teori/bank-data";
-import { TEORI, topicHref } from "@/modules/teori/paths";
+import { lessonHref, TEORI, topicHref } from "@/modules/teori/paths";
 import { compareTopics, topicLabel } from "@/modules/teori/topics";
 import { ImageCard } from "@/modules/teori/ui/image-card";
 import { ImageUpload } from "@/modules/teori/ui/image-upload";
@@ -23,15 +23,18 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
   if (!page) notFound();
   const { topic, parent, children, images, loose, allTopics } = page;
   const statements = images.reduce((n, i) => n + i.statements.length, 0) + loose.length;
-  const back = parent ? { href: topicHref(parent.id), label: `Tilbage til ${topicLabel(parent)}` } : { href: TEORI, label: "Tilbage til teoribanken" };
+  const back = parent ? { href: topicHref(parent.id), label: `Tilbage til ${topicLabel(parent)}` } : { href: TEORI, label: "Tilbage til prøvebanken" };
 
   return (
-    <TheoryShell userName={user.fullName} isOwner={user.isPlatformOwner} sub={parent ? `Teoribank · ${topicLabel(parent)}` : "Teoribank"} title={topicLabel(topic)} back={back}>
+    <TheoryShell userName={user.fullName} isOwner={user.isPlatformOwner} sub={parent ? `Prøvebank · ${topicLabel(parent)}` : "Prøvebank"} title={topicLabel(topic)} back={back}>
       <div className="flex flex-wrap items-center gap-3">
         <CategoryTags codes={topic.categories} />
         <span className="text-sm text-muted">
           {images.length} billeder · {statements} påstande
         </span>
+        <Link href={lessonHref(topic.id)} className="ml-auto text-sm font-semibold text-accent-ink underline">
+          Emnets lektion i Undervisning
+        </Link>
       </div>
 
       {!parent && (
@@ -87,7 +90,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
           confirmText={`Slet ${topicLabel(topic)}? Kun tomme emner kan slettes.`}
         >
           <input type="hidden" name="id" value={topic.id} />
-          <p className="text-sm text-muted">Kun et tomt emne kan slettes (ingen billeder, påstande eller underemner).</p>
+          <p className="text-sm text-muted">Kun et tomt emne kan slettes (ingen billeder, påstande, underemner eller lektion).</p>
         </ActionForm>
       </details>
     </TheoryShell>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { signOut } from "@/core/auth/actions";
 import { LogoMark } from "@/core/ui/logo-mark";
+import { TEORI, TEORI_UNDERVISNING } from "@/modules/teori/paths";
 import { categoryShort } from "@/modules/teori/topics";
 
 export const box = "flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]";
@@ -34,6 +35,7 @@ export function TheoryShell({
   sub = "Teoribank",
   title,
   back,
+  section,
   children,
 }: {
   userName: string;
@@ -41,6 +43,7 @@ export function TheoryShell({
   sub?: string;
   title: string;
   back?: { href: string; label: string };
+  section?: "undervisning" | "proever"; // teoribankens to afsnit: faner øverst
   children: ReactNode;
 }) {
   return (
@@ -79,6 +82,27 @@ export function TheoryShell({
         <p className="text-sm text-muted">{sub}</p>
         <h1 className="text-[30px] font-bold">{title}</h1>
       </div>
+      {section && (
+        <nav aria-label="Teoribankens afsnit" className="flex gap-1 border-b border-line" data-testid="theory-sections">
+          {(
+            [
+              ["undervisning", "Undervisning", TEORI_UNDERVISNING],
+              ["proever", "Prøvebank", TEORI],
+            ] as const
+          ).map(([key, label, href]) => (
+            <Link
+              key={key}
+              href={href}
+              aria-current={section === key ? "page" : undefined}
+              className={`-mb-px border-b-2 px-4 py-2.5 text-[15px] font-bold ${
+                section === key ? "border-accent text-accent-ink" : "border-transparent text-muted hover:text-ink"
+              }`}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+      )}
       {children}
     </main>
   );

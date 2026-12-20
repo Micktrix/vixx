@@ -1,3 +1,5 @@
 export const TEORI = "/platform/teori";
 export const topicHref = (id: string) => `${TEORI}/emne/${id}`;
+export const TEORI_UNDERVISNING = `${TEORI}/undervisning`;
+export const lessonHref = (topicId: string) => `${TEORI_UNDERVISNING}/${topicId}`;
 export const STUDENT_TEORI = "/elev/teori";

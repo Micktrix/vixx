@@ -10,7 +10,7 @@ import { parseDateInput } from "@/core/dates";
 import { normalizePhone } from "@/core/phone";
 import { createAdminClient } from "@/core/supabase/admin";
 import { createClient } from "@/core/supabase/server";
-import { parseYouTubeId } from "@/modules/kurser/youtube";
+import { parseYouTubeId } from "@/core/youtube";
 import { BASE, KURSISTER } from "@/modules/kurser/paths";
 
 // Undervisning → Kurser: kategorier, kapitler, øveprøver, hold og deltagere. Databasen afgør adgangen (RLS og

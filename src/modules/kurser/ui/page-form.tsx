@@ -4,7 +4,7 @@ import { ResultBox, useFormAction } from "@/core/ui/form";
 import { inputClass, primaryButtonClass } from "@/core/ui/styles";
 import { savePage } from "@/modules/kurser/training-actions";
 import { ImagePicker, useCourseImage } from "@/modules/kurser/ui/course-image";
-import { youTubeEmbed, youTubeLink } from "@/modules/kurser/youtube";
+import { youTubeEmbed, youTubeLink } from "@/core/youtube";
 
 type Initial = { id: string; heading: string; body: string; imagePath: string | null; imageUrl: string | null; videoId: string | null };
 

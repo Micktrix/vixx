@@ -28,6 +28,7 @@ grant all on scratch to authenticated;
 -- Testen starter med en tom bank (alt rulles tilbage bagefter).
 delete from public.theory_attempts;
 update public.theory_categories set published = false;
+delete from public.theory_lessons;
 delete from public.theory_statements;
 delete from public.theory_images;
 delete from public.theory_topics where parent_id is not null;

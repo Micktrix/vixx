@@ -18,10 +18,10 @@ export default async function TheoryBankPage() {
   const [{ categories, tree }, editors] = await Promise.all([loadBank(), user.isPlatformOwner ? loadEditors() : Promise.resolve([])]);
 
   return (
-    <TheoryShell userName={user.fullName} isOwner={user.isPlatformOwner} title="Teoribank">
+    <TheoryShell userName={user.fullName} isOwner={user.isPlatformOwner} title="Teoribank" section="proever">
       <p className="max-w-[720px] text-muted">
-        Fælles teori til kørekortelever på alle skoler, der har teori slået til. Emnerne følger Færdselsstyrelsens afsnit. Læg billeder op i et
-        emne og skriv ja/nej-påstande til hvert billede. Prøverne trækker billeder og påstande tilfældigt, så eleven får en ny prøve hver gang.
+        Prøvebanken: læg billeder op i et emne og skriv ja/nej-påstande til hvert billede. Prøverne trækker billeder og påstande tilfældigt, så
+        eleven får en ny prøve hver gang. Emnerne er de samme som i Undervisning.
       </p>
 
       <CategorySettings categories={categories} canEdit={user.isPlatformOwner} />

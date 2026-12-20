@@ -499,7 +499,7 @@ Skal bygges samlet, fordi de deler e-mail og samtykke. Mails sendes via Resend (
   afmeld-link i hver mail, data gemmes kun så længe der er samtykke (ellers slettes som i dag ved afsluttet forløb).
   Står i skolens privatlivstekst; skolen bør få samtykketeksten tjekket (revisor/advokat).
 
-### Trin E12 – Teoritræning for elever (idé fra Michael 27. nov. 2026; beslutninger 20. dec. 2026, IKKE bygget)
+### Trin E12 – Teoritræning for elever (idé fra Michael 27. nov. 2026; beslutninger 20. dec. 2026, delvis bygget)
 
 **Beslutninger 20. dec. 2026 (Michael, 14 spørgsmål).** De går forud for teksten længere nede, hvor de er forskellige.
 1. **Billeder:** egne fotos til trafiksituationer (fra førersædet) og tegninger til skilte og afmærkninger.
@@ -527,6 +527,30 @@ Skal bygges samlet, fordi de deler e-mail og samtykke. Mails sendes via Resend (
 masse-upload af billeder og hurtig indtastning af påstande (J/N + forklaring), plus rollen Indholdsredaktør, så
 indholdet kan fyldes på, mens resten bygges; (b) elevens normal- og emneprøver med gennemgang; (c) faste klasseprøver
 og storskærmsgennemgang; (d) underviserens resultater pr. elev; (e) tilvalg pr. skole og adgang; (f) naturlig stemme.
+
+**Status 20. dec. 2026:** (a) teoribanken og (b) elevens prøver er på test (ikke drift). Prøven er tegnet til
+computeren som den rigtige: stort billede, påstande ved siden af, flag på spørgsmål og oversigt før aflevering.
+
+**Online teoriundervisning (beslutninger 20. dec. 2026, Michael, 8 spørgsmål).**
+1. **Lektion pr. emne:** hvert emne og underemne kan have én lektion med sider; bagefter linker den til emnets øveprøve
+   (emneprøven). Undervisning og prøver hænger sammen via de samme emner.
+2. **Indhold:** som i Kurser: overskrift, tekst, billeder, YouTube-video og Læs højt. Ingen egne videofiler og ingen
+   spørgsmål mellem siderne (øveprøven er spørgsmålene).
+3. **Rækkefølge:** fri. Eleven kan åbne alle lektioner i emnernes rækkefølge; læste lektioner får flueben. Prøverne er
+   altid åbne.
+4. **Elevens side:** fanen Teori får to afsnit: "Undervisning" (emner og lektioner med flueben) og "Prøver"
+   (normalprøve, emneprøver, resultater som nu).
+5. **Redigering:** Teoribanken får to afsnit øverst, "Undervisning" og "Prøvebank" (billeder og påstande som nu), med
+   de SAMME emner. Oversigten viser pr. emne, om der er en lektion, og antal spørgsmål.
+6. **I klassen:** lærere med adgang kan åbne en lektion og vise den side for side på storskærmen (ingen elevnavne).
+7. **Kategorier:** lektionen følger emnets kategorier; den enkelte side kan sættes til kun at vises for fx D (standard:
+   alle emnets kategorier).
+8. **Kladde:** en ny lektion er en kladde, som kun platformejer og redaktører ser, indtil den sættes til "Udgivet".
+   Rettelser i en udgivet lektion vises med det samme.
+
+**Byggerækkefølge for undervisningen (forslag):** (u1) redigering: afsnittene Undervisning/Prøvebank og lektionens
+sider (genbrug Kurser-redigeringen); (u2) elevens afsnit Undervisning med læsning og flueben; (u3) lærerens visning på
+storskærm. Derefter de øvrige trin (c)–(f).
 
 **Oprindelig idé (27. nov. 2026):**
 Eleven logger ind og øver teoriprøven i Vixx. Bygger videre på quiz og vidensbank (E-quiz/materialer), som i dag

@@ -91,7 +91,7 @@ export async function deleteTopic(_prev: ActionState, formData: FormData): Promi
   const { data: topic } = await supabase.from("theory_topics").select("parent_id").eq("id", id).maybeSingle();
   const { error } = await supabase.from("theory_topics").delete().eq("id", id);
   if (error) {
-    return { error: error.code === "23503" ? "Emnet har billeder, påstande eller underemner. Flyt eller slet dem først." : "Emnet kunne ikke slettes. Prøv igen." };
+    return { error: error.code === "23503" ? "Emnet har billeder, påstande, underemner eller en lektion. Flyt eller slet dem først." : "Emnet kunne ikke slettes. Prøv igen." };
   }
   refresh();
   redirect(topic?.parent_id ? topicHref(topic.parent_id) : TEORI);
