@@ -10,3 +10,5 @@ export const STAFF_TEORI = "/undervisning/teori";
 export const showLessonHref = (topicId: string, category: string) => `/teori/vis/${topicId}?kategori=${category}`;
 export const classSessionHref = (id: string) => `/teori/klasse/${id}`;
 export const STUDENT_KLASSE = `${STUDENT_TEORI}/klasse`;
+export const STAFF_TEORI_RESULTATER = `${STAFF_TEORI}/resultater`;
+export const staffAttemptHref = (id: string) => `/teori/proeve/${id}`;

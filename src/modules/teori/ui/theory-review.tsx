@@ -6,7 +6,7 @@ import type { Attempt } from "@/modules/teori/student-data";
 const yesNo = (v: boolean | null) => (v === null ? "Ikke besvaret" : v ? "Ja" : "Nej");
 
 // Gennemgangen efter aflevering: dit svar, det rigtige svar og forklaringen. Kan vise kun fejlene.
-export function TheoryReview({ attempt }: { attempt: Attempt }) {
+export function TheoryReview({ attempt, staff = false }: { attempt: Attempt; staff?: boolean }) {
   const [onlyWrong, setOnlyWrong] = useState((attempt.errors ?? 0) > 0);
   const wrong = (it: { answer: boolean | null; correct: boolean | null }) => it.answer !== it.correct;
   const cards = attempt.cards
@@ -59,7 +59,7 @@ export function TheoryReview({ attempt }: { attempt: Attempt }) {
                     {it.text}
                   </p>
                   <p className="text-sm">
-                    Dit svar: <b>{yesNo(it.answer)}</b> · Rigtigt svar: <b>{yesNo(it.correct)}</b>
+                    {staff ? "Elevens svar" : "Dit svar"}: <b>{yesNo(it.answer)}</b> · Rigtigt svar: <b>{yesNo(it.correct)}</b>
                   </p>
                   {it.explanation && <p className="text-sm text-muted">💡 {it.explanation}</p>}
                 </li>

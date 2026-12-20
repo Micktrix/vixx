@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireArea } from "@/core/areas";
 import { ActionForm } from "@/core/ui/form";
 import { startClassSession } from "@/modules/teori/class-session-actions";
-import { classSessionHref, showLessonHref, STAFF_TEORI } from "@/modules/teori/paths";
+import { classSessionHref, showLessonHref, STAFF_TEORI, STAFF_TEORI_RESULTATER } from "@/modules/teori/paths";
 import { loadStaffClassTests, loadStaffLessons } from "@/modules/teori/staff-data";
 import { compareTopics, topicLabel } from "@/modules/teori/topics";
 
@@ -28,6 +28,9 @@ export default async function StaffTheoryPage({ searchParams }: PageProps<"/unde
         <p className="mt-1 max-w-[720px] text-muted">
           Vis en lektion side for side på storskærmen i teorilokalet, eller tag en klasseprøve sammen og gennemgå den bagefter.
         </p>
+        <Link href={STAFF_TEORI_RESULTATER} className="mt-3 inline-flex h-10 items-center rounded-full border border-line2 bg-surface px-4 text-sm font-bold">
+          Elevernes resultater →
+        </Link>
       </header>
       {classTests.open.length > 0 && (
         <section className={card} data-testid="open-class-sessions">

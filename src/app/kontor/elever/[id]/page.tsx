@@ -30,6 +30,8 @@ import { euTestKinds, facts, type Appointment } from "@/modules/drift/appointmen
 import { ProgressBar } from "../progress-bar";
 import { PlanTeachersBox } from "../plan-teachers";
 import { StudentFields } from "../student-fields";
+import { loadStudentTheoryResults, loadTheoryResults } from "@/modules/teori/results-data";
+import { StudentTheoryBox } from "@/modules/teori/ui/student-theory-box";
 
 // Én elev: modulplanen med hvad der er gennemført, og elevens oplysninger.
 export default async function StudentPage({ params }: PageProps<"/kontor/elever/[id]">) {
@@ -46,6 +48,7 @@ export default async function StudentPage({ params }: PageProps<"/kontor/elever/
   ]);
   const student = students.find((s) => s.id === id);
   if (!student) notFound();
+  const [theorySummaries, theory] = await Promise.all([loadTheoryResults(membership.schoolId), loadStudentTheoryResults(membership.schoolId, student.id)]);
   const course = courses.find((c) => c.id === student.courseId);
   const team = teams.find((t) => t.id === student.teamId);
   const p = progress(student, course);
@@ -207,6 +210,10 @@ export default async function StudentPage({ params }: PageProps<"/kontor/elever/
       )}
 
       {student.euCourseId && <EuBox studentId={student.id} courseId={student.euCourseId} canSign={membership.teaches} />}
+
+      {(theorySummaries.has(student.id) || ["C", "CE", "D"].includes(course?.category ?? "")) && (
+        <StudentTheoryBox summary={theorySummaries.get(student.id)} attempts={theory.attempts} weak={theory.weak} />
+      )}
 
       {currentModule && student.active && (
         <CompleteModuleBox

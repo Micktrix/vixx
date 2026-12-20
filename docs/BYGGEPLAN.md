@@ -565,6 +565,13 @@ storskærm. Derefter de øvrige trin (c)–(f).
    navne. Eleven ser sit eget resultat og sine egne svar på sin skærm.
 **Byggerækkefølge:** (c1) prøverne i Teoribanken; (c2) runden i klassen med kode, svar og gennemgang.
 
+**Lærerens resultater (beslutninger 20. dec. 2026, Michael, 3 spørgsmål; trin d).**
+1. **Placering:** en boks "Teori" på elevens side (antal prøver, seneste og bedste normalprøve, svære emner) og en
+   holdoversigt under Undervisning → Teori (tabel, filter pr. hold).
+2. **Ingen "klar til teoriprøven"-markør:** kun tallene; læreren vurderer selv.
+3. **Læs-kun gennemgang:** læreren kan åbne en afleveret prøve og se elevens svar med rigtigt svar og forklaring.
+Måler kun eleverne, aldrig lærerne.
+
 **Oprindelig idé (27. nov. 2026):**
 Eleven logger ind og øver teoriprøven i Vixx. Bygger videre på quiz og vidensbank (E-quiz/materialer), som i dag
 ikke er åbne for elever.
