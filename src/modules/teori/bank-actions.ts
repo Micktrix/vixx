@@ -1,5 +1,9 @@
 "use server";
 
+import { after } from "next/server";
+import { ensureAudio, voiceConfigured } from "@/modules/teori/voice-server";
+import { lessonParts } from "@/modules/teori/voice";
+
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -176,6 +180,7 @@ export async function saveStatement(_prev: ActionState, formData: FormData): Pro
         .insert({ ...values, topic_id: text(formData, "topicId"), image_id: text(formData, "imageId") || null });
   if (error?.code === "23514") return { error: "Påstanden bruges i en klasseprøve og skal have en forklaring." };
   if (error) return { error: "Påstanden kunne ikke gemmes. Prøv igen." };
+  after(() => ensureAudio([statement])); // naturlig stemme, efter svaret er sendt
   refresh();
   return { message: id ? "Påstanden er gemt." : "Påstanden er gemt. Skriv den næste." };
 }
@@ -243,4 +248,19 @@ export async function setCategoryPublished(_prev: ActionState, formData: FormDat
   if (error) return { error: "Det kunne ikke gemmes. Prøv igen." };
   refresh();
   return { message: publish ? "Vises nu for eleverne." : "Vises ikke længere for eleverne." };
+}
+
+// Laver lyd til de tekster, der mangler (fx de gamle, eller efter nøglen er sat op). Kun platformejeren.
+export async function makeMissingAudio(): Promise<ActionState> {
+  await requirePlatformOwner();
+  if (!voiceConfigured()) return { error: "Den naturlige stemme er ikke sat op (AZURE_SPEECH_KEY og AZURE_SPEECH_REGION mangler)." };
+  const admin = createAdminClient();
+  const [{ data: pages }, { data: statements }] = await Promise.all([
+    admin.from("theory_lesson_pages").select("heading, body"),
+    admin.from("theory_statements").select("text"),
+  ]);
+  const texts = [...(pages ?? []).flatMap((p) => lessonParts(p.heading, p.body)), ...(statements ?? []).map((s) => s.text as string)];
+  const { made, left } = await ensureAudio(texts, 150);
+  if (!made && left) return { error: "Lyden kunne ikke laves. Tjek nøglen og prøv igen." };
+  return { message: left ? `${made} lydfiler lavet. ${left} mangler stadig: tryk igen.` : made ? `${made} lydfiler lavet. Alle tekster har nu lyd.` : "Alle tekster har allerede lyd." };
 }

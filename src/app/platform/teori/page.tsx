@@ -7,6 +7,7 @@ import { CategorySettings } from "@/modules/teori/ui/category-settings";
 import { Editors } from "@/modules/teori/ui/editors";
 import { box, CategoryTags, TheoryShell } from "@/modules/teori/ui/parts";
 import { TopicForm } from "@/modules/teori/ui/topic-form";
+import { VoiceBox } from "@/modules/teori/ui/voice-box";
 
 export const metadata = { title: "Teoribank · Vixx" };
 
@@ -69,6 +70,7 @@ export default async function TheoryBankPage() {
         </details>
       </section>
 
+      {user.isPlatformOwner && <VoiceBox />}
       {user.isPlatformOwner && <Editors editors={editors} />}
     </TheoryShell>
   );

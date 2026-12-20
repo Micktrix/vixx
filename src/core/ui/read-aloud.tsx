@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-// "Læs højt" til ordblinde: browserens indbyggede oplæsning (gratis; teksten forlader ikke enheden).
+// "Læs højt" til ordblinde: browserens indbyggede oplæsning (gratis; teksten forlader ikke enheden), eller en
+// naturlig stemme, når hver del har en lydfil (`audio`, teoriens lektioner og påstande, trin E12 f).
 // Teksten læses afsnit for afsnit, så det aktuelle afsnit kan fremhæves (onPart), og så lange tekster
 // ikke bliver afbrudt (Chrome stopper lange enkelt-oplæsninger).
 
@@ -38,8 +39,10 @@ function useDanishVoice(supported: boolean) {
 
 const pill = "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold";
 
-export function ReadAloud({ parts, onPart }: { parts: string[]; onPart?: (index: number | null) => void }) {
-  const supported = useSupported();
+export function ReadAloud({ parts, onPart, audio }: { parts: string[]; onPart?: (index: number | null) => void; audio?: (string | null)[] }) {
+  const natural = Boolean(audio && audio.length === parts.length && audio.every(Boolean));
+  const player = useRef<HTMLAudioElement | null>(null);
+  const supported = useSupported() || natural;
   const { loaded, voice } = useDanishVoice(supported);
   const [status, setStatus] = useState<"idle" | "playing" | "paused">("idle");
   const [rate, setRate] = useState(() => (typeof window === "undefined" ? 1 : Number(window.localStorage.getItem(RATE_KEY)) || 1));
@@ -54,6 +57,7 @@ export function ReadAloud({ parts, onPart }: { parts: string[]; onPart?: (index:
     () => () => {
       token.current++;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      player.current?.pause();
       onPartRef.current?.(null);
     },
     [],
@@ -64,6 +68,23 @@ export function ReadAloud({ parts, onPart }: { parts: string[]; onPart?: (index:
   const finish = () => {
     setStatus("idle");
     onPartRef.current?.(null);
+  };
+
+  // Naturlig stemme: lydfilerne én efter én; tempoet er afspilningshastigheden.
+  const playFrom = (i: number, t: number) => {
+    if (t !== token.current) return;
+    if (i >= parts.length) return finish();
+    const a = new Audio(audio![i]!);
+    player.current = a;
+    a.playbackRate = rate;
+    a.onended = () => playFrom(i + 1, t);
+    a.onerror = () => {
+      if (t === token.current) finish();
+    };
+    onPartRef.current?.(i);
+    void a.play().catch(() => {
+      if (t === token.current) finish();
+    });
   };
 
   const speakFrom = (i: number, t: number) => {
@@ -84,22 +105,27 @@ export function ReadAloud({ parts, onPart }: { parts: string[]; onPart?: (index:
   };
 
   const start = () => {
-    window.speechSynthesis.cancel();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    player.current?.pause();
     const t = ++token.current;
     setStatus("playing");
-    speakFrom(0, t);
+    if (natural) playFrom(0, t);
+    else speakFrom(0, t);
   };
   const stop = () => {
     token.current++;
-    window.speechSynthesis.cancel();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    player.current?.pause();
     finish();
   };
   const pause = () => {
-    window.speechSynthesis.pause();
+    if (natural) player.current?.pause();
+    else window.speechSynthesis.pause();
     setStatus("paused");
   };
   const resume = () => {
-    window.speechSynthesis.resume();
+    if (natural) void player.current?.play();
+    else window.speechSynthesis.resume();
     setStatus("playing");
   };
   const chooseRate = (value: number) => {
@@ -109,7 +135,7 @@ export function ReadAloud({ parts, onPart }: { parts: string[]; onPart?: (index:
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-2" data-testid="read-aloud">
+    <div className="flex flex-wrap items-center gap-2" data-testid="read-aloud" data-voice={natural ? "natural" : "browser"}>
       {status === "idle" ? (
         <button type="button" onClick={start} className={`${pill} bg-accent-bg text-accent-ink hover:bg-accent-line`}>
           <span aria-hidden>🔊</span> Læs højt
@@ -143,7 +169,7 @@ export function ReadAloud({ parts, onPart }: { parts: string[]; onPart?: (index:
           </button>
         ))}
       </div>
-      {loaded && !voice && <span className="basis-full text-[12px] text-muted">Din enhed har ingen dansk stemme, så udtalen kan være forkert.</span>}
+      {!natural && loaded && !voice && <span className="basis-full text-[12px] text-muted">Din enhed har ingen dansk stemme, så udtalen kan være forkert.</span>}
     </div>
   );
 }

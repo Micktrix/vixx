@@ -280,7 +280,12 @@ export function TheoryRunner({ attempt }: { attempt: Attempt }) {
                   <FlagIcon /> {flags.has(current.card) ? "Markeret" : "Markér"}
                 </button>
               </div>
-              <ReadAloud key={current.card} parts={current.items.map((it, i) => `${i + 1}. ${it.text}`)} onPart={setReading} />
+              <ReadAloud
+                key={current.card}
+                parts={current.items.map((it, i) => `${i + 1}. ${it.text}`)}
+                audio={current.items.map((it) => it.audioUrl ?? null)}
+                onPart={setReading}
+              />
               <ol className="flex flex-col gap-2.5">
                 {current.items.map((it, i) => (
                   <li

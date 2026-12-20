@@ -1,5 +1,7 @@
 import "server-only";
 import { createAdminClient } from "@/core/supabase/admin";
+import { lessonParts } from "@/modules/teori/voice";
+import { audioUrls } from "@/modules/teori/voice-server";
 import { createClient } from "@/core/supabase/server";
 
 // Elevens teori. Eleven læser kun via student_theory*-funktionerne; billedlinks laves på serveren bagefter.
@@ -40,7 +42,7 @@ export async function loadStudentTheory(schoolId: string): Promise<StudentTheory
   };
 }
 
-export type AttemptItem = { id: string; position: number; text: string; answer: boolean | null; correct: boolean | null; explanation: string | null };
+export type AttemptItem = { id: string; position: number; text: string; answer: boolean | null; correct: boolean | null; explanation: string | null; audioUrl?: string | null };
 export type AttemptCard = { card: number; imageUrl: string | null; items: AttemptItem[] };
 export type Attempt = {
   id: string;
@@ -75,6 +77,7 @@ export async function loadAttempt(schoolId: string, attemptId: string): Promise<
     const { data: signed } = await createAdminClient().storage.from("theory").createSignedUrls(paths, 3 * 3600);
     for (const s of signed ?? []) if (s.path && s.signedUrl) urls.set(s.path, s.signedUrl);
   }
+  const audio = await audioUrls(r.items.map((i) => i.text)); // naturlig stemme, hvor der er en lydfil
   const cards: AttemptCard[] = [];
   for (const i of r.items) {
     let card = cards.find((c) => c.card === i.card);
@@ -82,7 +85,15 @@ export async function loadAttempt(schoolId: string, attemptId: string): Promise<
       card = { card: i.card, imageUrl: i.image_path ? (urls.get(i.image_path) ?? null) : null, items: [] };
       cards.push(card);
     }
-    card.items.push({ id: i.id, position: i.position, text: i.text, answer: i.answer, correct: i.correct, explanation: i.explanation });
+    card.items.push({
+      id: i.id,
+      position: i.position,
+      text: i.text,
+      answer: i.answer,
+      correct: i.correct,
+      explanation: i.explanation,
+      audioUrl: audio.get(i.text) ?? null,
+    });
   }
   return {
     id: r.id,
@@ -114,7 +125,7 @@ export async function loadStudentLessons(schoolId: string): Promise<Map<string, 
   return map;
 }
 
-export type StudentLessonPage = { id: string; heading: string; body: string; imageUrl: string | null; videoId: string | null };
+export type StudentLessonPage = { id: string; heading: string; body: string; imageUrl: string | null; videoId: string | null; audio?: (string | null)[] };
 export type StudentLesson = { lessonId: string; topicId: string; number: string | null; title: string; read: boolean; pages: StudentLessonPage[] };
 
 export async function loadStudentLesson(schoolId: string, topicId: string): Promise<StudentLesson | null> {
@@ -132,13 +143,21 @@ export async function loadStudentLesson(schoolId: string, topicId: string): Prom
     const { data: signed } = await createAdminClient().storage.from("theory").createSignedUrls(paths, 3 * 3600);
     for (const s of signed ?? []) if (s.path && s.signedUrl) urls.set(s.path, s.signedUrl);
   }
+  const audio = await audioUrls(r.pages.flatMap((p) => lessonParts(p.heading, p.body)));
   return {
     lessonId: r.lesson_id,
     topicId: r.topic_id,
     number: r.number,
     title: r.title,
     read: r.read,
-    pages: r.pages.map((p) => ({ id: p.id, heading: p.heading, body: p.body, imageUrl: p.image_path ? (urls.get(p.image_path) ?? null) : null, videoId: p.video_id })),
+    pages: r.pages.map((p) => ({
+      id: p.id,
+      heading: p.heading,
+      body: p.body,
+      imageUrl: p.image_path ? (urls.get(p.image_path) ?? null) : null,
+      videoId: p.video_id,
+      audio: lessonParts(p.heading, p.body).map((t) => audio.get(t) ?? null),
+    })),
   };
 }
 

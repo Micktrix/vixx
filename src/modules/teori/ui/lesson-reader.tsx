@@ -6,6 +6,7 @@ import { ReadAloud } from "@/core/ui/read-aloud";
 import { youTubeEmbed } from "@/core/youtube";
 import { markLessonRead } from "@/modules/teori/student-actions";
 import type { StudentLessonPage } from "@/modules/teori/student-data";
+import { lessonParts } from "@/modules/teori/voice";
 
 const button = "inline-flex h-11 items-center rounded-full px-5 text-[15px] font-bold";
 
@@ -30,7 +31,7 @@ export function LessonReader({
   const last = index === total - 1;
   const pageHref = (i: number) => `${pageBase}?side=${i + 1}`;
   const marked = useRef(false);
-  const paragraphs = page.body.split(/\n\s*\n/).filter((p) => p.trim());
+  const paragraphs = lessonParts(page.heading, page.body).slice(1); // samme dele som lydfilerne
   const [reading, setReading] = useState<number | null>(null);
   const lit = (i: number) => (reading === i ? " rounded-[8px] bg-warn-bg ring-4 ring-warn-bg" : "");
   useEffect(() => {
@@ -52,7 +53,7 @@ export function LessonReader({
           <p className="text-[13px] font-semibold text-muted">
             Side {index + 1} af {total}
           </p>
-          <ReadAloud key={page.id} parts={[page.heading, ...paragraphs]} onPart={setReading} />
+          <ReadAloud key={page.id} parts={[page.heading, ...paragraphs]} audio={page.audio} onPart={setReading} />
         </div>
         <h2 className={`text-2xl font-bold sm:text-[28px]${lit(0)}`}>{page.heading}</h2>
         {page.imageUrl && (

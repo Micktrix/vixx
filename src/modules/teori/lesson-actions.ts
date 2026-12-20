@@ -1,5 +1,9 @@
 "use server";
 
+import { after } from "next/server";
+import { lessonParts } from "@/modules/teori/voice";
+import { ensureAudio } from "@/modules/teori/voice-server";
+
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import type { ActionState } from "@/core/action-state";
@@ -88,6 +92,7 @@ export async function saveLessonPage(_prev: ActionState, formData: FormData): Pr
     if (error) return { error: "Siden kunne ikke gemmes. Prøv igen." };
   }
   if (before && before !== imagePath) await removeFiles([before]);
+  after(() => ensureAudio(lessonParts(heading, body))); // naturlig stemme, efter svaret er sendt
   refresh();
   return { message: id ? "Siden er gemt." : "Siden er tilføjet." };
 }

@@ -581,6 +581,12 @@ teori (menuen, storskærmen, klasseprøverne og boksen på elevens side forsvind
 D samt EU-elever adgang automatisk, og kontoret kan på elevens side give en elev uden C-, C/E- eller D-forløb en
 teorikategori (`students.theory_category`), som gælder, til forløbet afsluttes.
 
+**Naturlig stemme (trin f, Michael, 20. dec. 2026):** Azure AI Speech i EU med den danske stemme Christel
+(da-DK-ChristelNeural) til teoriens lektionssider og påstande; kursernes tekster beholder browserens stemme. Lyden
+laves én gang, når teksten gemmes (kun bankens tekst sendes), og gemmes i fillageret "theory" under audio/ med
+tekstens hash som navn. Tekster uden lydfil, eller uden nøgle (AZURE_SPEECH_KEY/AZURE_SPEECH_REGION), læses med
+browserens stemme. Platformejeren kan lave lyd til ældre tekster med "Lav lyd til tekster uden lyd" i Teoribanken.
+
 **Lærerens resultater (beslutninger 20. dec. 2026, Michael, 3 spørgsmål; trin d).**
 1. **Placering:** en boks "Teori" på elevens side (antal prøver, seneste og bedste normalprøve, svære emner) og en
    holdoversigt under Undervisning → Teori (tabel, filter pr. hold).
