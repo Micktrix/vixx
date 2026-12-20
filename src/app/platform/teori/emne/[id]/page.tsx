@@ -5,7 +5,7 @@ import { ActionForm } from "@/core/ui/form";
 import { deleteTopic } from "@/modules/teori/bank-actions";
 import { loadTopic } from "@/modules/teori/bank-data";
 import { lessonHref, TEORI, topicHref } from "@/modules/teori/paths";
-import { compareTopics, topicLabel } from "@/modules/teori/topics";
+import { compareTopics, topicLabel, isEuTopic } from "@/modules/teori/topics";
 import { ImageCard } from "@/modules/teori/ui/image-card";
 import { ImageUpload } from "@/modules/teori/ui/image-upload";
 import { box, CategoryTags, TheoryShell } from "@/modules/teori/ui/parts";
@@ -54,7 +54,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
           <details className="rounded-[14px] border border-line p-3">
             <summary className="cursor-pointer font-bold">+ Nyt underemne</summary>
             <div className="mt-3">
-              <TopicForm parentId={topic.id} defaultCategories={topic.categories} submitLabel="Opret underemne" />
+              <TopicForm parentId={topic.id} defaultCategories={topic.categories} submitLabel="Opret underemne" eu={isEuTopic(topic.categories)} />
             </div>
           </details>
         </section>
@@ -81,7 +81,7 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
 
       <details className={box}>
         <summary className="cursor-pointer text-lg font-bold">Emnets indstillinger</summary>
-        <TopicForm topic={topic} submitLabel="Gem emnet" />
+        <TopicForm topic={topic} submitLabel="Gem emnet" eu={isEuTopic(topic.categories)} />
         <ActionForm
           action={deleteTopic}
           submitLabel="Slet emnet"

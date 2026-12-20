@@ -150,3 +150,27 @@ export async function loadStudentModules(category: string): Promise<StudentModul
   const { data } = await supabase.from("course_modules").select("number, name, topics, courses!inner(category_code)").eq("courses.category_code", category).order("number");
   return (data ?? []).map((m) => ({ number: m.number, name: m.name, topics: m.topics ?? "" }));
 }
+
+// EU-lektionerne for elevens EU-forløb (Gods/Bus), når kategorien vises for eleverne.
+export type StudentEu = {
+  code: string;
+  name: string;
+  topics: { id: string; parentId: string | null; number: string | null; title: string }[];
+  lessons: Map<string, StudentLessonInfo>;
+};
+
+export async function loadStudentEu(schoolId: string): Promise<StudentEu | null> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("student_theory_eu", { p_school: schoolId });
+  if (!data) return null;
+  const r = data as {
+    code: string; name: string; topics: { id: string; parent_id: string | null; number: string | null; title: string }[];
+    lessons: { topic_id: string; lesson_id: string; pages: number; read: boolean }[];
+  };
+  return {
+    code: r.code,
+    name: r.name,
+    topics: r.topics.map((t) => ({ id: t.id, parentId: t.parent_id, number: t.number, title: t.title })),
+    lessons: new Map(r.lessons.map((l) => [l.topic_id, { topicId: l.topic_id, lessonId: l.lesson_id, pages: l.pages, read: l.read }])),
+  };
+}

@@ -23,7 +23,7 @@ export default async function ClassTestsPage() {
         Kun påstande med forklaring kan bruges, fordi forklaringen vises i gennemgangen.
       </p>
 
-      {categories.map((c) => {
+      {categories.filter((c) => c.hasTests).map((c) => {
         const mine = tests.filter((t) => t.category === c.code);
         return (
           <section key={c.code} className={box}>

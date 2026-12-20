@@ -9,6 +9,7 @@ export type TheoryCategory = {
   code: string;
   name: string;
   published: boolean;
+  hasTests: boolean;
   testImages: number;
   statementsMin: number;
   statementsMax: number;
@@ -45,6 +46,7 @@ export async function loadBank(): Promise<{ categories: TheoryCategory[]; tree: 
       code: c.code,
       name: c.name,
       published: c.published,
+      hasTests: c.has_tests,
       testImages: c.test_images,
       statementsMin: c.statements_min,
       statementsMax: c.statements_max,

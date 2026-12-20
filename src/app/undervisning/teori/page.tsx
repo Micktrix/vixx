@@ -4,7 +4,7 @@ import { ActionForm } from "@/core/ui/form";
 import { startClassSession } from "@/modules/teori/class-session-actions";
 import { classSessionHref, showLessonHref, STAFF_TEORI, STAFF_TEORI_RESULTATER } from "@/modules/teori/paths";
 import { loadStaffClassTests, loadStaffLessons } from "@/modules/teori/staff-data";
-import { compareTopics, topicLabel } from "@/modules/teori/topics";
+import { CATEGORY_CODES, compareTopics, topicLabel } from "@/modules/teori/topics";
 
 export const metadata = { title: "Teori · Undervisning · Vixx" };
 
@@ -87,6 +87,7 @@ export default async function StaffTheoryPage({ searchParams }: PageProps<"/unde
               ))}
             </ul>
           </section>
+          {(CATEGORY_CODES as readonly string[]).includes(current.code) && (
           <section className={card}>
             <div>
               <h2 className="text-lg font-bold">Klasseprøver · {current.name}</h2>
@@ -110,6 +111,7 @@ export default async function StaffTheoryPage({ searchParams }: PageProps<"/unde
               ))}
             </ul>
           </section>
+          )}
         </>
       )}
     </>

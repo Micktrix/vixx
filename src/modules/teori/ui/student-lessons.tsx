@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { StudentLessonInfo, StudentModule, StudentTheory } from "@/modules/teori/student-data";
+import type { StudentEu, StudentLessonInfo, StudentModule, StudentTheory } from "@/modules/teori/student-data";
 import { studentLessonHref } from "@/modules/teori/paths";
 import { moduleOf, topicLabel, topicTree } from "@/modules/teori/topics";
 import { StartButton } from "@/modules/teori/ui/student-theory";
@@ -24,7 +24,7 @@ function Row({ title, lesson, questions, topicId, sub = false }: { title: string
           {lesson?.read && <ReadMark />}
         </span>
         <span className="block text-sm text-muted">
-          {[lesson ? (lesson.pages === 1 ? "1 side" : `${lesson.pages} sider`) : "Ingen lektion endnu", `${questions} spørgsmål`].join(" · ")}
+          {[lesson ? (lesson.pages === 1 ? "1 side" : `${lesson.pages} sider`) : "Ingen lektion endnu", questions > 0 ? `${questions} spørgsmål` : null].filter(Boolean).join(" · ")}
         </span>
       </span>
       {lesson && (
@@ -150,5 +150,37 @@ function ModuleSections({
         );
       })}
     </>
+  );
+}
+
+// EU-lektionerne: én boks pr. EU-afsnit (1, 2, 3) med de emner, der har en lektion. Ingen øveprøver her.
+export function StudentEuLessons({ eu }: { eu: StudentEu }) {
+  const tree = topicTree(eu.topics)
+    .map((t) => ({ ...t, items: [t, ...t.children].filter((x) => eu.lessons.has(x.id)) }))
+    .filter((t) => t.items.length > 0);
+  if (!tree.length) return null;
+  const all = tree.flatMap((t) => t.items);
+  const read = all.filter((t) => eu.lessons.get(t.id)?.read).length;
+  return (
+    <div className="flex flex-col gap-4" data-testid="student-eu-lessons">
+      <div className="flex flex-wrap items-baseline gap-2 pt-2">
+        <h2 className="text-[22px] font-bold">{eu.name}</h2>
+        <span className="text-sm text-muted">
+          EU-efteruddannelse · {read} af {all.length} læst
+        </span>
+      </div>
+      {tree.map((t) => (
+        <section key={t.id} className={card}>
+          <h3 className="text-lg font-bold">{topicLabel(t)}</h3>
+          <ul className="flex flex-col">
+            {t.items.map((x) => (
+              <li key={x.id} className="border-b border-line py-3 last:border-b-0">
+                <Row title={topicLabel(x)} lesson={eu.lessons.get(x.id)} questions={0} topicId={x.id} sub={x.id !== t.id} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }

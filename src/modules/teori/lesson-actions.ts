@@ -8,7 +8,7 @@ import { createAdminClient } from "@/core/supabase/admin";
 import { createClient } from "@/core/supabase/server";
 import { parseYouTubeId } from "@/core/youtube";
 import { TEORI } from "@/modules/teori/paths";
-import { CATEGORY_CODES } from "@/modules/teori/topics";
+import { CATEGORY_CODES, EU_CODES } from "@/modules/teori/topics";
 
 // Lektioner i teoribanken (trin E12 u1). Al skrivning sker som den indloggede redaktør (RLS og ændringslog).
 
@@ -71,7 +71,7 @@ export async function saveLessonPage(_prev: ActionState, formData: FormData): Pr
   // Kategorierne: alle emnets kategorier = null (siden følger emnet).
   const { data: topic } = await supabase.from("theory_topics").select("categories").eq("id", topicId).maybeSingle();
   const all = (topic?.categories ?? []) as string[];
-  const picked = formData.getAll("categories").map(String).filter((c) => CATEGORY_CODES.includes(c as never) && all.includes(c));
+  const picked = formData.getAll("categories").map(String).filter((c) => ([...CATEGORY_CODES, ...EU_CODES] as string[]).includes(c) && all.includes(c));
   if (!picked.length) return { error: "Vælg mindst én kategori, siden skal vises for." };
   const categories = picked.length === all.length ? null : picked;
 

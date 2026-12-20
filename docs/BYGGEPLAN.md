@@ -569,8 +569,11 @@ storskærm. Derefter de øvrige trin (c)–(f).
 Færdselsstyrelsens undervisningsplans afsnit 0–10 med de underafsnit, modulplanerne for C, C/E og D nævner (oprettet
 af en migration). Én liste til både Undervisning og Prøvebank; redaktørerne kan tilføje flere underafsnit, og et
 nummer findes kun én gang. Det hidtidige indhold var testdata og blev slettet. Elevens Undervisning vises pr. modul
-efter elevens modulplan (det første modul, der nævner afsnittet; ellers overafsnittet). Næste: EU-stof som egen
-kategori i Undervisning (emner fra EU-planerne); EU-prøverne bliver i Kurser.
+efter elevens modulplan (det første modul, der nævner afsnittet; ellers overafsnittet). **EU-stof (Michael, 20. dec. 2026):** to
+kategorier, EU Gods og EU Bus, med fælles emner skrevet én gang (BEK 322: afsnit 1–3 med 1.1–3.9; Gods 1.4, 2.2, 3.7;
+Bus 1.5, 1.6, 2.3, 3.8, 3.9; "Repetition" er ikke et emne). Kun Undervisning; EU-prøverne bliver i Kurser. Eleven ser
+lektionerne for sit EU-forløb (også 3 uger), når kategorien vises for eleverne. Et emne er enten kørekort eller EU,
+og de har hver sine numre.
 
 **Lærerens resultater (beslutninger 20. dec. 2026, Michael, 3 spørgsmål; trin d).**
 1. **Placering:** en boks "Teori" på elevens side (antal prøver, seneste og bedste normalprøve, svære emner) og en

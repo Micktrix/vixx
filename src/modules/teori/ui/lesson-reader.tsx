@@ -84,7 +84,7 @@ export function LessonReader({
       {last && (
         <section className="flex flex-col gap-3 rounded-[20px] bg-ok-bg p-5" data-testid="lesson-done">
           <p className="text-lg font-bold text-ok">✓ Du har læst lektionen</p>
-          <p className="text-[15px]">Øv emnet nu, mens du har det frisk i hukommelsen.</p>
+          {practice && <p className="text-[15px]">Øv emnet nu, mens du har det frisk i hukommelsen.</p>}
           <div className="flex flex-wrap items-center gap-3">
             {practice}
             <Link href={backHref} className="text-sm font-semibold text-accent-ink underline">

@@ -3,12 +3,13 @@ export type TopicBase = { id: string; parentId: string | null; number: string | 
 
 export function compareTopics(a: Pick<TopicBase, "number" | "title">, b: Pick<TopicBase, "number" | "title">): number {
   if (a.number && b.number) {
-    const x = a.number.split(".").map(Number);
-    const y = b.number.split(".").map(Number);
+    const x = a.number.split(".").map((n) => parseInt(n, 10));
+    const y = b.number.split(".").map((n) => parseInt(n, 10));
     for (let i = 0; i < Math.max(x.length, y.length); i++) {
       const d = (x[i] ?? -1) - (y[i] ?? -1);
       if (d) return d;
     }
+    if (a.number !== b.number) return a.number < b.number ? -1 : 1; // 1.3 før 1.3a
   } else if (a.number || b.number) {
     return a.number ? -1 : 1;
   }
@@ -26,7 +27,10 @@ export function topicTree<T extends TopicBase>(topics: T[]): (T & { children: T[
 }
 
 export const CATEGORY_CODES = ["C", "CE", "D"] as const;
-export const categoryShort = (code: string) => (code === "CE" ? "C/E" : code);
+// EU-stof (kun Undervisning; prøverne ligger i Kurser). Et emne er enten kørekort eller EU.
+export const EU_CODES = ["EUG", "EUB"] as const;
+export const isEuTopic = (categories: string[]) => categories.length > 0 && categories.every((c) => (EU_CODES as readonly string[]).includes(c));
+export const categoryShort = (code: string) => ({ CE: "C/E", EUG: "EU Gods", EUB: "EU Bus" })[code] ?? code;
 
 // Numrene i en modulplans emnetekst ("Afsnit 7 (uddrag) – …", "7.13 Højresving …*").
 export function planNumbers(text: string): string[] {

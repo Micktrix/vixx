@@ -1,7 +1,7 @@
 import { ActionForm, CheckChip } from "@/core/ui/form";
 import { inputClass } from "@/core/ui/styles";
 import { saveTopic } from "@/modules/teori/bank-actions";
-import { CATEGORY_CODES, categoryShort } from "@/modules/teori/topics";
+import { CATEGORY_CODES, categoryShort, EU_CODES } from "@/modules/teori/topics";
 import { Field } from "@/modules/teori/ui/parts";
 
 type Props = {
@@ -9,11 +9,13 @@ type Props = {
   parentId?: string;
   defaultCategories?: string[];
   submitLabel: string;
+  eu?: boolean; // EU-emne: vælg EU Gods/EU Bus
 };
 
 // Opret eller ret et emne (afsnit) eller underemne.
-export function TopicForm({ topic, parentId, defaultCategories = ["C"], submitLabel }: Props) {
-  const chosen = topic?.categories ?? defaultCategories;
+export function TopicForm({ topic, parentId, defaultCategories, submitLabel, eu = false }: Props) {
+  const chosen = topic?.categories ?? defaultCategories ?? (eu ? ["EUG", "EUB"] : ["C"]);
+  const codes: readonly string[] = eu ? EU_CODES : CATEGORY_CODES;
   return (
     <ActionForm action={saveTopic} submitLabel={submitLabel} pendingLabel="Gemmer …" primary={!topic} resetOnSuccess={!topic} className="flex flex-col gap-3">
       {topic && <input type="hidden" name="id" value={topic.id} />}
@@ -29,7 +31,7 @@ export function TopicForm({ topic, parentId, defaultCategories = ["C"], submitLa
       <div className="flex flex-col gap-1.5">
         <span className="text-sm font-bold">Gælder for</span>
         <div className="flex flex-wrap gap-2">
-          {CATEGORY_CODES.map((c) => (
+          {codes.map((c) => (
             <CheckChip key={c} name="categories" value={c} label={categoryShort(c)} defaultChecked={chosen.includes(c)} />
           ))}
         </div>

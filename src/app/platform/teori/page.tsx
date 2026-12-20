@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireTheoryEditor } from "@/core/auth/session";
 import { loadBank, loadEditors } from "@/modules/teori/bank-data";
 import { topicHref } from "@/modules/teori/paths";
-import { topicLabel } from "@/modules/teori/topics";
+import { topicLabel, isEuTopic } from "@/modules/teori/topics";
 import { CategorySettings } from "@/modules/teori/ui/category-settings";
 import { Editors } from "@/modules/teori/ui/editors";
 import { box, CategoryTags, TheoryShell } from "@/modules/teori/ui/parts";
@@ -15,7 +15,10 @@ const counts = (images: number, statements: number) => `${images} billeder · ${
 // Teoribankens forside: kategorierne, emnerne (afsnit) med underemner og, for platformejeren, redaktørerne.
 export default async function TheoryBankPage() {
   const user = await requireTheoryEditor();
-  const [{ categories, tree }, editors] = await Promise.all([loadBank(), user.isPlatformOwner ? loadEditors() : Promise.resolve([])]);
+  const [bank, editors] = await Promise.all([loadBank(), user.isPlatformOwner ? loadEditors() : Promise.resolve([])]);
+  // EU har ingen prøver her (de ligger i Kurser).
+  const categories = bank.categories.filter((c) => c.hasTests);
+  const tree = bank.tree.filter((t) => !isEuTopic(t.categories));
 
   return (
     <TheoryShell userName={user.fullName} isOwner={user.isPlatformOwner} title="Teoribank" section="proever">

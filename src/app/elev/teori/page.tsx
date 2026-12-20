@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { requireRole } from "@/core/auth/session";
 import { CourseScreen } from "@/core/ui/student-screen";
 import { STUDENT_TEORI } from "@/modules/teori/paths";
-import { loadStudentLessons, loadStudentModules, loadStudentTheory } from "@/modules/teori/student-data";
+import { loadStudentEu, loadStudentLessons, loadStudentModules, loadStudentTheory } from "@/modules/teori/student-data";
 import { ClassJoinForm } from "@/modules/teori/ui/class-join";
-import { StudentLessonsView } from "@/modules/teori/ui/student-lessons";
+import { StudentEuLessons, StudentLessonsView } from "@/modules/teori/ui/student-lessons";
 import { StudentTheoryView } from "@/modules/teori/ui/student-theory";
 
 export const metadata = { title: "Teori · Vixx" };
@@ -13,11 +13,23 @@ export const metadata = { title: "Teori · Vixx" };
 // Elevens teori i to afsnit: Undervisning (lektioner) og Prøver. Uden lektioner starter siden i Prøver.
 export default async function StudentTheoryPage({ searchParams }: PageProps<"/elev/teori">) {
   const { membership } = await requireRole(["student"]);
-  const [theory, lessons] = await Promise.all([loadStudentTheory(membership.schoolId), loadStudentLessons(membership.schoolId)]);
-  if (!theory) notFound();
+  const [theory, lessons, eu] = await Promise.all([
+    loadStudentTheory(membership.schoolId),
+    loadStudentLessons(membership.schoolId),
+    loadStudentEu(membership.schoolId),
+  ]);
+  const euLessons = eu && eu.lessons.size > 0 ? eu : null;
+  if (!theory && !euLessons) notFound();
+  // Kun EU (ingen kørekortteori): kun EU-lektionerne.
+  if (!theory)
+    return (
+      <CourseScreen title="Teori">
+        <StudentEuLessons eu={euLessons!} />
+      </CourseScreen>
+    );
   const modules = await loadStudentModules(theory.category.code);
   const sp = await searchParams;
-  const view = sp.vis === "proever" || sp.vis === "undervisning" ? sp.vis : lessons.size ? "undervisning" : "proever";
+  const view = sp.vis === "proever" || sp.vis === "undervisning" ? sp.vis : lessons.size || euLessons ? "undervisning" : "proever";
 
   return (
     <CourseScreen title="Teori">
@@ -39,7 +51,10 @@ export default async function StudentTheoryPage({ searchParams }: PageProps<"/el
         ))}
       </nav>
       {view === "undervisning" ? (
-        <StudentLessonsView theory={theory} lessons={lessons} modules={modules} />
+        <>
+          {(lessons.size > 0 || !euLessons) && <StudentLessonsView theory={theory} lessons={lessons} modules={modules} />}
+          {euLessons && <StudentEuLessons eu={euLessons} />}
+        </>
       ) : (
         <>
           <ClassJoinForm compact />

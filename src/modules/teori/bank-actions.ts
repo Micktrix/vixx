@@ -10,7 +10,7 @@ import { normalizePhone } from "@/core/phone";
 import { createAdminClient } from "@/core/supabase/admin";
 import { createClient } from "@/core/supabase/server";
 import { TEORI, topicHref } from "@/modules/teori/paths";
-import { CATEGORY_CODES } from "@/modules/teori/topics";
+import { CATEGORY_CODES, EU_CODES, isEuTopic } from "@/modules/teori/topics";
 
 // Teoribanken (trin E12a). Al skrivning sker som den indloggede bruger, så RLS og ændringsloggen gælder.
 
@@ -71,7 +71,10 @@ export async function saveTopic(_prev: ActionState, formData: FormData): Promise
   const parentId = text(formData, "parentId") || null;
   const number = text(formData, "number") || null;
   const title = text(formData, "title");
-  const categories = formData.getAll("categories").map(String).filter((c) => (CATEGORY_CODES as readonly string[]).includes(c));
+  const categories = formData.getAll("categories").map(String).filter((c) => ([...CATEGORY_CODES, ...EU_CODES] as string[]).includes(c));
+  if (categories.length && !isEuTopic(categories) && categories.some((c) => (EU_CODES as readonly string[]).includes(c))) {
+    return { error: "Et emne er enten kørekort eller EU." };
+  }
   if (!title) return { error: "Skriv emnets titel." };
   if (title.length > 80) return { error: "Titlen må højst være 80 tegn." };
   if (number && !/^[0-9]{1,3}(\.[0-9]{1,3}){0,2}$/.test(number)) return { error: "Nummeret skal være som i planen, fx 3 eller 3.2." };
@@ -229,4 +232,15 @@ export async function removeEditor(_prev: ActionState, formData: FormData): Prom
   if (error) return { error: "Redaktøren kunne ikke fjernes. Prøv igen." };
   refresh();
   return { message: "Redaktøren er fjernet." };
+}
+
+// EU-kategorierne har ingen prøve; kun "vises for eleverne" (kun platformejeren).
+export async function setCategoryPublished(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  await requirePlatformOwner();
+  const supabase = await createClient();
+  const publish = text(formData, "publish") === "1";
+  const { error } = await supabase.from("theory_categories").update({ published: publish }).eq("code", text(formData, "code"));
+  if (error) return { error: "Det kunne ikke gemmes. Prøv igen." };
+  refresh();
+  return { message: publish ? "Vises nu for eleverne." : "Vises ikke længere for eleverne." };
 }

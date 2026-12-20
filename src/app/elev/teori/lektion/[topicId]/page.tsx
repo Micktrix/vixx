@@ -15,9 +15,9 @@ export default async function StudentLessonPage({ params, searchParams }: PagePr
   const { topicId } = await params;
   const sp = await searchParams;
   const [lesson, theory] = await Promise.all([loadStudentLesson(membership.schoolId, topicId), loadStudentTheory(membership.schoolId)]);
-  if (!lesson || !lesson.pages.length || !theory) notFound();
+  if (!lesson || !lesson.pages.length) notFound();
   const n = Math.min(Math.max(1, Number(sp.side) || 1), lesson.pages.length) - 1;
-  const questions = theory.topics.filter((t) => t.id === topicId || t.parentId === topicId).reduce((s, t) => s + t.questions, 0);
+  const questions = (theory?.topics ?? []).filter((t) => t.id === topicId || t.parentId === topicId).reduce((s, t) => s + t.questions, 0);
   const back = `${STUDENT_TEORI}?vis=undervisning`;
 
   return (

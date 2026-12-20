@@ -22,7 +22,7 @@ grant all on scratch to authenticated;
 -- Testen starter uden redaktører (alt rulles tilbage bagefter).
 delete from public.theory_editors;
 
-select is((select string_agg(code, ',' order by sort_order) from public.theory_categories), 'C,CE,D',
+select is((select string_agg(code, ',' order by sort_order) from public.theory_categories where has_tests), 'C,CE,D',
   'Kategorierne C, C/E og D findes fra start');
 
 set local role authenticated;
