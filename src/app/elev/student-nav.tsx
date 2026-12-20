@@ -4,12 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { icons } from "@/core/ui/icons";
 
-export type StudentTab = "kalender" | "forloeb" | "kurser" | "qr" | "mere";
+export type StudentTab = "kalender" | "forloeb" | "kurser" | "teori" | "qr" | "mere";
 
 const APP: Record<StudentTab, string> = {
   kalender: "/elev/kalender",
   forloeb: "/elev",
   kurser: "/elev/kurser",
+  teori: "/elev/teori",
   qr: "/elev/qr",
   mere: "/elev/mere",
 };
@@ -17,6 +18,7 @@ const tabs: { key: StudentTab; label: string; icon: React.ReactNode }[] = [
   { key: "kalender", label: "Kalender", icon: icons.calendar },
   { key: "forloeb", label: "Forløb", icon: icons.list },
   { key: "kurser", label: "Kurser", icon: icons.check },
+  { key: "teori", label: "Teori", icon: icons.screen },
   { key: "qr", label: "QR-kode", icon: icons.scan },
   { key: "mere", label: "Mere", icon: icons.user },
 ];

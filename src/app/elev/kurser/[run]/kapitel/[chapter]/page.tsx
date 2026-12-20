@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { requireRole } from "@/core/auth/session";
 import { loadStudentChapter, loadStudentCourses } from "@/modules/kurser/student-data";
 import { ChapterReader } from "@/modules/kurser/ui/chapter-reader";
-import { CourseScreen } from "@/modules/kurser/ui/student-screen";
+import { CourseScreen } from "@/core/ui/student-screen";
 
 // Et kapitel side for side (?side=2). Sidste side markerer kapitlet som læst.
 export default async function StudentChapterPage({ params, searchParams }: PageProps<"/elev/kurser/[run]/kapitel/[chapter]">) {

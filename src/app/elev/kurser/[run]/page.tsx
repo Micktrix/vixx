@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { requireRole } from "@/core/auth/session";
 import { loadStudentCoursesWithImages } from "@/modules/kurser/student-data";
 import { StudentCourseView } from "@/modules/kurser/ui/student-courses";
-import { CourseScreen } from "@/modules/kurser/ui/student-screen";
+import { CourseScreen } from "@/core/ui/student-screen";
 
 export default async function StudentCoursePage({ params }: PageProps<"/elev/kurser/[run]">) {
   const { membership } = await requireRole(["student"]);

@@ -19,7 +19,7 @@ export function StudentShell({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-  const wide = pathname.startsWith("/elev/kurser") || !show.includes("kalender");
+  const wide = pathname.startsWith("/elev/kurser") || pathname.startsWith("/elev/teori") || !show.includes("kalender");
   const logoImg = logo && (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={logo} alt={schoolName} className="h-7 max-w-[140px] object-contain" />

@@ -42,6 +42,7 @@ export async function saveCategory(_prev: ActionState, formData: FormData): Prom
     statements_max: whole(formData, "statementsMax"),
     time_minutes: whole(formData, "timeMinutes"),
     max_errors: whole(formData, "maxErrors"),
+    published: formData.get("published") === "on",
   };
   const { test_images, statements_min, statements_max, max_errors, time_minutes } = values;
   if (![test_images, statements_min, statements_max, max_errors].every((n) => Number.isInteger(n))) {

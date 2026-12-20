@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useActionState, useEffect, useRef, useTransition, type FormEvent, type ReactNode } from "react";
 import type { ActionState, FormAction } from "@/core/action-state";
 import { buttonClass, inputClass, primaryButtonClass } from "@/core/ui/styles";
 
@@ -29,6 +29,7 @@ export function ActionForm({
   className = "flex flex-col gap-3",
   children,
   id,
+  resetOnSuccess = false,
 }: {
   action: FormAction;
   submitLabel: string;
@@ -38,11 +39,16 @@ export function ActionForm({
   className?: string;
   children?: ReactNode;
   id?: string; // felter andre steder på siden kan høre til formularen med form="id" (fx flueben i en tabel)
+  resetOnSuccess?: boolean; // tøm felterne, når det lykkedes (fx "opret ny", så man kan skrive den næste)
 }) {
   const { state, onSubmit, pending } = useFormAction(action, confirmText);
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (resetOnSuccess && state && "message" in state) formRef.current?.reset();
+  }, [state, resetOnSuccess]);
 
   return (
-    <form id={id} onSubmit={onSubmit} className={className}>
+    <form ref={formRef} id={id} onSubmit={onSubmit} className={className}>
       {children}
       <div>
         <button type="submit" disabled={pending} className={primary ? primaryButtonClass : buttonClass}>

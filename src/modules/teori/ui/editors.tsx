@@ -29,7 +29,7 @@ export function Editors({ editors }: { editors: Editor[] }) {
       ) : (
         <p className="text-sm text-muted">Ingen redaktører endnu.</p>
       )}
-      <ActionForm action={addEditor} submitLabel="Tilføj redaktør" pendingLabel="Tilføjer …" primary={false} className="flex flex-wrap items-end gap-2">
+      <ActionForm action={addEditor} submitLabel="Tilføj redaktør" pendingLabel="Tilføjer …" primary={false} resetOnSuccess className="flex flex-wrap items-end gap-2">
         <Field label="Navn (hvis personen er ny)" className="min-w-[200px] flex-1">
           <input name="name" placeholder="Fx Jens Hansen" className={inputClass} />
         </Field>

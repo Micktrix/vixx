@@ -15,7 +15,7 @@ type Props = {
 export function TopicForm({ topic, parentId, defaultCategories = ["C"], submitLabel }: Props) {
   const chosen = topic?.categories ?? defaultCategories;
   return (
-    <ActionForm action={saveTopic} submitLabel={submitLabel} pendingLabel="Gemmer …" primary={!topic} className="flex flex-col gap-3">
+    <ActionForm action={saveTopic} submitLabel={submitLabel} pendingLabel="Gemmer …" primary={!topic} resetOnSuccess={!topic} className="flex flex-col gap-3">
       {topic && <input type="hidden" name="id" value={topic.id} />}
       {parentId && <input type="hidden" name="parentId" value={parentId} />}
       <div className="flex flex-wrap gap-2">

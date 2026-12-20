@@ -25,11 +25,16 @@ export function CategorySettings({ categories, canEdit }: { categories: TheoryCa
           <p className="text-sm">
             <b>Normal prøve:</b> {summary(c)}
           </p>
+          <p className="text-sm">{c.published ? <span className="font-bold text-ok">Vises for eleverne</span> : <span className="text-muted">Vises ikke for eleverne endnu</span>}</p>
           {canEdit && (
             <details>
               <summary className="cursor-pointer text-sm font-semibold text-muted">Ret prøven</summary>
               <ActionForm action={saveCategory} submitLabel="Gem prøven" pendingLabel="Gemmer …" primary={false} className="mt-2 flex flex-col gap-2">
                 <input type="hidden" name="code" value={c.code} />
+                <label className="flex items-center gap-2 text-sm font-bold">
+                  <input type="checkbox" name="published" defaultChecked={c.published} className="h-4 w-4" />
+                  Vises for eleverne (kørekortelever på {c.code === "CE" ? "C/E" : c.code})
+                </label>
                 <Field label="Antal billeder">
                   <input name="testImages" type="number" min={1} max={100} defaultValue={c.testImages} required className={num} />
                 </Field>

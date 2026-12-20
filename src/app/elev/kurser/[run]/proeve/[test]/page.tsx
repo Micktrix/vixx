@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { requireRole } from "@/core/auth/session";
 import { loadStudentCourses } from "@/modules/kurser/student-data";
 import { PracticeRunner } from "@/modules/kurser/ui/practice-runner";
-import { CourseScreen } from "@/modules/kurser/ui/student-screen";
+import { CourseScreen } from "@/core/ui/student-screen";
 
 // En øveprøve (selvtest). Låste prøver vises ikke; databasen afviser dem også.
 export default async function StudentPracticePage({ params }: PageProps<"/elev/kurser/[run]/proeve/[test]">) {

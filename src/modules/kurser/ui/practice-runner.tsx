@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { finishPractice, startPractice, type PracticeQuestion, type ReviewQuestion } from "@/modules/kurser/student-actions";
-import { ReadAloud } from "@/modules/kurser/ui/read-aloud";
+import { ReadAloud } from "@/core/ui/read-aloud";
 
 const LETTERS = ["A", "B", "C", "D"];
 const button = "rounded-full px-5 py-2.5 text-[15px] font-bold disabled:opacity-60";

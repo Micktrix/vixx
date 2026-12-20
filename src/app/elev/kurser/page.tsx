@@ -3,7 +3,7 @@ import { requireRole } from "@/core/auth/session";
 import { createClient } from "@/core/supabase/server";
 import { loadStudentCoursesWithImages } from "@/modules/kurser/student-data";
 import { StudentCourseList } from "@/modules/kurser/ui/student-courses";
-import { CourseScreen } from "@/modules/kurser/ui/student-screen";
+import { CourseScreen } from "@/core/ui/student-screen";
 
 // Elevens app → Mine kurser: de kurser, eleven er med på, og som ikke er meldt færdige.
 export default async function StudentCoursesPage() {

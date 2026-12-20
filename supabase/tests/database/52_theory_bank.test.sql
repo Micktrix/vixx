@@ -19,6 +19,9 @@ grant select on ids to authenticated;
 create temporary table scratch (k text primary key, v uuid);
 grant all on scratch to authenticated;
 
+-- Testen starter uden redaktører (alt rulles tilbage bagefter).
+delete from public.theory_editors;
+
 select is((select string_agg(code, ',' order by sort_order) from public.theory_categories), 'C,CE,D',
   'Kategorierne C, C/E og D findes fra start');
 
