@@ -11,6 +11,7 @@ const MODULE_TEXT = {
   vidensbank: "Skolens mapper og egne materialer.",
   quiz: "Quizzer til teoriholdene, live på storskærmen.",
   kurser: "Korte kurser med materiale og øveprøver. Ikke bygget endnu.",
+  teori: "Teoriundervisning og -prøver. Et tilvalg, som Vixx slår til.",
 } as const;
 
 // Indstillinger → Moduler og adgang (kun admin).

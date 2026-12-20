@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireArea } from "@/core/areas";
+import { requireModule } from "@/core/areas";
 import { ActionForm } from "@/core/ui/form";
 import { startClassSession } from "@/modules/teori/class-session-actions";
 import { classSessionHref, showLessonHref, STAFF_TEORI, STAFF_TEORI_RESULTATER } from "@/modules/teori/paths";
@@ -12,7 +12,7 @@ const card = "flex flex-col gap-3 rounded-[20px] bg-surface p-[18px] shadow-card
 
 // Lærerens teorilektioner: vælg kategori og vis en lektion side for side på storskærmen i teorilokalet.
 export default async function StaffTheoryPage({ searchParams }: PageProps<"/undervisning/teori">) {
-  const { membership } = await requireArea("undervisning");
+  const { membership } = await requireModule("teori");
   const [categories, classTests] = await Promise.all([loadStaffLessons(membership.schoolId), loadStaffClassTests(membership.schoolId)]);
   const sp = await searchParams;
   const current = categories.find((c) => c.code === sp.kategori) ?? categories[0];

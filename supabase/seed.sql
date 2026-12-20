@@ -341,3 +341,6 @@ values ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-0000000
 insert into public.training_unlocks (school_id, run_id, test_id, unlocked_by, unlocked_by_name)
 values ('00000000-0000-4000-a000-000000000001', '00000000-0000-4000-f200-000000000011', '00000000-0000-4000-f200-000000000031',
         '00000000-0000-4000-a100-000000000011', 'Lars Jensen');
+
+-- Teori er slået til på testskolen (tilvalg, trin E12 e).
+insert into public.school_addons (school_id, addon) values ('00000000-0000-4000-a000-000000000001', 'teori') on conflict do nothing;

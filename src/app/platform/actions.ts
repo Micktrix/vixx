@@ -136,3 +136,16 @@ export async function joinSchool(formData: FormData) {
   revalidatePath("/", "layout");
   await openAs(schoolId);
 }
+
+// Teori som tilvalg pr. skole (trin E12 e): kun platformejeren slår til og fra (RLS). Står i ændringsloggen.
+export async function setTheoryAddon(formData: FormData) {
+  await requirePlatformOwner();
+  const schoolId = String(formData.get("schoolId") ?? "");
+  const supabase = await createClient();
+  if (formData.get("on") === "1") {
+    await supabase.from("school_addons").upsert({ school_id: schoolId, addon: "teori" }, { ignoreDuplicates: true });
+  } else {
+    await supabase.from("school_addons").delete().eq("school_id", schoolId).eq("addon", "teori");
+  }
+  revalidatePath("/platform");
+}

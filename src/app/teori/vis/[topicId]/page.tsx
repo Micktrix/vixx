@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { requireRole } from "@/core/auth/session";
+import { requireModule } from "@/core/areas";
 import { STAFF_TEORI } from "@/modules/teori/paths";
 import { loadStaffLesson } from "@/modules/teori/staff-data";
 import { LessonShow } from "@/modules/teori/ui/lesson-show";
@@ -8,7 +8,7 @@ export const metadata = { title: "Teori på storskærm · Vixx" };
 
 // En teorilektion på storskærmen i teorilokalet (fuld skærm, uden menu). Funktionen tjekker adgangen.
 export default async function LessonShowPage({ params, searchParams }: PageProps<"/teori/vis/[topicId]">) {
-  const { membership } = await requireRole(["admin", "office"]);
+  const { membership } = await requireModule("teori");
   const { topicId } = await params;
   const sp = await searchParams;
   const category = typeof sp.kategori === "string" ? sp.kategori : "C";

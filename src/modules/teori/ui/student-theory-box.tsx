@@ -9,10 +9,21 @@ import { attemptTitle } from "@/modules/teori/ui/student-theory";
 const errorsText = (n: number) => (n === 1 ? "1 fejl" : `${n} fejl`);
 
 // Teori på elevens side (trin E12 d): tallene, de seneste prøver (kan åbnes læs-kun) og svære emner.
-export function StudentTheoryBox({ summary, attempts, weak }: { summary: TheorySummary | undefined; attempts: StaffAttemptRow[]; weak: WeakTopic[] }) {
+export function StudentTheoryBox({
+  summary,
+  attempts,
+  weak,
+  access,
+}: {
+  summary: TheorySummary | undefined;
+  attempts: StaffAttemptRow[];
+  weak: WeakTopic[];
+  access?: React.ReactNode; // kontorets valg af teorikategori (elever uden C-, C/E- eller D-forløb)
+}) {
   if (!summary) {
     return (
       <Box title="Teori" hint="Ingen afleverede teoriprøver" collapsible>
+        {access}
         <p className="text-sm text-muted">Eleven har ikke afleveret en teoriprøve i Vixx endnu.</p>
       </Box>
     );
@@ -24,6 +35,7 @@ export function StudentTheoryBox({ summary, attempts, weak }: { summary: TheoryS
   return (
     <Box title="Teori" hint={hint} collapsible>
       <div className="flex flex-col gap-4" data-testid="student-theory-box">
+        {access}
         <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <Stat label="Normalprøver" value={`${summary.normal}`} sub={summary.normal ? `${summary.normalPassed} bestået` : undefined} />
           <Stat

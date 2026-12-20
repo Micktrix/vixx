@@ -21,16 +21,22 @@ export type Access = {
 // Brugerens adgang på skolen. Køres højst én gang pr. forespørgsel.
 export const loadAccess = cache(async (schoolId: string, userId: string): Promise<Access> => {
   const supabase = await createClient();
-  const [drift, undervisning, { data: modules }, { data: pref }] = await Promise.all([
+  const [drift, undervisning, { data: modules }, { data: pref }, { data: addons }] = await Promise.all([
     supabase.rpc("area_allowed", { p_school: schoolId, p_area: "drift" }),
     supabase.rpc("area_allowed", { p_school: schoolId, p_area: "undervisning" }),
     supabase.from("school_modules").select("module, enabled").eq("school_id", schoolId),
     supabase.from("member_preferences").select("last_area").eq("school_id", schoolId).eq("user_id", userId).maybeSingle(),
+    supabase.from("school_addons").select("addon").eq("school_id", schoolId),
   ]);
   const off = new Set((modules ?? []).filter((m) => !m.enabled).map((m) => m.module));
   return {
     areas: { drift: drift.data !== false, undervisning: undervisning.data !== false },
-    modules: { vidensbank: !off.has("vidensbank"), quiz: !off.has("quiz"), kurser: !off.has("kurser") },
+    modules: {
+      vidensbank: !off.has("vidensbank"),
+      quiz: !off.has("quiz"),
+      kurser: !off.has("kurser"),
+      teori: (addons ?? []).some((a) => a.addon === "teori"), // tilvalg (Platform)
+    },
     lastArea: pref?.last_area === "undervisning" ? "undervisning" : "drift",
   };
 });

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import QRCode from "qrcode";
-import { requireRole } from "@/core/auth/session";
+import { requireModule } from "@/core/areas";
 import { siteOrigin } from "@/core/site-url";
 import { STAFF_TEORI, STUDENT_KLASSE } from "@/modules/teori/paths";
 import { loadClassSession } from "@/modules/teori/staff-data";
@@ -10,7 +10,7 @@ export const metadata = { title: "Klasseprøve på storskærm · Vixx" };
 
 // En klasseprøve på storskærmen: kode og antal under prøven, bagefter gennemgangen. Funktionen tjekker adgangen.
 export default async function ClassSessionPage({ params }: PageProps<"/teori/klasse/[session]">) {
-  const { membership } = await requireRole(["admin", "office"]);
+  const { membership } = await requireModule("teori");
   const { session: id } = await params;
   const session = await loadClassSession(membership.schoolId, id);
   if (!session || session.status === "closed") notFound();

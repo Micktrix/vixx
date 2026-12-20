@@ -575,6 +575,12 @@ Bus 1.5, 1.6, 2.3, 3.8, 3.9; "Repetition" er ikke et emne). Kun Undervisning; EU
 lektionerne for sit EU-forløb (også 3 uger), når kategorien vises for eleverne. Et emne er enten kørekort eller EU,
 og de har hver sine numre.
 
+**Tilvalg og adgang (trin e, Michael, 20. dec. 2026):** kun platformejeren slår teori til og fra pr. skole under
+Platform (`school_addons`, fra som standard; står i ændringsloggen). Uden tilvalget har hverken elever eller personale
+teori (menuen, storskærmen, klasseprøverne og boksen på elevens side forsvinder). Med tilvalget får elever på C, C/E og
+D samt EU-elever adgang automatisk, og kontoret kan på elevens side give en elev uden C-, C/E- eller D-forløb en
+teorikategori (`students.theory_category`), som gælder, til forløbet afsluttes.
+
 **Lærerens resultater (beslutninger 20. dec. 2026, Michael, 3 spørgsmål; trin d).**
 1. **Placering:** en boks "Teori" på elevens side (antal prøver, seneste og bedste normalprøve, svære emner) og en
    holdoversigt under Undervisning → Teori (tabel, filter pr. hold).

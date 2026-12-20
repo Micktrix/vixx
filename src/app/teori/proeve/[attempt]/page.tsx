@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { requireRole } from "@/core/auth/session";
+import { requireModule } from "@/core/areas";
 import { formatDate } from "@/core/dates";
 import { dkDay, loadStaffAttempt } from "@/modules/teori/results-data";
 import { attemptTitle } from "@/modules/teori/ui/student-theory";
@@ -11,7 +11,7 @@ export const metadata = { title: "Teoriprøve · Vixx" };
 
 // En elevs afleverede teoriprøve læs-kun for skolens personale (trin E12 d). Funktionen tjekker adgangen.
 export default async function StaffAttemptPage({ params }: PageProps<"/teori/proeve/[attempt]">) {
-  const { membership } = await requireRole(["admin", "office"]);
+  const { membership } = await requireModule("teori");
   const { attempt: id } = await params;
   const attempt = await loadStaffAttempt(membership.schoolId, id);
   if (!attempt) notFound();

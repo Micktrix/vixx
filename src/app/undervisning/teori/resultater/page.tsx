@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireArea } from "@/core/areas";
+import { requireModule } from "@/core/areas";
 import { formatDate } from "@/core/dates";
 import { Pill } from "@/core/ui/pill";
 import { inputClass } from "@/core/ui/styles";
@@ -15,7 +15,7 @@ const THEORY_CATEGORIES = ["C", "CE", "D"];
 // Holdoversigt over elevernes teoriprøver (trin E12 d). Måler kun eleverne. Kun aktive elever på C, C/E og D,
 // eller med afleverede prøver.
 export default async function TheoryResultsPage({ searchParams }: PageProps<"/undervisning/teori/resultater">) {
-  const { membership } = await requireArea("undervisning");
+  const { membership } = await requireModule("teori");
   const supabase = await createClient();
   const [results, { data: teams }, { data: students }, { data: courses }] = await Promise.all([
     loadTheoryResults(membership.schoolId),

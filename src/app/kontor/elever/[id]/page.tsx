@@ -32,6 +32,7 @@ import { PlanTeachersBox } from "../plan-teachers";
 import { StudentFields } from "../student-fields";
 import { loadStudentTheoryResults, loadTheoryResults } from "@/modules/teori/results-data";
 import { StudentTheoryBox } from "@/modules/teori/ui/student-theory-box";
+import { TheoryCategoryForm } from "@/modules/teori/ui/theory-category-form";
 
 // Én elev: modulplanen med hvad der er gennemført, og elevens oplysninger.
 export default async function StudentPage({ params }: PageProps<"/kontor/elever/[id]">) {
@@ -42,13 +43,17 @@ export default async function StudentPage({ params }: PageProps<"/kontor/elever/
     loadStudents(membership.schoolId),
     supabase.from("services").select("id, name").eq("school_id", membership.schoolId).eq("active", true).order("sort_order").order("name"),
     supabase.from("instructors").select("id, active_until, school_members(active, profiles(full_name))").eq("school_id", membership.schoolId),
-    supabase.from("students").select("can_request, student_instructors(instructor_id)").eq("id", id).maybeSingle(),
+    supabase.from("students").select("can_request, theory_category, student_instructors(instructor_id)").eq("id", id).maybeSingle(),
     supabase.from("plan_teachers").select("instructor_id").eq("student_id", id),
     supabase.from("student_appointments").select("id, kind, on_date, at_time, address, status, created_at").eq("student_id", id),
   ]);
   const student = students.find((s) => s.id === id);
   if (!student) notFound();
-  const [theorySummaries, theory] = await Promise.all([loadTheoryResults(membership.schoolId), loadStudentTheoryResults(membership.schoolId, student.id)]);
+  const [theorySummaries, theory, { data: theoryAddon }] = await Promise.all([
+    loadTheoryResults(membership.schoolId),
+    loadStudentTheoryResults(membership.schoolId, student.id),
+    supabase.from("school_addons").select("addon").eq("school_id", membership.schoolId).eq("addon", "teori").maybeSingle(),
+  ]);
   const course = courses.find((c) => c.id === student.courseId);
   const team = teams.find((t) => t.id === student.teamId);
   const p = progress(student, course);
@@ -211,8 +216,18 @@ export default async function StudentPage({ params }: PageProps<"/kontor/elever/
 
       {student.euCourseId && <EuBox studentId={student.id} courseId={student.euCourseId} canSign={membership.teaches} />}
 
-      {(theorySummaries.has(student.id) || ["C", "CE", "D"].includes(course?.category ?? "")) && (
-        <StudentTheoryBox summary={theorySummaries.get(student.id)} attempts={theory.attempts} weak={theory.weak} />
+      {/* Teori er et tilvalg (Platform). Elever på C, C/E og D har teori fra forløbet; andre kan få en kategori. */}
+      {theoryAddon && (
+        <StudentTheoryBox
+          summary={theorySummaries.get(student.id)}
+          attempts={theory.attempts}
+          weak={theory.weak}
+          access={
+            ["C", "CE", "D"].includes(course?.category ?? "") ? undefined : (
+              <TheoryCategoryForm studentId={student.id} category={(booking as { theory_category?: string | null } | null)?.theory_category ?? null} />
+            )
+          }
+        />
       )}
 
       {currentModule && student.active && (
