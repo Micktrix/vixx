@@ -48,6 +48,8 @@ const undervisning: NavSection[] = [
   { href: "/undervisning/kursister", label: "Kursister", icon: "user", module: "kurser" },
   { href: "/undervisning/materialer", label: "Materialer", icon: "list", module: "vidensbank" },
   { href: "/undervisning/quiz", label: "Quiz", icon: "check", module: "quiz" },
+  // Teorilektioner til storskærmen (trin E12 u3). Bliver et tilvalg pr. skole i trin (e).
+  { href: "/undervisning/teori", label: "Teori", icon: "screen" },
 ];
 
 export const navSections: Record<Area, NavSection[]> = { drift, undervisning };
