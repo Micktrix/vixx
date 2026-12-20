@@ -144,6 +144,7 @@ export async function updateImage(_prev: ActionState, formData: FormData): Promi
 export async function deleteImage(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const { supabase } = await editor();
   const { data, error } = await supabase.from("theory_images").delete().eq("id", text(formData, "id")).select("storage_path");
+  if (error?.code === "23503") return { error: "Billedet bruges i en klasseprøve. Tag det ud af prøven først." };
   if (error || !data?.length) return { error: "Billedet kunne ikke slettes. Prøv igen." };
   await createAdminClient().storage.from("theory").remove(data.map((d) => d.storage_path));
   refresh();
@@ -169,6 +170,7 @@ export async function saveStatement(_prev: ActionState, formData: FormData): Pro
     : await supabase
         .from("theory_statements")
         .insert({ ...values, topic_id: text(formData, "topicId"), image_id: text(formData, "imageId") || null });
+  if (error?.code === "23514") return { error: "Påstanden bruges i en klasseprøve og skal have en forklaring." };
   if (error) return { error: "Påstanden kunne ikke gemmes. Prøv igen." };
   refresh();
   return { message: id ? "Påstanden er gemt." : "Påstanden er gemt. Skriv den næste." };
@@ -177,6 +179,7 @@ export async function saveStatement(_prev: ActionState, formData: FormData): Pro
 export async function deleteStatement(_prev: ActionState, formData: FormData): Promise<ActionState> {
   const { supabase } = await editor();
   const { error } = await supabase.from("theory_statements").delete().eq("id", text(formData, "id"));
+  if (error?.code === "23503") return { error: "Påstanden bruges i en klasseprøve. Tag den ud af prøven først." };
   if (error) return { error: "Påstanden kunne ikke slettes. Prøv igen." };
   refresh();
   return { message: "Påstanden er slettet." };

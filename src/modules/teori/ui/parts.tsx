@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { signOut } from "@/core/auth/actions";
 import { LogoMark } from "@/core/ui/logo-mark";
-import { TEORI, TEORI_UNDERVISNING } from "@/modules/teori/paths";
+import { TEORI, TEORI_KLASSE, TEORI_UNDERVISNING } from "@/modules/teori/paths";
 import { categoryShort } from "@/modules/teori/topics";
 
 export const box = "flex flex-col gap-3 rounded-[20px] bg-surface shadow-card p-[18px]";
@@ -43,7 +43,7 @@ export function TheoryShell({
   sub?: string;
   title: string;
   back?: { href: string; label: string };
-  section?: "undervisning" | "proever"; // teoribankens to afsnit: faner øverst
+  section?: "undervisning" | "proever" | "klasse"; // teoribankens to afsnit: faner øverst
   children: ReactNode;
 }) {
   return (
@@ -88,6 +88,7 @@ export function TheoryShell({
             [
               ["undervisning", "Undervisning", TEORI_UNDERVISNING],
               ["proever", "Prøvebank", TEORI],
+              ["klasse", "Klasseprøver", TEORI_KLASSE],
             ] as const
           ).map(([key, label, href]) => (
             <Link

@@ -552,6 +552,19 @@ computeren som den rigtige: stort billede, påstande ved siden af, flag på spø
 sider (genbrug Kurser-redigeringen); (u2) elevens afsnit Undervisning med læsning og flueben; (u3) lærerens visning på
 storskærm. Derefter de øvrige trin (c)–(f).
 
+**Klasseprøver (beslutninger 20. dec. 2026, Michael, 5 spørgsmål; trin c).**
+1. **Opbygning:** Michael opretter de faste prøver (fx "Klasseprøve 1") pr. kategori og vælger selv billederne fra
+   Prøvebanken og hvilke påstande der hører til hvert billede. Kun påstande med forklaring kan vælges. Prøven er den
+   samme hver gang.
+2. **Deltag:** læreren starter prøven; storskærmen viser en kort kode og QR-kode som i Quiz.
+3. **Login:** kun skolens elever og kursister, der er logget ind. Resultatet gemmes på eleven og tæller med i svære
+   emner og lærerens resultater.
+4. **Forløb:** hver elev tager hele prøven i sit eget tempo som normalprøven (flag, oversigt, kategoriens tid).
+   Storskærmen viser kun "12 af 15 har afleveret". Læreren starter gennemgangen.
+5. **Gennemgang:** storskærmen viser spørgsmål for spørgsmål med rigtigt svar, forklaring og holdets svarfordeling uden
+   navne. Eleven ser sit eget resultat og sine egne svar på sin skærm.
+**Byggerækkefølge:** (c1) prøverne i Teoribanken; (c2) runden i klassen med kode, svar og gennemgang.
+
 **Oprindelig idé (27. nov. 2026):**
 Eleven logger ind og øver teoriprøven i Vixx. Bygger videre på quiz og vidensbank (E-quiz/materialer), som i dag
 ikke er åbne for elever.
