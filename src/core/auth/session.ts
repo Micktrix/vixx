@@ -26,6 +26,7 @@ export type CurrentUser = {
   mustChangePassword: boolean;
   memberships: Membership[];
   isPlatformOwner: boolean; // kan oprette og se alle skoler (/platform)
+  isTheoryEditor: boolean; // platformejer eller indholdsredaktør: skriver i teoribanken (/platform/teori)
 };
 
 export const SCHOOL_COOKIE = "vixx_school";
@@ -43,7 +44,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   const { data: active } = await supabase.rpc("session_is_active");
   if (!active) return null;
 
-  const [{ data: profile }, { data: members }, { data: owner }, { data: studentRows }] = await Promise.all([
+  const [{ data: profile }, { data: members }, { data: owner }, { data: studentRows }, { data: editor }] = await Promise.all([
     supabase.from("profiles").select("full_name, phone, must_change_password").eq("id", userId).single(),
     supabase
       .from("school_members")
@@ -52,6 +53,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
       .eq("active", true),
     supabase.from("platform_owners").select("user_id").eq("user_id", userId).maybeSingle(),
     supabase.from("students").select("school_id, schools(name, logo_path)").eq("user_id", userId).eq("active", true),
+    supabase.from("theory_editors").select("user_id").eq("user_id", userId).maybeSingle(),
   ]);
   if (!profile) return null;
 
@@ -88,6 +90,7 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
     mustChangePassword: profile.must_change_password,
     memberships,
     isPlatformOwner: !!owner,
+    isTheoryEditor: !!owner || !!editor,
   };
 });
 
@@ -130,7 +133,7 @@ export const isPhone = (userAgent: string) => /Mobi|Android|iPhone|iPod/i.test(u
 // Hvor en indlogget bruger skal hen lige nu.
 export async function homePath(user: CurrentUser): Promise<string> {
   if (user.mustChangePassword) return "/ny-kode";
-  if (user.memberships.length === 0) return user.isPlatformOwner ? "/platform" : "/ingen-skole";
+  if (user.memberships.length === 0) return user.isPlatformOwner ? "/platform" : user.isTheoryEditor ? "/platform/teori" : "/ingen-skole";
   const membership = await getActiveMembership(user);
   if (!membership) return "/vaelg-skole";
   return await homeFor(membership);
@@ -157,5 +160,14 @@ export async function requirePlatformOwner(): Promise<CurrentUser> {
   if (!user) redirect("/");
   if (user.mustChangePassword) redirect("/ny-kode");
   if (!user.isPlatformOwner) redirect(await homePath(user));
+  return user;
+}
+
+// Til teoribanken: kræver login, egen kode valgt og at brugeren er platformejer eller indholdsredaktør.
+export async function requireTheoryEditor(): Promise<CurrentUser> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/");
+  if (user.mustChangePassword) redirect("/ny-kode");
+  if (!user.isTheoryEditor) redirect(await homePath(user));
   return user;
 }

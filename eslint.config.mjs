@@ -11,7 +11,7 @@ const eslintConfig = defineConfig([
     files: ["src/core/**"],
     rules: { "no-restricted-imports": ["error", { patterns: [{ group: ["@/modules/*", "@/app/*"], message: "core må ikke afhænge af moduler eller sider." }] }] },
   },
-  ...["drift", "vidensbank", "quiz", "kurser"].map((name) => ({
+  ...["drift", "vidensbank", "quiz", "kurser", "teori"].map((name) => ({
     files: [`src/modules/${name}/**`],
     rules: {
       "no-restricted-imports": [

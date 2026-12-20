@@ -20,6 +20,7 @@ type Props = {
   isAdmin: boolean;
   badges: Record<string, number>; // antal der venter pr. menupunkt (slug)
   isPlatformOwner: boolean;
+  isTheoryEditor?: boolean;
   area: Area;
   areas: Record<Area, boolean>; // de områder, brugeren har adgang til
   modules: Record<ModuleName, boolean>; // moduler slået til på skolen
@@ -43,7 +44,7 @@ function Badge({ count }: { count: number }) {
 }
 
 // Computerens menu (Drift og Undervisning). Området vælges øverst; hvert område har sin egen menu.
-export function AppSidebar({ schoolName, schoolLogo, userName, canSwitchSchool, teaches, isAdmin, badges, isPlatformOwner, area, areas, modules }: Props) {
+export function AppSidebar({ schoolName, schoolLogo, userName, canSwitchSchool, teaches, isAdmin, badges, isPlatformOwner, isTheoryEditor, area, areas, modules }: Props) {
   const pathname = usePathname();
   const isCurrent = (s: NavSection) => (s.exact ? pathname === s.href : pathname === s.href || pathname.startsWith(`${s.href}/`));
   const visible = (s: NavSection) => (isAdmin || !s.adminOnly) && (!s.module || modules[s.module]);
@@ -123,6 +124,11 @@ export function AppSidebar({ schoolName, schoolLogo, userName, canSwitchSchool, 
           {isPlatformOwner && (
             <Link href="/platform" className="font-medium text-muted hover:text-ink">
               Platform (alle skoler)
+            </Link>
+          )}
+          {isTheoryEditor && (
+            <Link href="/platform/teori" className="font-medium text-muted hover:text-ink">
+              Teoribank
             </Link>
           )}
           {canSwitchSchool && (

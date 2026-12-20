@@ -499,7 +499,36 @@ Skal bygges samlet, fordi de deler e-mail og samtykke. Mails sendes via Resend (
   afmeld-link i hver mail, data gemmes kun så længe der er samtykke (ellers slettes som i dag ved afsluttet forløb).
   Står i skolens privatlivstekst; skolen bør få samtykketeksten tjekket (revisor/advokat).
 
-### Trin E12 – Teoritræning for elever (idé fra Michael 27. nov. 2026, IKKE bygget, ikke prioriteret)
+### Trin E12 – Teoritræning for elever (idé fra Michael 27. nov. 2026; beslutninger 20. dec. 2026, IKKE bygget)
+
+**Beslutninger 20. dec. 2026 (Michael, 14 spørgsmål).** De går forud for teksten længere nede, hvor de er forskellige.
+1. **Billeder:** egne fotos til trafiksituationer (fra førersædet) og tegninger til skilte og afmærkninger.
+2. **Kategorier:** C først. Én **delt bank**: en påstand/et billede kan bruges i flere kategorier (C, C/E, D), så fælles
+   stof (fx køre-/hviletider) kun skrives én gang. D og C/E kommer bagefter.
+3. **Emner:** følger Færdselsstyrelsens undervisningsplans afsnit, med underemner (fx Vigepligt → Højresving).
+4. **Spørgsmål:** kun ja/nej-påstande. De fleste hører til et billede, men en påstand kan stå uden billede.
+5. **Forklaring:** feltet findes på alle påstande og er valgfrit; kræves i klasseprøverne. Vises i gennemgangen efter prøven.
+6. **Normal prøve:** som den rigtige; Michael indstiller pr. kategori antal billeder, påstande pr. billede (2–4), tid og
+   max fejl. Emneprøver er kortere og uden tid. Ny tilfældig prøve hver gang.
+7. **Klasseprøver:** 10–15 FASTE prøver. Eleverne svarer selv på egen computer/telefon; bagefter viser storskærmen prøven
+   spørgsmål for spørgsmål med rigtigt svar, forklaring og holdets svarfordeling, uden navne.
+8. **Adgang:** kørekortelever på et C-forløb (senere D, C/E) får adgang automatisk, når skolen har teori slået til, og
+   indtil forløbet afsluttes. Kontoret kan give en kursist adgang manuelt.
+9. **Skærm:** virker på begge; tegnet til computeren først (som kurserne), men brugbar på telefonen.
+10. **Resultater:** underviseren ser pr. elev antal prøver, seneste/bedste resultat og svage emner. Måler kun eleverne.
+11. **Sprog:** kun dansk, men datamodellen forberedes til oversættelser pr. påstand.
+12. **Skribenter:** banken er platformens (ikke skolens). Kun platformejeren (Michael) og en ny rolle
+    **"Indholdsredaktør"** (gives af Michael til én/få personer) skriver i den. Redaktøren ser ingen skoledata.
+13. **Salg:** tilvalg (modul) pr. skole, slås til under Platform; gratis for piloten. Ingen betaling i Vixx endnu.
+14. **Oplæsning:** browserens indbyggede stemme (Læs højt) til at starte, men forberedt til en naturlig dansk stemme
+   (lydfil laves én gang ved gem, fx Azure/Google i EU; kun bankens tekst sendes, ingen elevdata).
+
+**Byggerækkefølge (forslag):** (a) teoribanken: Michaels redigeringsværktøj under Platform med kategorier, emner,
+masse-upload af billeder og hurtig indtastning af påstande (J/N + forklaring), plus rollen Indholdsredaktør, så
+indholdet kan fyldes på, mens resten bygges; (b) elevens normal- og emneprøver med gennemgang; (c) faste klasseprøver
+og storskærmsgennemgang; (d) underviserens resultater pr. elev; (e) tilvalg pr. skole og adgang; (f) naturlig stemme.
+
+**Oprindelig idé (27. nov. 2026):**
 Eleven logger ind og øver teoriprøven i Vixx. Bygger videre på quiz og vidensbank (E-quiz/materialer), som i dag
 ikke er åbne for elever.
 

@@ -19,6 +19,7 @@ export default async function TeachingLayout({ children }: LayoutProps<"/undervi
         isAdmin={membership.role === "admin"}
         badges={{}}
         isPlatformOwner={user.isPlatformOwner}
+        isTheoryEditor={user.isTheoryEditor}
       />
       <main className="flex w-full max-w-[1240px] min-w-0 flex-col gap-[18px] px-[clamp(16px,4vw,44px)] pt-8 pb-12">
         {children}
