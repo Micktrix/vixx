@@ -43,3 +43,9 @@ export async function finishTheory(attemptId: string): Promise<{ error?: string 
   revalidatePath(STUDENT_TEORI, "layout");
   return {};
 }
+
+export async function markLessonRead(lessonId: string): Promise<void> {
+  const { schoolId, supabase } = await student();
+  await supabase.rpc("student_theory_lesson_read", { p_school: schoolId, p_lesson: lessonId });
+  revalidatePath(STUDENT_TEORI, "layout");
+}

@@ -13,7 +13,7 @@ const when = (iso: string) =>
     .format(new Date(iso))
     .replace(/^./, (c) => c.toUpperCase());
 
-function StartButton({ topicId, label, primary = true }: { topicId?: string; label: string; primary?: boolean }) {
+export function StartButton({ topicId, label, primary = true }: { topicId?: string; label: string; primary?: boolean }) {
   return (
     <ActionForm action={startTheory} submitLabel={label} pendingLabel="Starter …" primary={primary} className="flex flex-col gap-1">
       {topicId && <input type="hidden" name="topicId" value={topicId} />}
@@ -21,7 +21,7 @@ function StartButton({ topicId, label, primary = true }: { topicId?: string; lab
   );
 }
 
-// Elevens teoriside: normalprøve, emneprøver, svære emner og seneste resultater.
+// Elevens prøver: normalprøve, emneprøver, svære emner og seneste resultater.
 export function StudentTheoryView({ theory }: { theory: StudentTheory }) {
   const { category, attempts, weak } = theory;
   const open = attempts.find((a) => !a.finishedAt);

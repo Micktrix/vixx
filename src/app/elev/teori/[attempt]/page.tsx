@@ -17,7 +17,7 @@ export default async function TheoryAttemptPage({ params }: PageProps<"/elev/teo
   if (!attempt) notFound();
   const title = attempt.kind === "normal" ? "Normalprøve" : `Emneprøve · ${attempt.topicTitle ?? ""}`;
   return (
-    <CourseScreen back={{ href: STUDENT_TEORI, label: "Tilbage til teori" }} title={title} sub={attempt.finishedAt ? "Gennemgang" : "Teoriprøve"}>
+    <CourseScreen back={{ href: `${STUDENT_TEORI}?vis=proever`, label: "Tilbage til prøver" }} title={title} sub={attempt.finishedAt ? "Gennemgang" : "Teoriprøve"}>
       {attempt.finishedAt ? (
         <>
           <TheoryReview attempt={attempt} />

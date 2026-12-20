@@ -100,3 +100,44 @@ export async function loadAttempt(schoolId: string, attemptId: string): Promise<
     cards,
   };
 }
+
+// Undervisning (trin E12 u2): de udgivne lektioner i elevens kategori.
+export type StudentLessonInfo = { topicId: string; lessonId: string; pages: number; read: boolean };
+
+export async function loadStudentLessons(schoolId: string): Promise<Map<string, StudentLessonInfo>> {
+  const supabase = await createClient();
+  const { data } = await supabase.rpc("student_theory_lessons", { p_school: schoolId });
+  const map = new Map<string, StudentLessonInfo>();
+  for (const l of (data ?? []) as { topic_id: string; lesson_id: string; pages: number; read: boolean }[]) {
+    map.set(l.topic_id, { topicId: l.topic_id, lessonId: l.lesson_id, pages: l.pages, read: l.read });
+  }
+  return map;
+}
+
+export type StudentLessonPage = { id: string; heading: string; body: string; imageUrl: string | null; videoId: string | null };
+export type StudentLesson = { lessonId: string; topicId: string; number: string | null; title: string; read: boolean; pages: StudentLessonPage[] };
+
+export async function loadStudentLesson(schoolId: string, topicId: string): Promise<StudentLesson | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc("student_theory_lesson", { p_school: schoolId, p_topic: topicId });
+  if (error || !data) return null;
+  const r = data as {
+    lesson_id: string; topic_id: string; number: string | null; title: string; read: boolean;
+    pages: { id: string; heading: string; body: string; image_path: string | null; video_id: string | null }[];
+  };
+  // Funktionen har tjekket adgangen; først nu laves links til billederne.
+  const paths = r.pages.map((p) => p.image_path).filter((p): p is string => !!p);
+  const urls = new Map<string, string>();
+  if (paths.length) {
+    const { data: signed } = await createAdminClient().storage.from("theory").createSignedUrls(paths, 3 * 3600);
+    for (const s of signed ?? []) if (s.path && s.signedUrl) urls.set(s.path, s.signedUrl);
+  }
+  return {
+    lessonId: r.lesson_id,
+    topicId: r.topic_id,
+    number: r.number,
+    title: r.title,
+    read: r.read,
+    pages: r.pages.map((p) => ({ id: p.id, heading: p.heading, body: p.body, imageUrl: p.image_path ? (urls.get(p.image_path) ?? null) : null, videoId: p.video_id })),
+  };
+}
