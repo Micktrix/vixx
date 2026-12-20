@@ -141,3 +141,12 @@ export async function loadStudentLesson(schoolId: string, topicId: string): Prom
     pages: r.pages.map((p) => ({ id: p.id, heading: p.heading, body: p.body, imageUrl: p.image_path ? (urls.get(p.image_path) ?? null) : null, videoId: p.video_id })),
   };
 }
+
+// Modulerne i elevens kørekortforløb (RLS: eleven ser kun sit eget forløb), til undervisningen pr. modul.
+export type StudentModule = { number: number; name: string; topics: string };
+
+export async function loadStudentModules(category: string): Promise<StudentModule[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("course_modules").select("number, name, topics, courses!inner(category_code)").eq("courses.category_code", category).order("number");
+  return (data ?? []).map((m) => ({ number: m.number, name: m.name, topics: m.topics ?? "" }));
+}

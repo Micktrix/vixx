@@ -80,6 +80,7 @@ export async function saveTopic(_prev: ActionState, formData: FormData): Promise
   const { data, error } = id
     ? await supabase.from("theory_topics").update(values).eq("id", id).select("id").single()
     : await supabase.from("theory_topics").insert({ ...values, parent_id: parentId }).select("id").single();
+  if (error?.code === "23505") return { error: "Nummeret findes allerede. Vælg et andet." };
   if (error || !data) return { error: "Emnet kunne ikke gemmes. Prøv igen." };
   refresh();
   return { message: id ? "Emnet er gemt." : `${number ? `${number} ` : ""}${title} er oprettet.` };

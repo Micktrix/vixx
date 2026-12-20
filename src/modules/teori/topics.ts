@@ -27,3 +27,24 @@ export function topicTree<T extends TopicBase>(topics: T[]): (T & { children: T[
 
 export const CATEGORY_CODES = ["C", "CE", "D"] as const;
 export const categoryShort = (code: string) => (code === "CE" ? "C/E" : code);
+
+// Numrene i en modulplans emnetekst ("Afsnit 7 (uddrag) – …", "7.13 Højresving …*").
+export function planNumbers(text: string): string[] {
+  return text
+    .split("\n")
+    .map((l) => l.trim().match(/^(?:Afsnit\s+)?(\d+(?:\.\d+)*)\b/)?.[1])
+    .filter((n): n is string => !!n);
+}
+
+// Modulet, et afsnit hører til: det første modul, der nævner nummeret, ellers det første, der nævner et overafsnit.
+export function moduleOf(number: string | null, modules: { number: number; topics: string }[]): number | null {
+  if (!number) return null;
+  const lists = modules.map((m) => ({ number: m.number, nums: planNumbers(m.topics) }));
+  const parts = number.split(".");
+  for (let n = parts.length; n >= 1; n--) {
+    const key = parts.slice(0, n).join(".");
+    const hit = lists.find((m) => m.nums.includes(key));
+    if (hit) return hit.number;
+  }
+  return null;
+}

@@ -43,11 +43,11 @@ select is((select count(*)::int from public.theory_topics), 0, 'Eleven ser ikke 
 -- ---------------------------------------------------------------------------
 select pg_temp.login((select owner::text from ids));
 select lives_ok($$
-  with t as (insert into public.theory_topics (number, title, categories) values ('3', 'Vigepligt', '{C,CE,D}') returning id)
+  with t as (insert into public.theory_topics (number, title, categories) values ('93', 'Vigepligt', '{C,CE,D}') returning id)
   insert into scratch select 'main', id from t
 $$, 'Platformejeren opretter et emne');
 select lives_ok($$
-  with t as (insert into public.theory_topics (parent_id, number, title) select v, '3.2', 'Højresving' from scratch where k = 'main' returning id)
+  with t as (insert into public.theory_topics (parent_id, number, title) select v, '93.2', 'Højresving' from scratch where k = 'main' returning id)
   insert into scratch select 'sub', id from t
 $$, 'Platformejeren opretter et underemne');
 select throws_ok($$insert into public.theory_topics (parent_id, title) select v, 'For dybt' from scratch where k = 'sub'$$,

@@ -565,6 +565,13 @@ storskærm. Derefter de øvrige trin (c)–(f).
    navne. Eleven ser sit eget resultat og sine egne svar på sin skærm.
 **Byggerækkefølge:** (c1) prøverne i Teoribanken; (c2) runden i klassen med kode, svar og gennemgang.
 
+**Emner = undervisningsplanen (beslutninger 20. dec. 2026, Michael, 2 spørgsmål).** Teoribankens emner er
+Færdselsstyrelsens undervisningsplans afsnit 0–10 med de underafsnit, modulplanerne for C, C/E og D nævner (oprettet
+af en migration). Én liste til både Undervisning og Prøvebank; redaktørerne kan tilføje flere underafsnit, og et
+nummer findes kun én gang. Det hidtidige indhold var testdata og blev slettet. Elevens Undervisning vises pr. modul
+efter elevens modulplan (det første modul, der nævner afsnittet; ellers overafsnittet). Næste: EU-stof som egen
+kategori i Undervisning (emner fra EU-planerne); EU-prøverne bliver i Kurser.
+
 **Lærerens resultater (beslutninger 20. dec. 2026, Michael, 3 spørgsmål; trin d).**
 1. **Placering:** en boks "Teori" på elevens side (antal prøver, seneste og bedste normalprøve, svære emner) og en
    holdoversigt under Undervisning → Teori (tabel, filter pr. hold).

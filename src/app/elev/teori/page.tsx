@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { requireRole } from "@/core/auth/session";
 import { CourseScreen } from "@/core/ui/student-screen";
 import { STUDENT_TEORI } from "@/modules/teori/paths";
-import { loadStudentLessons, loadStudentTheory } from "@/modules/teori/student-data";
+import { loadStudentLessons, loadStudentModules, loadStudentTheory } from "@/modules/teori/student-data";
 import { ClassJoinForm } from "@/modules/teori/ui/class-join";
 import { StudentLessonsView } from "@/modules/teori/ui/student-lessons";
 import { StudentTheoryView } from "@/modules/teori/ui/student-theory";
@@ -15,6 +15,7 @@ export default async function StudentTheoryPage({ searchParams }: PageProps<"/el
   const { membership } = await requireRole(["student"]);
   const [theory, lessons] = await Promise.all([loadStudentTheory(membership.schoolId), loadStudentLessons(membership.schoolId)]);
   if (!theory) notFound();
+  const modules = await loadStudentModules(theory.category.code);
   const sp = await searchParams;
   const view = sp.vis === "proever" || sp.vis === "undervisning" ? sp.vis : lessons.size ? "undervisning" : "proever";
 
@@ -38,7 +39,7 @@ export default async function StudentTheoryPage({ searchParams }: PageProps<"/el
         ))}
       </nav>
       {view === "undervisning" ? (
-        <StudentLessonsView theory={theory} lessons={lessons} />
+        <StudentLessonsView theory={theory} lessons={lessons} modules={modules} />
       ) : (
         <>
           <ClassJoinForm compact />

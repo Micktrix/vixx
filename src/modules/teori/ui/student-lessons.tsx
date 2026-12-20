@@ -1,7 +1,7 @@
 import Link from "next/link";
-import type { StudentLessonInfo, StudentTheory } from "@/modules/teori/student-data";
+import type { StudentLessonInfo, StudentModule, StudentTheory } from "@/modules/teori/student-data";
 import { studentLessonHref } from "@/modules/teori/paths";
-import { topicLabel, topicTree } from "@/modules/teori/topics";
+import { moduleOf, topicLabel, topicTree } from "@/modules/teori/topics";
 import { StartButton } from "@/modules/teori/ui/student-theory";
 
 const card = "flex flex-col gap-3 rounded-[20px] bg-surface p-[18px] shadow-card";
@@ -42,8 +42,9 @@ function Row({ title, lesson, questions, topicId, sub = false }: { title: string
   );
 }
 
-// Elevens undervisning: emnerne med lektioner i Færdselsstyrelsens rækkefølge. Fri rækkefølge, flueben ved læste.
-export function StudentLessonsView({ theory, lessons }: { theory: StudentTheory; lessons: Map<string, StudentLessonInfo> }) {
+// Elevens undervisning: afsnittene med lektioner, grupperet efter modulerne i elevens modulplan (afsnittene står i
+// planen), ellers i undervisningsplanens rækkefølge. Fri rækkefølge, flueben ved læste.
+export function StudentLessonsView({ theory, lessons, modules = [] }: { theory: StudentTheory; lessons: Map<string, StudentLessonInfo>; modules?: StudentModule[] }) {
   const tree = topicTree(theory.topics).filter((t) => lessons.has(t.id) || t.children.some((c) => lessons.has(c.id)));
   const ordered = tree.flatMap((t) => [t, ...t.children]).filter((t) => lessons.has(t.id));
   const read = ordered.filter((t) => lessons.get(t.id)?.read).length;
@@ -78,6 +79,9 @@ export function StudentLessonsView({ theory, lessons }: { theory: StudentTheory;
         </div>
       </section>
 
+      {modules.length > 0 ? (
+        <ModuleSections modules={modules} topics={ordered} tree={tree} lessons={lessons} />
+      ) : (
       <section className={card}>
         <h2 className="text-lg font-bold">Emner</h2>
         <ul className="flex flex-col" data-testid="lesson-topics">
@@ -99,6 +103,52 @@ export function StudentLessonsView({ theory, lessons }: { theory: StudentTheory;
           ))}
         </ul>
       </section>
+      )}
     </div>
+  );
+}
+
+type TopicRow = StudentTheory["topics"][number] & { id: string; number: string | null; title: string; questions: number };
+
+// Én boks pr. modul med modulets afsnit. Afsnit uden for planen samles til sidst.
+function ModuleSections({
+  modules,
+  topics,
+  tree,
+  lessons,
+}: {
+  modules: StudentModule[];
+  topics: TopicRow[];
+  tree: (TopicRow & { children: TopicRow[] })[];
+  lessons: Map<string, StudentLessonInfo>;
+}) {
+  const questions = (t: TopicRow) => t.questions + (tree.find((x) => x.id === t.id)?.children.reduce((n, c) => n + c.questions, 0) ?? 0);
+  const groups = [...modules.map((m) => ({ key: `m${m.number}`, title: `Modul ${m.number}`, sub: m.name, number: m.number as number | null })), { key: "rest", title: "Øvrige emner", sub: "", number: null }]
+    .map((g) => ({ ...g, topics: topics.filter((t) => moduleOf(t.number, modules) === g.number) }))
+    .filter((g) => g.topics.length > 0);
+  return (
+    <>
+      {groups.map((g) => {
+        const read = g.topics.filter((t) => lessons.get(t.id)?.read).length;
+        return (
+          <section key={g.key} className={card} data-testid="lesson-module">
+            <div className="flex flex-wrap items-baseline gap-2">
+              <h2 className="text-lg font-bold">{g.title}</h2>
+              {g.sub && g.sub !== g.title && <span className="text-sm text-muted">{g.sub}</span>}
+              <span className="ml-auto text-sm text-muted">
+                {read} af {g.topics.length} læst
+              </span>
+            </div>
+            <ul className="flex flex-col">
+              {g.topics.map((t) => (
+                <li key={t.id} className="border-b border-line py-3 last:border-b-0">
+                  <Row title={topicLabel(t)} lesson={lessons.get(t.id)} questions={questions(t)} topicId={t.id} sub={!!t.parentId} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+    </>
   );
 }
