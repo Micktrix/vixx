@@ -57,25 +57,7 @@ export function StudentTheoryView({ theory }: { theory: StudentTheory }) {
         </div>
       </section>
 
-      {weak.length > 0 && (
-        <section className={card}>
-          <h2 className="text-lg font-bold">Det, du har sværest ved</h2>
-          <ul className="flex flex-col">
-            {weak.slice(0, 5).map((w) => (
-              <li key={w.topicId} className="flex flex-wrap items-center gap-3 border-b border-line py-2.5 last:border-b-0">
-                <span className="min-w-0 flex-1">
-                  <b>{topicLabel(w)}</b>
-                  <span className="block text-sm text-muted">
-                    {w.wrong} {w.wrong === 1 ? "forkert" : "forkerte"} af {w.answered} svar
-                  </span>
-                </span>
-                <StartButton topicId={w.topicId} label="Øv emnet" primary={false} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
       <section className={card}>
         <div>
           <h2 className="text-lg font-bold">Øv et emne</h2>
@@ -113,6 +95,26 @@ export function StudentTheoryView({ theory }: { theory: StudentTheory }) {
         </ul>
       </section>
 
+        <div className="flex flex-col gap-4">
+      {weak.length > 0 && (
+        <section className={card}>
+          <h2 className="text-lg font-bold">Det, du har sværest ved</h2>
+          <ul className="flex flex-col">
+            {weak.slice(0, 5).map((w) => (
+              <li key={w.topicId} className="flex flex-wrap items-center gap-3 border-b border-line py-2.5 last:border-b-0">
+                <span className="min-w-0 flex-1">
+                  <b>{topicLabel(w)}</b>
+                  <span className="block text-sm text-muted">
+                    {w.wrong} {w.wrong === 1 ? "forkert" : "forkerte"} af {w.answered} svar
+                  </span>
+                </span>
+                <StartButton topicId={w.topicId} label="Øv emnet" primary={false} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {attempts.length > 0 && (
         <section className={card}>
           <h2 className="text-lg font-bold">Dine seneste prøver</h2>
@@ -143,6 +145,8 @@ export function StudentTheoryView({ theory }: { theory: StudentTheory }) {
           </ul>
         </section>
       )}
+        </div>
+      </div>
     </div>
   );
 }

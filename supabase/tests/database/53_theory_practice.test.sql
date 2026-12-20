@@ -4,7 +4,7 @@
 -- ser skolens prøver; prøven er en kopi, så rettelser i banken ikke ændrer den.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(20);
+select plan(23);
 
 create function pg_temp.login(p_user text) returns void language sql as $$
   select set_config('request.jwt.claims', json_build_object('sub', p_user, 'role', 'authenticated')::text, true);
@@ -66,10 +66,15 @@ select is((select count(*)::int from jsonb_array_elements(public.student_theory_
            where e ? 'correct' and e -> 'correct' <> 'null'::jsonb), 0, 'Det rigtige svar sendes ikke før aflevering');
 select is((select count(*)::int from public.theory_attempts), 0, 'Eleven kan ikke læse tabellerne direkte');
 
+select lives_ok($$select public.student_theory_flag((select school from ids), (select v from scratch where k = 'a1'), 2, true)$$, 'Eleven markerer et spørgsmål');
+select is(public.student_theory_attempt((select school from ids), (select v from scratch where k = 'a1')) -> 'flagged', '[2]'::jsonb, 'Flaget gemmes på prøven');
+
 -- Freja kan hverken se eller svare på Emils prøve.
 select pg_temp.login((select freja::text from ids));
 select throws_ok($$select public.student_theory_attempt((select school from ids), (select v from scratch where k = 'a1'))$$,
   '42501', null, 'En anden elev kan ikke se prøven');
+select throws_ok($$select public.student_theory_flag((select school from ids), (select v from scratch where k = 'a1'), 1, true)$$,
+  '42501', null, 'En anden elev kan ikke markere spørgsmål i prøven');
 select throws_ok($$select public.student_theory_answer((select school from ids),
   (select (e ->> 'id')::uuid from scratch, jsonb_array_elements(public.student_theory_attempt((select school from ids), v) -> 'items') e where k = 'a1' limit 1), true)$$,
   '42501', null, 'En anden elev kan ikke svare');

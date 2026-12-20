@@ -20,6 +20,8 @@ export function StudentShell({
 }) {
   const pathname = usePathname();
   const wide = pathname.startsWith("/elev/kurser") || pathname.startsWith("/elev/teori") || !show.includes("kalender");
+  // Teorien tages ved en computer som den rigtige prøve og får hele bredden.
+  const exam = pathname.startsWith("/elev/teori");
   const logoImg = logo && (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={logo} alt={schoolName} className="h-7 max-w-[140px] object-contain" />
@@ -53,7 +55,7 @@ export function StudentShell({
         </div>
       )}
       <div className="min-h-0 flex-1 overflow-auto">
-        <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col sm:py-4">{children}</div>
+        <div className={`mx-auto flex min-h-full w-full ${exam ? "max-w-[1280px]" : "max-w-3xl"} flex-col sm:py-4`}>{children}</div>
       </div>
       <div className="sm:hidden">
         <StudentNav show={show} />

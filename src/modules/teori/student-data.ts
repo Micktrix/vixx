@@ -54,6 +54,7 @@ export type Attempt = {
   errors: number | null;
   passed: boolean | null;
   maxErrors: number | null;
+  flagged: number[];
   cards: AttemptCard[];
 };
 
@@ -65,7 +66,7 @@ export async function loadAttempt(schoolId: string, attemptId: string): Promise<
   if (error || !data) return null;
   const r = data as {
     id: string; kind: "normal" | "topic"; topic_id: string | null; topic_title: string | null; deadline: string | null; now: string; questions: number;
-    finished_at: string | null; errors: number | null; passed: boolean | null; max_errors: number | null; items: RawItem[];
+    finished_at: string | null; errors: number | null; passed: boolean | null; max_errors: number | null; flagged: number[] | null; items: RawItem[];
   };
   // Funktionen har tjekket, at prøven er elevens; først nu laves links til billederne.
   const paths = [...new Set(r.items.map((i) => i.image_path).filter((p): p is string => !!p))];
@@ -95,6 +96,7 @@ export async function loadAttempt(schoolId: string, attemptId: string): Promise<
     errors: r.errors,
     passed: r.passed,
     maxErrors: r.max_errors,
+    flagged: r.flagged ?? [],
     cards,
   };
 }

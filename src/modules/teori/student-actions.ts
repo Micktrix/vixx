@@ -29,6 +29,13 @@ export async function answerTheory(itemId: string, answer: boolean | null): Prom
   return {};
 }
 
+export async function flagTheory(attemptId: string, card: number, flag: boolean): Promise<{ error?: string }> {
+  const { schoolId, supabase } = await student();
+  const { error } = await supabase.rpc("student_theory_flag", { p_school: schoolId, p_attempt: attemptId, p_card: card, p_flag: flag });
+  if (error) return { error: error.code === "23514" ? "Prøven er afleveret." : "Markeringen kunne ikke gemmes. Prøv igen." };
+  return {};
+}
+
 export async function finishTheory(attemptId: string): Promise<{ error?: string }> {
   const { schoolId, supabase } = await student();
   const { error } = await supabase.rpc("student_theory_finish", { p_school: schoolId, p_attempt: attemptId });
