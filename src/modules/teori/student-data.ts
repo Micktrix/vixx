@@ -7,14 +7,14 @@ import { createClient } from "@/core/supabase/server";
 export type StudentTheory = {
   category: { code: string; name: string; testImages: number; timeMinutes: number | null; maxErrors: number };
   topics: { id: string; parentId: string | null; number: string | null; title: string; questions: number }[];
-  attempts: { id: string; kind: "normal" | "topic"; topicTitle: string | null; startedAt: string; finishedAt: string | null; questions: number; errors: number | null; passed: boolean | null }[];
+  attempts: { id: string; kind: "normal" | "topic" | "class"; topicTitle: string | null; startedAt: string; finishedAt: string | null; questions: number; errors: number | null; passed: boolean | null }[];
   weak: { topicId: string; title: string; number: string | null; answered: number; wrong: number }[];
 };
 
 type Raw = {
   category: { code: string; name: string; test_images: number; time_minutes: number | null; max_errors: number };
   topics: { id: string; parent_id: string | null; number: string | null; title: string; questions: number }[];
-  attempts: { id: string; kind: "normal" | "topic"; topic_title: string | null; started_at: string; finished_at: string | null; questions: number; errors: number | null; passed: boolean | null }[];
+  attempts: { id: string; kind: "normal" | "topic" | "class"; topic_title: string | null; started_at: string; finished_at: string | null; questions: number; errors: number | null; passed: boolean | null }[];
   weak: { topic_id: string; title: string; number: string | null; answered: number; wrong: number }[];
 };
 
@@ -44,7 +44,7 @@ export type AttemptItem = { id: string; position: number; text: string; answer: 
 export type AttemptCard = { card: number; imageUrl: string | null; items: AttemptItem[] };
 export type Attempt = {
   id: string;
-  kind: "normal" | "topic";
+  kind: "normal" | "topic" | "class";
   topicId: string | null;
   topicTitle: string | null;
   deadline: string | null;
@@ -65,7 +65,7 @@ export async function loadAttempt(schoolId: string, attemptId: string): Promise<
   const { data, error } = await supabase.rpc("student_theory_attempt", { p_school: schoolId, p_attempt: attemptId });
   if (error || !data) return null;
   const r = data as {
-    id: string; kind: "normal" | "topic"; topic_id: string | null; topic_title: string | null; deadline: string | null; now: string; questions: number;
+    id: string; kind: "normal" | "topic" | "class"; topic_id: string | null; topic_title: string | null; deadline: string | null; now: string; questions: number;
     finished_at: string | null; errors: number | null; passed: boolean | null; max_errors: number | null; flagged: number[] | null; items: RawItem[];
   };
   // Funktionen har tjekket, at prøven er elevens; først nu laves links til billederne.

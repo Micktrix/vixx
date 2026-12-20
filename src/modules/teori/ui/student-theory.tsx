@@ -122,7 +122,7 @@ export function StudentTheoryView({ theory }: { theory: StudentTheory }) {
             {attempts.map((a) => (
               <li key={a.id} className="flex flex-wrap items-center gap-3 border-b border-line py-2.5 last:border-b-0">
                 <span className="min-w-0 flex-1">
-                  <b>{a.kind === "normal" ? "Normalprøve" : `Emneprøve · ${a.topicTitle ?? ""}`}</b>
+                  <b>{attemptTitle(a)}</b>
                   <span className="block text-sm text-muted">{when(a.startedAt)}</span>
                 </span>
                 {a.finishedAt ? (
@@ -150,3 +150,6 @@ export function StudentTheoryView({ theory }: { theory: StudentTheory }) {
     </div>
   );
 }
+
+export const attemptTitle = (a: { kind: "normal" | "topic" | "class"; topicTitle: string | null }) =>
+  a.kind === "normal" ? "Normalprøve" : a.kind === "class" ? (/klasseprøve/i.test(a.topicTitle ?? "") ? a.topicTitle! : `Klasseprøve · ${a.topicTitle ?? ""}`) : `Emneprøve · ${a.topicTitle ?? ""}`;

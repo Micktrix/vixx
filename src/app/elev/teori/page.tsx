@@ -4,6 +4,7 @@ import { requireRole } from "@/core/auth/session";
 import { CourseScreen } from "@/core/ui/student-screen";
 import { STUDENT_TEORI } from "@/modules/teori/paths";
 import { loadStudentLessons, loadStudentTheory } from "@/modules/teori/student-data";
+import { ClassJoinForm } from "@/modules/teori/ui/class-join";
 import { StudentLessonsView } from "@/modules/teori/ui/student-lessons";
 import { StudentTheoryView } from "@/modules/teori/ui/student-theory";
 
@@ -36,7 +37,14 @@ export default async function StudentTheoryPage({ searchParams }: PageProps<"/el
           </Link>
         ))}
       </nav>
-      {view === "undervisning" ? <StudentLessonsView theory={theory} lessons={lessons} /> : <StudentTheoryView theory={theory} />}
+      {view === "undervisning" ? (
+        <StudentLessonsView theory={theory} lessons={lessons} />
+      ) : (
+        <>
+          <ClassJoinForm compact />
+          <StudentTheoryView theory={theory} />
+        </>
+      )}
     </CourseScreen>
   );
 }

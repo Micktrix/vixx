@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { requireArea } from "@/core/areas";
-import { showLessonHref, STAFF_TEORI } from "@/modules/teori/paths";
-import { loadStaffLessons } from "@/modules/teori/staff-data";
+import { ActionForm } from "@/core/ui/form";
+import { startClassSession } from "@/modules/teori/class-session-actions";
+import { classSessionHref, showLessonHref, STAFF_TEORI } from "@/modules/teori/paths";
+import { loadStaffClassTests, loadStaffLessons } from "@/modules/teori/staff-data";
 import { compareTopics, topicLabel } from "@/modules/teori/topics";
 
 export const metadata = { title: "Teori · Undervisning · Vixx" };
@@ -11,10 +13,11 @@ const card = "flex flex-col gap-3 rounded-[20px] bg-surface p-[18px] shadow-card
 // Lærerens teorilektioner: vælg kategori og vis en lektion side for side på storskærmen i teorilokalet.
 export default async function StaffTheoryPage({ searchParams }: PageProps<"/undervisning/teori">) {
   const { membership } = await requireArea("undervisning");
-  const categories = await loadStaffLessons(membership.schoolId);
+  const [categories, classTests] = await Promise.all([loadStaffLessons(membership.schoolId), loadStaffClassTests(membership.schoolId)]);
   const sp = await searchParams;
   const current = categories.find((c) => c.code === sp.kategori) ?? categories[0];
   const lessons = current ? [...current.lessons].sort(compareTopics) : [];
+  const tests = classTests.tests.filter((t) => t.category === current?.code);
   const top = lessons.filter((l) => !l.parentId || !lessons.some((p) => p.id === l.parentId));
 
   return (
@@ -22,8 +25,28 @@ export default async function StaffTheoryPage({ searchParams }: PageProps<"/unde
       <header>
         <p className="text-sm text-muted">Undervisning</p>
         <h1 className="text-[30px] font-bold">Teori</h1>
-        <p className="mt-1 max-w-[720px] text-muted">Vis en lektion side for side på storskærmen i teorilokalet. Eleverne læser de samme lektioner i deres app.</p>
+        <p className="mt-1 max-w-[720px] text-muted">
+          Vis en lektion side for side på storskærmen i teorilokalet, eller tag en klasseprøve sammen og gennemgå den bagefter.
+        </p>
       </header>
+      {classTests.open.length > 0 && (
+        <section className={card} data-testid="open-class-sessions">
+          <h2 className="text-lg font-bold">Klasseprøver i gang</h2>
+          {classTests.open.map((o) => (
+            <div key={o.id} className="flex flex-wrap items-center gap-3">
+              <span className="flex-1">
+                <b>{o.title}</b>
+                <span className="ml-2 text-sm text-muted">
+                  Kode {o.code} · {o.status === "open" ? "eleverne tager prøven" : "gennemgang"}
+                </span>
+              </span>
+              <Link href={classSessionHref(o.id)} className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-bold text-on-accent">
+                Åbn storskærmen
+              </Link>
+            </div>
+          ))}
+        </section>
+      )}
       {!current ? (
         <p className={`${card} text-muted`}>Der er ingen udgivne teorilektioner endnu.</p>
       ) : (
@@ -57,6 +80,29 @@ export default async function StaffTheoryPage({ searchParams }: PageProps<"/unde
                         <LessonRow lesson={c} category={current.code} sub />
                       </div>
                     ))}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className={card}>
+            <div>
+              <h2 className="text-lg font-bold">Klasseprøver · {current.name}</h2>
+              <p className="text-sm text-muted">
+                Storskærmen viser en kode. Eleverne logger ind i Vixx, skriver koden og tager prøven på hver sin skærm. Bagefter gennemgår I den
+                sammen.
+              </p>
+            </div>
+            {!tests.length && <p className="text-sm text-muted">Der er ingen klasseprøver i {current.name} endnu.</p>}
+            <ul className="flex flex-col" data-testid="staff-class-tests">
+              {tests.map((t) => (
+                <li key={t.id} className="flex flex-wrap items-center gap-3 border-b border-line py-2.5 last:border-b-0">
+                  <span className="min-w-0 flex-1">
+                    <b>{t.title}</b>
+                    <span className="ml-2 text-sm text-muted">{t.cards === 1 ? "1 spørgsmål" : `${t.cards} spørgsmål`}</span>
+                  </span>
+                  <ActionForm action={startClassSession} submitLabel="Start i klassen" pendingLabel="Starter …" className="flex flex-col gap-1">
+                    <input type="hidden" name="testId" value={t.id} />
+                  </ActionForm>
                 </li>
               ))}
             </ul>
